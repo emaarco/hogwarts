@@ -22,8 +22,8 @@
     "test": "tsc && node --test \"lib/**/*.test.ts\""
   },
   "devDependencies": {
-    "@anthropic-ai/claude-code": "2.1.305",
-    "@types/node": "24.19.2",
+    "@anthropic-ai/claude-code": "2.1.332",
+    "@types/node": "26.6.6",
     "typescript": "7.0.2"
   },
   "allowScripts": {
