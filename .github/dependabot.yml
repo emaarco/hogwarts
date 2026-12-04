@@ -10,8 +10,32 @@ updates:
       - "dependencies"
     assignees:
       - "emaarco"
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
+          - "minor"
+          - "major"
+
+  # Keep the npm dependencies of the tools up to date.
+  - package-ecosystem: "npm"
+    directories:
+      - "/tools/*"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+    assignees:
+      - "emaarco"
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      npm:
         patterns:
           - "*"
         update-types:
