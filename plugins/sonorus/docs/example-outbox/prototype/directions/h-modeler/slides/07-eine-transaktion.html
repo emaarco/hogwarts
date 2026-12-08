@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>07 Eine Transaktion</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* Modeler canvas: white card, hairline border, dot grid */
+  .canvas { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; border-radius: 16px;
+    border: 1.5px solid #E6E2E2; background-color: #FFFFFF;
+    background-image: radial-gradient(circle, #E3DFDF 1.6px, transparent 2.2px); background-size: 32px 32px; background-position: 15px 15px; }
+  .diagram { position: absolute; left: 0; top: 0; width: 1606px; height: 656px; overflow: visible; }
+  .diagram text { font-family: var(--font); fill: var(--schwarz); }
+  .diagram .mono { font-family: var(--font-mono); }
+  .shape { fill: #FFFFFF; stroke: var(--schwarz); stroke-width: 3; }
+  .shape.done { fill: #EEF1FD; stroke: var(--blau); }
+  .flow { fill: none; stroke: var(--blau); stroke-width: 3.5; }
+  .msg { fill: none; stroke: var(--blau); stroke-width: 3; stroke-dasharray: 12 9; }
+  .assoc { fill: none; stroke: #8F8A8A; stroke-width: 3; stroke-dasharray: 1 8; stroke-linecap: round; }
+  .label { font-size: 32px; font-weight: 600; }
+  .bracket { fill: none; stroke: var(--schwarz); stroke-width: 3; }
+  /* the running instance */
+  .token { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gruen); box-shadow: 0 0 0 4px var(--schwarz); offset-rotate: 0deg; offset-distance: 0%; z-index: 3; }
+  body.is-ready .token { transition: offset-distance 950ms cubic-bezier(.45, 0, .2, 1); }
+
+  /* slide: both rows in one transaction, the transaction closes */
+  .token { offset-path: path('M110,200 H1470 L1498,228'); }
+  body[data-current-step="1"] .token { offset-distance: 25.01%; }
+  body[data-current-step="2"] .token { offset-distance: 57.16%; }
+  body[data-current-step="3"] .token { offset-distance: 100%; }
+  body:not([data-current-step="0"]) .task-orders,
+  body[data-current-step="2"] .task-outbox, body[data-current-step="3"] .task-outbox { fill: #EEF1FD; stroke: var(--blau); }
+  .tx-open { fill: none; stroke: #8F8A8A; stroke-width: 3; stroke-dasharray: 14 10; }
+  body[data-current-step="3"] .tx-open { opacity: 0; }
+  .tx-closed { fill: none; stroke: var(--blau); stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  body[data-current-step="3"] .tx-closed { stroke-dashoffset: 0; }
+  body.is-ready .tx-closed { transition: stroke-dashoffset 1100ms cubic-bezier(.45, 0, .2, 1); }
+  body.is-ready .tx-open, body.is-ready .task-orders, body.is-ready .task-outbox { transition: opacity 400ms ease, fill 300ms ease, stroke 300ms ease; }
+  .diagram .col { font-family: var(--font-mono); font-size: 28px; }
+  .diagram .col { fill: #6B6666; }
+  .diagram .cell { font-family: var(--font-mono); font-size: 30px; }
+  .grid { fill: none; stroke: #8F8A8A; stroke-width: 2; }
+  .bar { fill: #E6E2E2; }
+</style></head>
+<body class="frame frame-content" style="--progress: 54%">
+  <div class="frame-inner">
+    <header class="frame-head">
+      <p class="frame-eyebrow">Die Outbox</p>
+      <h1 class="frame-title">Das Event landet in derselben Transaktion wie die Daten</h1>
+    </header>
+    <main class="frame-stage">
+      <div class="canvas">
+        <svg class="diagram" viewBox="0 0 1606 656" aria-hidden="true">
+          <defs>
+            <marker id="seq" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,3 L19,10 L1,17 Z" fill="#335DE5"/></marker>
+            <marker id="assoc-end" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M4,3 L17,10 L4,17" fill="none" stroke="#8F8A8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <!-- transaction subprocess: dashed while open, double border once it holds -->
+          <rect class="tx-open" x="22" y="22" width="1302" height="612" rx="20"/>
+          <rect class="tx-closed" x="16" y="16" width="1314" height="624" rx="24" stroke-width="4.5" pathLength="1"/>
+          <rect class="tx-closed" x="29" y="29" width="1288" height="598" rx="14" stroke-width="3" pathLength="1"/>
+          <text data-step="3" x="62" y="92" font-size="40" font-weight="700" style="fill:#2447C2">ein Commit</text>
+
+          <!-- sequence: start → Bestellung speichern → Event schreiben → end (outside the transaction) -->
+          <circle class="shape" cx="110" cy="200" r="30"/>
+          <path class="flow" d="M140,200 H200" marker-end="url(#seq)"/>
+          <rect class="shape task-orders" x="200" y="135" width="260" height="130" rx="16"/>
+          <text class="label" x="330" y="192" text-anchor="middle">Bestellung</text>
+          <text class="label" x="330" y="232" text-anchor="middle">speichern</text>
+          <path class="flow" d="M460,200 H650" marker-end="url(#seq)"/>
+          <rect class="shape task-outbox" x="650" y="135" width="260" height="130" rx="16"/>
+          <text class="label" x="780" y="192" text-anchor="middle">Event</text>
+          <text class="label" x="780" y="232" text-anchor="middle">schreiben</text>
+          <path class="flow" d="M910,200 H1434" marker-end="url(#seq)"/>
+          <circle class="shape" cx="1470" cy="200" r="34" style="stroke-width:8"/>
+
+          <!-- data associations to the two tables -->
+          <path class="assoc" d="M330,265 V358" marker-end="url(#assoc-end)"/>
+          <path class="assoc" d="M780,265 V358" marker-end="url(#assoc-end)"/>
+
+          <g transform="translate(0 24)">
+          <!-- table orders -->
+          <rect class="shape" x="140" y="340" width="340" height="186" rx="12"/>
+          <path class="shape" d="M164,358 V384 A13,4 0 0 0 190,384 V358" stroke-width="2.5"/>
+          <ellipse class="shape" cx="177" cy="358" rx="13" ry="4" stroke-width="2.5"/>
+          <text class="mono" x="206" y="384" font-size="34" font-weight="700">orders</text>
+          <path class="grid" d="M140,404 H480 M140,458 H480 M250,404 V526 M380,404 V526"/>
+          <rect class="bar" x="160" y="424" width="70" height="14" rx="7"/>
+          <rect class="bar" x="270" y="424" width="90" height="14" rx="7"/>
+          <rect class="bar" x="400" y="424" width="60" height="14" rx="7"/>
+          <g data-step="1">
+            <text class="cell" x="195" y="503" font-weight="700" text-anchor="middle">4711</text>
+            <rect class="bar" x="270" y="486" width="90" height="14" rx="7" style="fill:#C9C4C4"/>
+            <rect class="bar" x="400" y="486" width="60" height="14" rx="7" style="fill:#C9C4C4"/>
+          </g>
+
+          <!-- table outbox with its row -->
+          <rect class="shape" x="530" y="340" width="760" height="186" rx="12"/>
+          <g data-step="2"><rect x="530" y="404" width="80" height="122" fill="#EEF1FD"/></g>
+          <path class="shape" d="M554,358 V384 A13,4 0 0 0 580,384 V358" stroke-width="2.5"/>
+          <ellipse class="shape" cx="567" cy="358" rx="13" ry="4" stroke-width="2.5"/>
+          <text class="mono" x="596" y="384" font-size="34" font-weight="700">outbox</text>
+          <path class="grid" d="M530,404 H1290 M530,458 H1290 M610,404 V526 M850,404 V526 M1110,404 V526"/>
+          <text class="col" x="570" y="441" text-anchor="middle">id</text>
+          <text class="col" x="730" y="441" text-anchor="middle">aggregate_id</text>
+          <text class="col" x="980" y="441" text-anchor="middle">type</text>
+          <text class="col" x="1200" y="441" text-anchor="middle">sent_at</text>
+          <g data-step="2">
+            <text class="cell" x="570" y="503" font-weight="700" text-anchor="middle">1</text>
+            <text class="cell" x="730" y="503" text-anchor="middle">4711</text>
+            <text class="cell" x="980" y="503" text-anchor="middle">OrderCreated</text>
+            <text class="cell" x="1200" y="503" text-anchor="middle">null</text>
+            <path d="M530,404 H610 V526 H542 A12,12 0 0 1 530,514 Z" fill="none" stroke="#335DE5" stroke-width="4"/>
+          </g>
+          </g>
+        </svg>
+        <div class="token" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
+  <footer class="frame-foot">08.12.2026 · 03 · Die Outbox · 2/4</footer>
+</body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>06 · Die Outbox</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Post office base ---- */
+  :root {
+    --paper: #efe5cf; --paper-light: #f8f1e2; --kraft: #c19567; --kraft-dark: #7c5432; --wood: #5b3a21; --wood-deep: #2e1d10;
+    --ink: #1d2742; --red: #c4302b; --green: #2e6b45; --brass: #c09a48; --muted: #9a8a70;
+    --display: Rockwell, "Roboto Slab", Georgia, serif;
+    --typed: "American Typewriter", "Courier New", serif;
+    --mono: "Courier New", Courier, monospace;
+    --numeral: "DIN Condensed", "Arial Narrow", sans-serif;
+  }
+  body {
+    position: relative; font-family: var(--typed); color: var(--ink);
+    background:
+      radial-gradient(ellipse at 40% 45%, transparent 45%, rgba(70, 40, 10, .35) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .18  0 0 0 0 .06  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(115deg, #c9a070, #b98a58 60%, #a87a4a);
+  }
+  .abs { position: absolute; }
+  body:not(.ready) *, body:not(.ready) *::before, body:not(.ready) *::after { transition: none !important; }
+  .stamp-ink { filter: url(#ink); }
+
+  /* envelope edge on all four sides */
+  .airmail { position: absolute; z-index: 5;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 40px, var(--paper-light) 40px 56px, var(--ink) 56px 96px, var(--paper-light) 96px 112px); }
+  .airmail.top { left: 0; right: 0; top: 0; height: 30px; }
+  .airmail.bottom { left: 0; right: 0; bottom: 0; height: 30px; }
+  .airmail.left { top: 0; bottom: 0; left: 0; width: 30px; }
+  .airmail.right { top: 0; bottom: 0; right: 0; width: 30px; }
+
+  .postmark { left: 120px; top: 170px; width: 1000px; height: 260px; opacity: .62; }
+  .title { left: 150px; top: 470px; margin: 0; font-family: var(--display); font-weight: 700; color: var(--ink); line-height: .9; }
+  .title .the { display: block; font-size: 128px; letter-spacing: .01em; }
+  .title .word { display: block; font-size: 262px; letter-spacing: -.02em; text-shadow: 6px 6px 0 rgba(248, 241, 226, .35); }
+  .rule { left: 156px; top: 850px; width: 860px; height: 10px; background: var(--red); }
+
+  .letterbox { left: 1110px; top: 70px; width: 720px; height: 960px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" class="abs" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.85" result="speckle"/>
+      <feComposite in="SourceGraphic" in2="speckle" operator="in" result="speckled"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="speckled" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="airmail top"></div><div class="airmail bottom"></div><div class="airmail left"></div><div class="airmail right"></div>
+
+<!-- cancellation postmark: rings and wavy lines, no text -->
+<svg class="abs postmark stamp-ink" viewBox="0 0 1000 260" aria-hidden="true" fill="none" stroke="#1d2742" stroke-width="7">
+  <circle cx="130" cy="130" r="112"/>
+  <circle cx="130" cy="130" r="80" stroke-width="4"/>
+  <path d="M78 116 H182 M78 144 H182" stroke-width="9"/>
+  <path d="M270 70 q45 -26 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0"/>
+  <path d="M270 110 q45 -26 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0"/>
+  <path d="M270 150 q45 -26 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0"/>
+  <path d="M270 190 q45 -26 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0"/>
+</svg>
+
+<h1 class="abs title"><span class="the">Die</span><span class="word">Outbox</span></h1>
+<div class="abs rule"></div>
+
+<!-- the letterbox, drawn as an engraved outline -->
+<svg class="abs letterbox" viewBox="0 0 720 960" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <!-- post -->
+  <rect x="318" y="790" width="84" height="190" fill="#1d2742"/><rect x="280" y="790" width="160" height="22" rx="4" fill="#1d2742"/>
+  <!-- body -->
+  <rect x="90" y="250" width="540" height="560" rx="36" fill="rgba(196,48,43,.92)" stroke="#1d2742" stroke-width="12"/>
+  <rect x="122" y="282" width="476" height="496" rx="22" stroke="#f8f1e2" stroke-width="4" opacity=".7"/>
+  <!-- hood -->
+  <path d="M60 262 C120 120 600 120 660 262 Z" fill="rgba(196,48,43,.92)" stroke="#1d2742" stroke-width="12"/>
+  <path d="M104 242 C170 150 550 150 616 242" stroke="#f8f1e2" stroke-width="4" opacity=".7"/>
+  <!-- envelope going in -->
+  <g transform="rotate(-7 360 300)">
+    <rect x="232" y="160" width="250" height="170" fill="#f8f1e2" stroke="#1d2742" stroke-width="6"/>
+    <path d="M232 160 L357 250 L482 160" stroke="#1d2742" stroke-width="5"/>
+    <rect x="420" y="174" width="44" height="52" fill="#c4302b" stroke="#f8f1e2" stroke-width="4" stroke-dasharray="4 4"/>
+  </g>
+  <!-- slot (drawn over the envelope's lower edge) -->
+  <rect x="180" y="318" width="360" height="48" rx="24" fill="#1b0f08" stroke="#c09a48" stroke-width="10"/>
+  <!-- posthorn -->
+  <g stroke="#f8f1e2" stroke-width="12">
+    <circle cx="300" cy="530" r="62"/>
+    <path d="M300 468 H430 L500 418 V642 L430 592 H300"/>
+    <path d="M238 530 H200"/>
+  </g>
+  <!-- collection plate, empty lines -->
+  <rect x="240" y="664" width="240" height="96" rx="8" fill="#f8f1e2" stroke="#1d2742" stroke-width="6"/>
+  <path d="M272 694 H448 M272 730 H400" stroke="#1d2742" stroke-width="7" opacity=".55"/>
+</svg>
+<script>document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready'))));</script>
+</body>
+</html>

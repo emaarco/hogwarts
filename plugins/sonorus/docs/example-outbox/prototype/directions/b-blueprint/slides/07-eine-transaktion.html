@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>07 · Das Event landet in derselben Transaktion</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Blueprint sheet: shared across every slide of direction B ---- */
+  :root {
+    --ground: #0d3c70;
+    --plate: #114783;
+    --ink: #eef6ff;
+    --ink-dim: rgba(238, 246, 255, .5);
+    --ink-faint: rgba(238, 246, 255, .2);
+    --cyan: #5fd6ff;
+    --orange: #ff8c2b;
+    --signal: #7dffb2;
+    --display: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+  body {
+    position: relative; color: var(--ink); font-family: var(--display);
+    background:
+      radial-gradient(ellipse 70% 65% at 50% 48%, rgba(120, 190, 255, .11), rgba(0, 0, 0, 0) 70%),
+      radial-gradient(ellipse 120% 120% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(2, 16, 40, .5) 100%),
+      linear-gradient(rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(90deg, rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--ground);
+  }
+  svg.layer { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .display { font-family: var(--display); }
+  .mono { font-family: var(--mono); }
+  .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.5; }
+  .bold { stroke-width: 5; }
+  .dim { stroke: var(--ink-dim); }
+  .faint { stroke: var(--ink-faint); }
+  .cyan { stroke: var(--cyan); }
+  .warn { stroke: var(--orange); }
+  .hidden-line { stroke-dasharray: 10 8; }
+  .center-line { stroke-dasharray: 40 8 6 8; }
+  .pen { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.6, 0, .3, 1); }
+  .is-hidden .pen { stroke-dashoffset: 100; }
+
+
+  /* ---- This slide ---- */
+  .cell { font-family: var(--mono); font-size: 34px; fill: var(--ink); }
+  .header-cell { font-family: var(--mono); font-size: 30px; fill: var(--ink-dim); }
+  .table-name { font-family: var(--display); font-size: 56px; font-weight: 600; fill: var(--ink); }
+  .commit-label { transition: opacity 600ms ease 700ms; }
+</style>
+</head>
+<body data-sheet="07" data-sheets="12">
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <!-- database: one cylinder, two tables -->
+  <line class="line thin faint center-line" x1="640" y1="110" x2="640" y2="1000"/>
+  <path class="line" d="M100,170 V948 A540,44 0 0 0 1180,948 V170" fill="rgba(95,214,255,.05)"/>
+  <ellipse class="line" cx="640" cy="170" rx="540" ry="44" fill="rgba(95,214,255,.1)"/>
+
+  <!-- table: orders -->
+  <text class="table-name" x="200" y="352">orders</text>
+  <rect x="200" y="372" width="880" height="48" fill="rgba(238,246,255,.07)"/>
+  <path class="line thin dim" d="M200,372 H1080 V552 H200 Z M200,420 H1080 M200,466 H1080 M200,512 H1080 M360,372 V552 M760,372 V552"/>
+  <text class="header-cell" x="222" y="407">id</text>
+  <path class="line faint" stroke-width="10" d="M384,396 H520 M784,396 H880"/>
+  <text class="cell" x="222" y="455" fill-opacity=".5">4709</text>
+  <path class="line faint" stroke-width="10" d="M384,443 H640 M784,443 H930"/>
+  <text class="cell" x="222" y="501" fill-opacity=".5">4710</text>
+  <path class="line faint" stroke-width="10" d="M384,489 H590 M784,489 H900"/>
+  <g data-step="1">
+    <rect x="201" y="513" width="878" height="44" fill="rgba(95,214,255,.2)"/>
+    <path class="line cyan" d="M200,512 H1080 V558 H200 Z"/>
+    <text class="cell" x="222" y="548" fill="#5fd6ff" font-weight="700">4711</text>
+    <path class="line cyan" stroke-width="10" d="M384,535 H660 M784,535 H950"/>
+  </g>
+
+  <!-- table: outbox -->
+  <text class="table-name" x="200" y="680">outbox</text>
+  <rect x="200" y="700" width="880" height="50" fill="rgba(238,246,255,.07)"/>
+  <path class="line thin dim" d="M200,700 H1080 V810 H200 Z M200,750 H1080 M340,700 V810 M630,700 V810 M910,700 V810"/>
+  <path class="line thin faint hidden-line" d="M200,810 V858 M1080,810 V858 M340,810 V858 M630,810 V858 M910,810 V858"/>
+  <text class="header-cell" x="222" y="736">id</text>
+  <text class="header-cell" x="360" y="736">aggregate_id</text>
+  <text class="header-cell" x="650" y="736">type</text>
+  <text class="header-cell" x="930" y="736">sent_at</text>
+  <g data-step="2">
+    <rect x="201" y="751" width="878" height="58" fill="rgba(95,214,255,.12)"/>
+    <text class="cell" x="222" y="793" font-weight="700">7f3a</text>
+    <text class="cell" x="360" y="793">4711</text>
+    <text class="cell" x="650" y="793">OrderCreated</text>
+    <text class="cell" x="930" y="793" fill-opacity=".55" font-style="italic">null</text>
+    <!-- highlighted column: id -->
+    <rect x="196" y="696" width="148" height="118" fill="rgba(95,214,255,.14)" stroke="#5fd6ff" stroke-width="5"/>
+  </g>
+
+  <!-- click 3: one commit boundary closes around both tables -->
+  <g data-step="3">
+    <path class="line cyan pen" pathLength="100" stroke-width="5" d="M500,250 H1110 Q1130,250 1130,270 V880 Q1130,900 1110,900 H170 Q150,900 150,880 V270 Q150,250 170,250 H500"/>
+    <g class="commit-label">
+      <rect x="176" y="216" width="304" height="68" rx="6" fill="#0d3c70" stroke="#5fd6ff" stroke-width="4"/>
+      <text x="328" y="268" class="display" font-size="56" font-weight="700" fill="#5fd6ff" text-anchor="middle">ein Commit</text>
+      <circle cx="500" cy="250" r="11" fill="#5fd6ff"/>
+    </g>
+  </g>
+
+  <!-- reserved: where relay and broker join on the next sheet -->
+  <g opacity=".22">
+    <line class="line thin center-line" x1="1180" y1="780" x2="1830" y2="780"/>
+    <rect class="line thin hidden-line" x="1300" y="690" width="230" height="180" rx="12"/>
+    <rect class="line thin hidden-line" x="1640" y="560" width="160" height="340" rx="12"/>
+    <path class="line thin hidden-line" d="M1640,628 H1800 M1640,696 H1800 M1640,764 H1800 M1640,832 H1800"/>
+  </g>
+</svg>
+
+<script>
+  /* Blueprint sheet: drawing frame, zone grid, title block, revision clouds. */
+  (() => {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const { sheet, sheets = '12', frameGap = '' } = document.body.dataset;
+    const [gapStart, gapEnd] = frameGap ? frameGap.split(',').map(Number) : [];
+    const outer = 24, inner = 64, width = 1920, height = 1080;
+
+    const bottomEdge = (y) => gapStart === undefined
+      ? `M${y === height - outer ? outer : inner},${y} H${y === height - outer ? width - outer : width - inner}`
+      : `M${y === height - outer ? outer : inner},${y} H${gapStart} M${gapEnd},${y} H${y === height - outer ? width - outer : width - inner}`;
+    const frameOutline = (inset, bottom) =>
+      `M${inset},${height - inset} V${inset} H${width - inset} V${height - inset} ${bottomEdge(bottom)}`;
+
+    const zoneColumns = 8, zoneRows = 4;
+    const columnWidth = (width - 2 * outer) / zoneColumns, rowHeight = (height - 2 * outer) / zoneRows;
+    let zones = '';
+    for (let column = 0; column < zoneColumns; column++) {
+      const x = outer + columnWidth * (column + .5);
+      zones += `<text x="${x}" y="54" text-anchor="middle">${column + 1}</text>`;
+      const boundaryX = outer + columnWidth * column;
+      const insideGap = gapStart !== undefined && boundaryX > gapStart && boundaryX < gapEnd;
+      if (column > 0) zones += `<path d="M${boundaryX},${outer} V${inner}${insideGap ? '' : ` M${boundaryX},${height - inner} V${height - outer}`}"/>`;
+    }
+    for (let row = 0; row < zoneRows; row++) {
+      const y = outer + rowHeight * (row + .5) + 10;
+      const letter = 'ABCD'[row];
+      zones += `<text x="44" y="${y}" text-anchor="middle">${letter}</text><text x="${width - 44}" y="${y}" text-anchor="middle">${letter}</text>`;
+      if (row > 0) zones += `<path d="M${outer},${outer + rowHeight * row} H${inner} M${width - inner},${outer + rowHeight * row} H${width - outer}"/>`;
+    }
+
+    const titleBlock = `
+      <g class="title-block">
+        <rect x="1536" y="936" width="320" height="80" fill="rgba(13,60,112,.92)" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1616,936 V1016" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1556,964 H1596 V996 H1556 Z M1556,964 L1576,980 L1596,964" fill="none" stroke="#5fd6ff" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="1642" y="992" font-family="SF Mono, Menlo, monospace" font-size="44" font-weight="600" fill="#eef6ff">${sheet}</text>
+        <text x="1712" y="992" font-family="SF Mono, Menlo, monospace" font-size="30" fill="rgba(238,246,255,.5)">/ ${sheets}</text>
+      </g>`;
+
+    const centeringMarks = `
+      <path d="M960,24 L948,${inner - 8} H972 Z M960,${height - 24} L948,${height - inner + 8} H972 Z M24,540 L${inner - 8},528 V552 Z M${width - 24},540 L${width - inner + 8},528 V552 Z" fill="rgba(238,246,255,.35)"/>`;
+
+    const frame = document.createElementNS(svgNamespace, 'svg');
+    frame.setAttribute('class', 'layer');
+    frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    frame.innerHTML = `
+      <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .09 0 0 0 0"/></filter>
+      <rect width="${width}" height="${height}" filter="url(#paper-grain)"/>
+      <path d="${frameOutline(outer, height - outer)}" fill="none" stroke="rgba(238,246,255,.45)" stroke-width="2"/>
+      <path d="${frameOutline(inner, height - inner)}" fill="none" stroke="rgba(238,246,255,.6)" stroke-width="3"/>
+      <g fill="rgba(238,246,255,.38)" stroke="rgba(238,246,255,.35)" stroke-width="1.5" font-family="SF Mono, Menlo, monospace" font-size="28">${zones}</g>
+      ${centeringMarks}
+      ${titleBlock}`;
+    document.body.prepend(frame);
+
+    /* Revision cloud: scalloped ellipse, data-cloud="cx,cy,rx,ry,bumps". */
+    document.querySelectorAll('[data-cloud]').forEach((path) => {
+      const [cx, cy, rx, ry, bumps] = path.dataset.cloud.split(',').map(Number);
+      const points = Array.from({ length: bumps + 1 }, (_, index) => {
+        const angle = (index / bumps) * Math.PI * 2;
+        return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)];
+      });
+      const d = points.reduce((result, [x, y], index) => {
+        if (index === 0) return `M${x.toFixed(1)},${y.toFixed(1)}`;
+        const [previousX, previousY] = points[index - 1];
+        const radius = Math.hypot(x - previousX, y - previousY) * .58;
+        return `${result} A${radius.toFixed(1)},${radius.toFixed(1)} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;
+      }, '');
+      path.setAttribute('d', d);
+    });
+  })();
+</script>
+</body>
+</html>

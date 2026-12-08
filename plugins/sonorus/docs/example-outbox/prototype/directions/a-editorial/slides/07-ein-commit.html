@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>07 · Ein Commit</title>
+<script src="/steps.js"></script>
+<style>
+  @font-face { font-family: "Display"; src: local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"); }
+  :root { --ink: #0F0F0D; --paper: #EFEBE1; --accent: #FF3B14; --ghost: #C9C5BB; }
+  body { position: relative; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Helvetica, sans-serif; }
+  .display { font-family: "Display", "DIN Condensed", Impact, sans-serif; line-height: 0.82; letter-spacing: -0.01em; }
+  .mono { font-family: "SF Mono", SFMono-Regular, Menlo, monospace; }
+  .folio { position: absolute; left: 120px; top: 64px; font: 700 28px "Helvetica Neue", sans-serif; letter-spacing: 0.12em; }
+  .folio::after { content: ""; display: inline-block; width: 64px; height: 8px; background: var(--ink); margin-left: 20px; vertical-align: middle; }
+  svg.stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  .table-name { position: absolute; left: 420px; font-size: 100px; }
+  .orders-name { top: 278px; }
+  .outbox-name { top: 530px; }
+  .table-rule { position: absolute; left: 420px; width: 720px; height: 12px; background: var(--ink); }
+
+  .orders-row { position: absolute; left: 420px; top: 420px; width: 720px; height: 64px; display: flex; gap: 12px; }
+  .orders-row .cell { background: var(--ghost); flex: 1; }
+  .orders-row .cell.key { flex: 0 0 200px; background: var(--ink); color: var(--paper); font-size: 42px; display: flex; align-items: center; padding-left: 18px; box-sizing: border-box; }
+
+  .outbox-row { position: absolute; left: 420px; top: 672px; width: 720px; margin: 0; font-size: 42px; line-height: 64px; display: grid; grid-template-columns: 340px 1fr; }
+  .outbox-row .column-name { padding-left: 18px; }
+  .outbox-row .is-key { background: var(--ink); color: var(--paper); }
+
+  .commit-label { position: absolute; top: 580px; font-size: 96px; transform: translate(-50%, -50%) rotate(-90deg); transform-origin: center; white-space: nowrap; color: var(--ghost); transition: color 300ms ease; left: 150px; }
+
+  .bracket-half { transition: transform 400ms cubic-bezier(.2, .8, .2, 1), stroke 300ms ease; stroke: var(--ghost); }
+  .bracket-top { transform: translateY(-36px); }
+  .bracket-bottom { transform: translateY(36px); }
+  body[data-current-step="3"] .bracket-half { transform: none; stroke: var(--accent); }
+  body[data-current-step="3"] .commit-label { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="folio">07</div>
+
+  <svg class="stage" viewBox="0 0 1920 1080" fill="none">
+    <!-- one database around both tables -->
+    <g stroke="var(--ink)" stroke-width="14">
+      <ellipse cx="780" cy="190" rx="440" ry="58"/>
+      <path d="M340 190 V950 A440 58 0 0 0 1220 950 V190"/>
+    </g>
+    <!-- the commit bracket: open until click 3, then it closes -->
+    <g stroke-width="18" stroke-linecap="butt">
+      <path class="bracket-half bracket-top" d="M300 200 H250 V575"/>
+      <path class="bracket-half bracket-bottom" d="M250 565 V960 H300"/>
+      <path data-step="3" d="M250 570 H222" stroke="var(--accent)"/>
+    </g>
+  </svg>
+
+  <div class="commit-label display">ein Commit</div>
+
+  <div class="table-name orders-name display">orders</div>
+  <div class="table-rule" style="top: 382px"></div>
+  <div class="orders-row" data-step="1">
+    <div class="cell key mono">4711</div><div class="cell"></div><div class="cell"></div>
+  </div>
+
+  <div class="table-name outbox-name display">outbox</div>
+  <div class="table-rule" style="top: 634px"></div>
+  <div class="outbox-row mono" data-step="2">
+    <span class="column-name is-key">id</span><span></span>
+    <span class="column-name">aggregate_id</span><span>= 4711</span>
+    <span class="column-name">type</span><span>= OrderCreated</span>
+    <span class="column-name">sent_at</span><span>= null</span>
+  </div>
+</body>
+</html>

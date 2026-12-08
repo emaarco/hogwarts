@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>11 · Die Outbox wächst</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  /* ---- Direction D: Komet, shared ---- */
+  * { box-sizing: border-box; }
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); -webkit-font-smoothing: antialiased; }
+  .accent-bar { position: absolute; left: 120px; top: 72px; width: 72px; height: 7px; border-radius: 999px; background: var(--gradient-brand); }
+  .komet { --k: 1; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    width: calc(240px * var(--k)); height: calc(48px * var(--k));
+    offset-anchor: calc(214px * var(--k)) calc(24px * var(--k)); offset-rotate: auto;
+    transform-origin: calc(214px * var(--k)) calc(24px * var(--k)); }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  /* ---- This slide ---- */
+  /* One period = one new row: a comet lands, the table pushes down and out of the slide. */
+  :root { --period: 1.7s; }
+  .number { position: absolute; left: 112px; top: 322px; margin: 0; font-size: 250px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+  .caption { position: absolute; left: 122px; top: 620px; font-size: 64px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; white-space: nowrap; }
+
+  .table { position: absolute; left: 1160px; top: 150px; width: 640px; height: 1000px; background: var(--weiss);
+    border: 3px solid var(--blau); border-bottom: 0; border-radius: 14px 14px 0 0; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 112px 92px 1fr 1fr 96px; align-items: center; height: 64px;
+    border-bottom: 2px solid color-mix(in srgb, var(--blau) 16%, var(--weiss)); }
+  .row > span { height: 100%; display: flex; align-items: center; padding-left: 14px; }
+  .head { height: 54px; background: color-mix(in srgb, var(--blau) 8%, var(--weiss)); border-bottom: 2px solid color-mix(in srgb, var(--blau) 35%, var(--weiss)); position: relative; z-index: 2; }
+  .ph { display: block; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--blau) 22%, var(--weiss)); }
+  .key { background: var(--blau); }
+  .head .key { background: var(--blau-link); }
+  .key i { display: block; width: 48px; height: 14px; border-radius: 7px; background: var(--weiss); opacity: .55; }
+  .gut { padding-left: 0 !important; }
+  .mini { width: 104px; height: 21px; margin-left: 2px; overflow: visible; }
+  .rows { animation: push var(--period) cubic-bezier(.6, 0, .2, 1) infinite; }
+  @keyframes push { 0%, 55% { transform: translateY(-66px); } 80%, 100% { transform: translateY(0); } }
+
+  .flyer { --k: .58; offset-path: path("M 1990 -60 C 1680 40 1210 20 1140 150 C 1104 216 1170 240 1255 240");
+    animation: fly calc(var(--period) * 3) linear infinite; opacity: 0; }
+  @keyframes fly {
+    0% { offset-distance: 0%; opacity: 0; transform: scale(1.25); }
+    6% { opacity: 1; }
+    85% { offset-distance: 100%; opacity: 1; transform: scale(.75); }
+    92%, 100% { offset-distance: 100%; opacity: 0; transform: scale(.75); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+  <defs>
+    <linearGradient id="komet-tail" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#00E676" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#00E676" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#00E676"/>
+    </linearGradient>
+    <symbol id="komet-shape" viewBox="0 0 240 48" overflow="visible">
+      <path d="M0 24 C70 23.4 150 15 214 10 L214 38 C150 33 70 24.6 0 24 Z" fill="url(#komet-tail)"/>
+      <circle cx="214" cy="24" r="14" fill="#00E676"/>
+    </symbol>
+  </defs>
+</svg>
+
+<span class="accent-bar"></span>
+<h1 class="number">2,4 Mio.</h1>
+<div class="caption">Zeilen nach 30 Tagen</div>
+
+<div class="table" aria-hidden="true">
+  <div class="row head"><span></span><span class="key"><i></i></span><span><i class="ph" style="width: 130px;"></i></span><span><i class="ph" style="width: 70px;"></i></span><span><i class="ph" style="width: 60px;"></i></span></div>
+  <div class="rows">
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+    <div class="row"><span class="gut"><svg class="mini" viewBox="0 0 240 48"><use href="#komet-shape"/></svg></span><span class="key"><i></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 120px;"></i></span><span><i class="ph" style="width: 56px;"></i></span></div>
+  </div>
+</div>
+
+<div class="komet flyer" style="animation-delay: 0s;"><svg viewBox="0 0 240 48" aria-hidden="true"><use href="#komet-shape"/></svg></div>
+<div class="komet flyer" style="animation-delay: -1.7s;"><svg viewBox="0 0 240 48" aria-hidden="true"><use href="#komet-shape"/></svg></div>
+<div class="komet flyer" style="animation-delay: -3.4s;"><svg viewBox="0 0 240 48" aria-hidden="true"><use href="#komet-shape"/></svg></div>
+</body>
+</html>

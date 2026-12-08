@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>11 · Die Outbox wächst</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Post office base ---- */
+  :root {
+    --paper: #efe5cf; --paper-light: #f8f1e2; --kraft: #c19567; --kraft-dark: #7c5432; --wood: #5b3a21; --wood-deep: #2e1d10;
+    --ink: #1d2742; --red: #c4302b; --green: #2e6b45; --brass: #c09a48; --muted: #9a8a70;
+    --display: Rockwell, "Roboto Slab", Georgia, serif;
+    --typed: "American Typewriter", "Courier New", serif;
+    --mono: "Courier New", Courier, monospace;
+    --numeral: "DIN Condensed", "Arial Narrow", sans-serif;
+  }
+  body {
+    position: relative; font-family: var(--typed); color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(90, 58, 20, .22) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      var(--paper);
+  }
+  .airmail { position: absolute; left: 0; right: 0; height: 20px; z-index: 5;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 36px, var(--paper-light) 36px 50px, var(--ink) 50px 86px, var(--paper-light) 86px 100px); }
+  .airmail.top { top: 0; } .airmail.bottom { bottom: 0; }
+  .abs { position: absolute; }
+  body:not(.ready) *, body:not(.ready) *::before, body:not(.ready) *::after { transition: none !important; }
+  .stamp-ink { filter: url(#ink); }
+
+  /* ---- Slide: the number ---- */
+  .figure { left: 120px; top: 330px; margin: 0; font-weight: 400; }
+  .figure .number { display: block; font-family: var(--display); font-weight: 700; font-size: 220px; line-height: .95; letter-spacing: -.02em; white-space: nowrap; }
+  .figure .unit { display: block; margin-top: 70px; font-family: var(--typed); font-size: 74px; line-height: 1.1; white-space: nowrap; }
+  .underline { left: 112px; top: 524px; width: 900px; height: 34px; }
+
+  /* ---- Slide: the outbox drawer, pulled out past the bottom edge ---- */
+  .scene { left: 1040px; top: 0; width: 800px; height: 1080px; perspective: 1500px; perspective-origin: 50% 0; overflow: visible; }
+  .drawer { position: absolute; left: 110px; top: 110px; width: 580px; height: 1500px; box-sizing: border-box;
+    transform-origin: 50% 0; transform: rotateX(34deg);
+    border: 30px solid #6e4828; border-top-width: 40px; border-bottom: none; border-radius: 10px 10px 0 0;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.35), transparent 6%, transparent 94%, rgba(0,0,0,.35)),
+      repeating-linear-gradient(to bottom, var(--paper-light) 0 11px, #d8c8a6 11px 13px, #3b2616 13px 17px);
+    box-shadow: inset 0 18px 24px rgba(0,0,0,.45); }
+  .drawer::before { content: ""; position: absolute; left: -30px; right: -30px; top: -40px; height: 40px; border-radius: 10px 10px 0 0;
+    background: linear-gradient(#8f6139, #5b3a21); }
+  .stamps { position: absolute; right: 26px; top: 1px; bottom: 0; width: 20px;
+    background: repeating-linear-gradient(to bottom, var(--red) 0 8px, transparent 8px 17px); opacity: .85; }
+  .dividers { position: absolute; left: 30px; top: 0; bottom: 0; width: 90px;
+    background: repeating-linear-gradient(to bottom, transparent 0 170px, var(--kraft) 170px 187px, transparent 187px 187px); }
+  .plate { position: absolute; left: 50%; top: -34px; width: 130px; height: 28px; margin-left: -65px; border-radius: 5px;
+    background: linear-gradient(#e2c27a, #b8913f 60%, #9c7a30); box-shadow: inset 0 0 0 3px rgba(60, 40, 10, .45); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" class="abs" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.85" result="speckle"/>
+      <feComposite in="SourceGraphic" in2="speckle" operator="in" result="speckled"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="speckled" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="airmail top"></div><div class="airmail bottom"></div>
+
+<div class="abs scene">
+  <div class="drawer">
+    <div class="plate"></div>
+    <div class="dividers"></div>
+    <div class="stamps"></div>
+  </div>
+</div>
+
+<h1 class="abs figure"><span class="number">2,4 Mio.</span><span class="unit">Zeilen nach 30 Tagen</span></h1>
+<svg class="abs underline stamp-ink" viewBox="0 0 900 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M6 20 C200 8 500 30 894 12" fill="none" stroke="#c4302b" stroke-width="14" stroke-linecap="round"/>
+</svg>
+<script>document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready'))));</script>
+</body>
+</html>

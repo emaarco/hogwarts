@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>07 · Ein Commit</title>
+<link rel="stylesheet" href="/brand/brand.css">
+<script src="/steps.js"></script>
+<style>
+  body { position: relative; font-family: var(--font); background: var(--grau); color: var(--schwarz); }
+
+  /* The database is the blue field. The grey field on the right stays empty: slide 8 puts relay and broker there. */
+  .field-database { position: absolute; left: 0; top: 0; width: 1300px; height: 1080px; background: var(--blau); }
+
+  .table { position: absolute; left: 140px; width: 840px; box-sizing: border-box; padding: 40px 56px; background: var(--weiss); }
+  .table--orders { top: 110px; height: 236px; }
+  .table--outbox { top: 404px; height: 536px; }
+  .table-name { margin: 0 0 36px; font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+
+  .row { font-family: var(--font-mono); font-size: 40px; font-weight: 500; line-height: 1; white-space: pre; }
+  .row-line { display: block; height: 84px; line-height: 84px; box-sizing: border-box; border-top: 4px solid var(--schwarz); }
+  .row-line--highlight { margin: 0 -56px; padding: 0 56px; background: var(--schwarz); color: var(--weiss); border-top: none; font-weight: 700; }
+  .row-line--highlight + .row-line { border-top: none; }
+
+  /* The bracket: open (white) until click 3 closes its gap and turns it green. */
+  .bracket-half { position: absolute; left: 1004px; width: 64px; box-sizing: border-box; border: 24px solid var(--weiss); border-left: none; }
+  .bracket-half--top { top: 110px; height: 364px; border-bottom: none; }
+  .bracket-half--bottom { top: 576px; height: 364px; border-top: none; }
+  .bracket-joint { position: absolute; left: 1044px; top: 470px; width: 24px; height: 110px; background: var(--gruen); transform-origin: 50% 50%; }
+  body.is-ready .bracket-half { transition: border-color 400ms ease 150ms; }
+  body.is-ready .bracket-joint { transition: opacity 300ms ease, transform 450ms cubic-bezier(.2,.8,.2,1); }
+  .bracket-joint.is-hidden { transform: scaleY(0); }
+  body[data-current-step="3"] .bracket-half { border-color: var(--gruen); }
+
+  .commit-label { position: absolute; left: 1112px; top: 525px; margin: 0; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--gruen); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="field-database"></div>
+
+  <section class="table table--orders">
+    <h2 class="table-name">orders</h2>
+    <div class="row" data-step="1"><span class="row-line">id = 4711</span></div>
+  </section>
+
+  <section class="table table--outbox">
+    <h2 class="table-name">outbox</h2>
+    <div class="row" data-step="2"><span class="row-line row-line--highlight">id</span><span class="row-line">aggregate_id = 4711</span><span class="row-line">type         = OrderCreated</span><span class="row-line">sent_at      = null</span></div>
+  </section>
+
+  <div class="bracket-half bracket-half--top"></div>
+  <div class="bracket-half bracket-half--bottom"></div>
+  <div class="bracket-joint" data-step="3"></div>
+  <p class="commit-label" data-step="3">ein Commit</p>
+</body>
+</html>

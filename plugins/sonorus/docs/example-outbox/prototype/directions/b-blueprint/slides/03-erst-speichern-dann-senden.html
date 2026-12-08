@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>03 · Erst speichern, dann senden</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Blueprint sheet: shared across every slide of direction B ---- */
+  :root {
+    --ground: #0d3c70;
+    --plate: #114783;
+    --ink: #eef6ff;
+    --ink-dim: rgba(238, 246, 255, .5);
+    --ink-faint: rgba(238, 246, 255, .2);
+    --cyan: #5fd6ff;
+    --orange: #ff8c2b;
+    --signal: #7dffb2;
+    --display: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+  body {
+    position: relative; color: var(--ink); font-family: var(--display);
+    background:
+      radial-gradient(ellipse 70% 65% at 50% 48%, rgba(120, 190, 255, .11), rgba(0, 0, 0, 0) 70%),
+      radial-gradient(ellipse 120% 120% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(2, 16, 40, .5) 100%),
+      linear-gradient(rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(90deg, rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--ground);
+  }
+  svg.layer { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .display { font-family: var(--display); }
+  .mono { font-family: var(--mono); }
+  .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.5; }
+  .bold { stroke-width: 5; }
+  .dim { stroke: var(--ink-dim); }
+  .faint { stroke: var(--ink-faint); }
+  .cyan { stroke: var(--cyan); }
+  .warn { stroke: var(--orange); }
+  .hidden-line { stroke-dasharray: 10 8; }
+  .center-line { stroke-dasharray: 40 8 6 8; }
+  .pen { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.6, 0, .3, 1); }
+  .is-hidden .pen { stroke-dashoffset: 100; }
+
+
+  /* ---- This slide ---- */
+  .code { font-family: var(--mono); font-size: 44px; fill: var(--ink); }
+  .code .keyword { fill: var(--ink-dim); }
+  .code .annotation { fill: var(--cyan); }
+  .code .string { fill: #a9e9ff; }
+  .after-crash, .send-node, .code-send, .kafka .line { transition: opacity 400ms ease, stroke 400ms ease; }
+  body[data-current-step="2"] .after-crash,
+  body[data-current-step="3"] .after-crash { stroke-dasharray: 6 12; opacity: .45; }
+  body[data-current-step="3"] .send-node,
+  body[data-current-step="3"] .code-send { opacity: .3; }
+  body[data-current-step="3"] .kafka .line { stroke: var(--orange); }
+</style>
+</head>
+<body data-sheet="03" data-sheets="12">
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="axis-head" viewBox="0 0 24 24" refX="20" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2,4 L22,12 L2,20 Z" fill="#eef6ff"/>
+    </marker>
+    <pattern id="hatch-orange" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="18" stroke="#ff8c2b" stroke-width="4" opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <!-- detail A: the five-liner -->
+  <rect x="150" y="104" width="1010" height="376" fill="rgba(6,30,60,.35)" stroke="rgba(238,246,255,.35)" stroke-width="1.5"/>
+  <path d="M150,134 V104 H180 M1130,104 H1160 V134 M1160,450 V480 H1130 M180,480 H150 V450" fill="none" stroke="#eef6ff" stroke-width="3"/>
+  <g class="mono" font-size="28" fill="rgba(238,246,255,.38)" text-anchor="end">
+    <text x="212" y="180">1</text><text x="212" y="244">2</text><text x="212" y="308">3</text><text x="212" y="372">4</text><text x="212" y="436">5</text>
+  </g>
+  <rect data-step="1" x="236" y="141" width="904" height="54" fill="rgba(95,214,255,.16)"/>
+  <rect data-step="3" x="236" y="333" width="904" height="54" fill="rgba(238,246,255,.07)"/>
+  <text class="code" x="250" y="180"><tspan class="annotation">@Transactional</tspan></text>
+  <text class="code" x="250" y="244"><tspan class="keyword">void</tspan> placeOrder() {</text>
+  <text class="code" x="356" y="308">orders.save(order);</text>
+  <text class="code code-send" x="356" y="372">kafka.send(<tspan class="string">"orders"</tspan>, event);</text>
+  <text class="code" x="250" y="436">}</text>
+
+  <!-- leaders from code to timeline -->
+  <line data-step="1" class="line cyan thin hidden-line" x1="360" y1="480" x2="360" y2="690"/>
+  <line class="line thin dim hidden-line send-node" x1="1040" y1="480" x2="1040" y2="690"/>
+
+  <!-- timeline -->
+  <line class="line" x1="160" y1="790" x2="700" y2="790"/>
+  <line class="line after-crash" x1="700" y1="790" x2="1190" y2="790" marker-end="url(#axis-head)"/>
+  <g class="line thin dim">
+    <path d="M190,782 V798 M250,782 V798 M310,782 V798 M430,782 V798 M490,782 V798 M550,782 V798 M610,782 V798 M670,782 V798"/>
+    <path class="after-crash" d="M790,782 V798 M850,782 V798 M910,782 V798 M970,782 V798 M1110,782 V798 M1170,782 V798"/>
+  </g>
+  <text x="1188" y="850" class="mono" font-size="32" font-style="italic" fill="rgba(238,246,255,.6)" text-anchor="end">t</text>
+
+  <!-- send(): planned at click 0, grey at click 3 -->
+  <g class="send-node">
+    <circle cx="1040" cy="790" r="16" fill="#0d3c70" stroke="#eef6ff" stroke-width="3"/>
+    <text x="1040" y="744" class="mono" font-size="44" font-weight="600" fill="#eef6ff" text-anchor="middle">send()</text>
+  </g>
+  <line data-step="3" class="line dim" x1="950" y1="728" x2="1130" y2="728" stroke-width="4"/>
+
+  <!-- click 1: COMMIT -->
+  <g data-step="1">
+    <circle cx="360" cy="790" r="18" fill="#5fd6ff"/>
+    <text x="360" y="744" class="mono" font-size="44" font-weight="700" fill="#5fd6ff" text-anchor="middle">COMMIT</text>
+  </g>
+
+  <!-- click 2: crash -->
+  <g data-step="2">
+    <path d="M724,610 L664,790 H706 L668,950 L760,750 H716 L758,610 Z" fill="#ff8c2b" stroke="#0d3c70" stroke-width="4" stroke-linejoin="round"/>
+    <text x="712" y="588" class="display" font-size="76" font-weight="700" fill="#ff8c2b" text-anchor="middle">Crash</text>
+  </g>
+
+  <!-- end state: detail B -->
+  <rect x="1250" y="104" width="600" height="806" fill="none" stroke="rgba(238,246,255,.35)" stroke-width="1.5"/>
+  <path d="M1250,134 V104 H1280 M1820,104 H1850 V134 M1850,880 V910 H1820 M1280,910 H1250 V880" fill="none" stroke="#eef6ff" stroke-width="3"/>
+  <line class="line thin faint center-line" x1="1196" y1="790" x2="1250" y2="790"/>
+
+  <!-- database -->
+  <line class="line thin faint center-line" x1="1405" y1="150" x2="1405" y2="880"/>
+  <path class="line" d="M1285,230 V810 A120,34 0 0 0 1525,810 V230" fill="rgba(95,214,255,.06)"/>
+  <ellipse class="line" cx="1405" cy="230" rx="120" ry="34" fill="rgba(95,214,255,.1)"/>
+  <path class="line thin dim" d="M1285,423 A120,34 0 0 0 1525,423 M1285,616 A120,34 0 0 0 1525,616"/>
+  <g data-step="1">
+    <rect x="1315" y="476" width="180" height="84" rx="4" fill="#114783" stroke="#eef6ff" stroke-width="3"/>
+    <text x="1405" y="533" class="mono" font-size="42" font-weight="600" fill="#eef6ff" text-anchor="middle">#4711</text>
+  </g>
+
+  <!-- kafka log: empty segments -->
+  <g class="kafka">
+    <rect class="line" x="1625" y="200" width="160" height="650" rx="12" fill="rgba(95,214,255,.06)"/>
+    <path class="line thin" d="M1625,265 H1785 M1625,330 H1785 M1625,395 H1785 M1625,460 H1785 M1625,525 H1785 M1625,590 H1785 M1625,655 H1785 M1625,720 H1785 M1625,785 H1785"/>
+  </g>
+  <g data-step="3">
+    <rect x="1627" y="202" width="156" height="646" rx="11" fill="url(#hatch-orange)"/>
+    <rect x="1625" y="200" width="160" height="650" rx="12" fill="none" stroke="#ff8c2b" stroke-width="5"/>
+    <path class="line warn cloud" data-cloud="1705,525,106,362,30"/>
+  </g>
+</svg>
+
+<script>
+  /* Blueprint sheet: drawing frame, zone grid, title block, revision clouds. */
+  (() => {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const { sheet, sheets = '12', frameGap = '' } = document.body.dataset;
+    const [gapStart, gapEnd] = frameGap ? frameGap.split(',').map(Number) : [];
+    const outer = 24, inner = 64, width = 1920, height = 1080;
+
+    const bottomEdge = (y) => gapStart === undefined
+      ? `M${y === height - outer ? outer : inner},${y} H${y === height - outer ? width - outer : width - inner}`
+      : `M${y === height - outer ? outer : inner},${y} H${gapStart} M${gapEnd},${y} H${y === height - outer ? width - outer : width - inner}`;
+    const frameOutline = (inset, bottom) =>
+      `M${inset},${height - inset} V${inset} H${width - inset} V${height - inset} ${bottomEdge(bottom)}`;
+
+    const zoneColumns = 8, zoneRows = 4;
+    const columnWidth = (width - 2 * outer) / zoneColumns, rowHeight = (height - 2 * outer) / zoneRows;
+    let zones = '';
+    for (let column = 0; column < zoneColumns; column++) {
+      const x = outer + columnWidth * (column + .5);
+      zones += `<text x="${x}" y="54" text-anchor="middle">${column + 1}</text>`;
+      const boundaryX = outer + columnWidth * column;
+      const insideGap = gapStart !== undefined && boundaryX > gapStart && boundaryX < gapEnd;
+      if (column > 0) zones += `<path d="M${boundaryX},${outer} V${inner}${insideGap ? '' : ` M${boundaryX},${height - inner} V${height - outer}`}"/>`;
+    }
+    for (let row = 0; row < zoneRows; row++) {
+      const y = outer + rowHeight * (row + .5) + 10;
+      const letter = 'ABCD'[row];
+      zones += `<text x="44" y="${y}" text-anchor="middle">${letter}</text><text x="${width - 44}" y="${y}" text-anchor="middle">${letter}</text>`;
+      if (row > 0) zones += `<path d="M${outer},${outer + rowHeight * row} H${inner} M${width - inner},${outer + rowHeight * row} H${width - outer}"/>`;
+    }
+
+    const titleBlock = `
+      <g class="title-block">
+        <rect x="1536" y="936" width="320" height="80" fill="rgba(13,60,112,.92)" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1616,936 V1016" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1556,964 H1596 V996 H1556 Z M1556,964 L1576,980 L1596,964" fill="none" stroke="#5fd6ff" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="1642" y="992" font-family="SF Mono, Menlo, monospace" font-size="44" font-weight="600" fill="#eef6ff">${sheet}</text>
+        <text x="1712" y="992" font-family="SF Mono, Menlo, monospace" font-size="30" fill="rgba(238,246,255,.5)">/ ${sheets}</text>
+      </g>`;
+
+    const centeringMarks = `
+      <path d="M960,24 L948,${inner - 8} H972 Z M960,${height - 24} L948,${height - inner + 8} H972 Z M24,540 L${inner - 8},528 V552 Z M${width - 24},540 L${width - inner + 8},528 V552 Z" fill="rgba(238,246,255,.35)"/>`;
+
+    const frame = document.createElementNS(svgNamespace, 'svg');
+    frame.setAttribute('class', 'layer');
+    frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    frame.innerHTML = `
+      <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .09 0 0 0 0"/></filter>
+      <rect width="${width}" height="${height}" filter="url(#paper-grain)"/>
+      <path d="${frameOutline(outer, height - outer)}" fill="none" stroke="rgba(238,246,255,.45)" stroke-width="2"/>
+      <path d="${frameOutline(inner, height - inner)}" fill="none" stroke="rgba(238,246,255,.6)" stroke-width="3"/>
+      <g fill="rgba(238,246,255,.38)" stroke="rgba(238,246,255,.35)" stroke-width="1.5" font-family="SF Mono, Menlo, monospace" font-size="28">${zones}</g>
+      ${centeringMarks}
+      ${titleBlock}`;
+    document.body.prepend(frame);
+
+    /* Revision cloud: scalloped ellipse, data-cloud="cx,cy,rx,ry,bumps". */
+    document.querySelectorAll('[data-cloud]').forEach((path) => {
+      const [cx, cy, rx, ry, bumps] = path.dataset.cloud.split(',').map(Number);
+      const points = Array.from({ length: bumps + 1 }, (_, index) => {
+        const angle = (index / bumps) * Math.PI * 2;
+        return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)];
+      });
+      const d = points.reduce((result, [x, y], index) => {
+        if (index === 0) return `M${x.toFixed(1)},${y.toFixed(1)}`;
+        const [previousX, previousY] = points[index - 1];
+        const radius = Math.hypot(x - previousX, y - previousY) * .58;
+        return `${result} A${radius.toFixed(1)},${radius.toFixed(1)} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;
+      }, '');
+      path.setAttribute('d', d);
+    });
+  })();
+</script>
+</body>
+</html>

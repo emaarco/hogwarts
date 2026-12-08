@@ -1,0 +1,62 @@
+/* The deck template's slide frame, rebuilt at 1920×1080 (Slidev canvas 980 wide, so ×1.96).
+   Every slide uses one of three frames; only .frame-stage is free to design.
+   Source: slidev-deck-template toolkit layouts content.vue, section.vue, cover.vue,
+   global/ChapterFooter.vue and global/ProgressBar.vue. */
+
+body.frame { font-family: var(--font); color: var(--schwarz); position: relative; }
+
+/* ---- Content frame: the everyday slide ------------------------------------ */
+body.frame-content { background: var(--grau); }
+body.frame-content::before {                     /* deck progress, set --progress per slide */
+  content: ''; position: absolute; top: 0; left: 0; height: 8px; width: var(--progress, 0%);
+  background: linear-gradient(90deg, var(--blau), var(--gruen)); border-radius: 0 4px 4px 0; z-index: 50;
+}
+.frame-content .frame-inner {
+  position: absolute; inset: 0; padding: 55px 157px 96px;
+  display: flex; flex-direction: column;
+}
+.frame-content .frame-head { flex: 0 0 auto; margin-bottom: 40px; }
+.frame-content .frame-head::before {             /* the short gradient bar above the eyebrow */
+  content: ''; display: block; width: 110px; height: 11px; border-radius: 999px;
+  background: var(--gradient-brand); margin-bottom: 22px;
+}
+.frame-eyebrow {
+  margin: 0 0 18px; font-size: 28px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--blau);
+}
+.frame-title {
+  margin: 0; max-width: 1500px; font-size: 66px; line-height: 1.1; font-weight: 800;
+  letter-spacing: -0.02em; color: var(--schwarz);
+}
+.frame-stage { position: relative; flex: 1 1 auto; min-height: 0; }   /* free picture area */
+.frame-foot {                                     /* chapter footer: date · NN · chapter · n/N */
+  position: absolute; left: 63px; bottom: 24px; font-size: 22px; font-weight: 600;
+  letter-spacing: 0.03em; color: color-mix(in srgb, var(--schwarz) 72%, var(--weiss));
+}
+
+/* ---- Section frame: chapter break ------------------------------------------ */
+body.frame-section { background: var(--grau); }
+.frame-section .frame-ghost {
+  position: absolute; right: 125px; bottom: 30px; font-size: 750px; line-height: 1;
+  font-weight: 900; letter-spacing: -0.04em; color: var(--blau); opacity: 0.07; user-select: none;
+}
+.frame-section .frame-inner {
+  position: absolute; inset: 0; padding: 0 157px; display: flex; flex-direction: column; justify-content: center;
+}
+.frame-section .frame-inner::before {
+  content: ''; display: block; width: 141px; height: 13px; border-radius: 999px;
+  background: var(--gradient-brand); margin-bottom: 63px;
+}
+.frame-section .frame-title { font-size: 97px; line-height: 1.08; }
+.frame-section .frame-lead { margin: 55px 0 0; max-width: 1190px; font-size: 38px; font-weight: 500; color: color-mix(in srgb, var(--schwarz) 72%, var(--weiss)); }
+
+/* ---- Cover frame: opening and closing on the mesh --------------------------- */
+body.frame-cover { color: var(--weiss); }
+.frame-cover .frame-inner {
+  position: absolute; inset: 0; z-index: 2; padding: 0 125px; max-width: 1760px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.frame-cover .frame-eyebrow { color: var(--gruen); }
+.frame-cover .frame-title { font-size: 113px; line-height: 1.05; font-weight: 900; color: var(--weiss); text-shadow: 0 4px 48px rgba(29, 29, 29, 0.35); }
+.frame-cover .frame-lead { margin: 40px 0 0; max-width: 1320px; font-size: 44px; color: rgba(255, 255, 255, 0.88); }
+.frame-cover .frame-logo { position: absolute; z-index: 2; left: 125px; bottom: 63px; height: 55px; }

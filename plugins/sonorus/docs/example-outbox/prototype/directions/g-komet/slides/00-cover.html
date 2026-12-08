@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>00 · Outbox Pattern</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* G: Komet. The one picture element on the cover: the comet crosses the mesh once and comes to rest. */
+  .route { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1; pointer-events: none; overflow: visible; }
+  .route path { fill: none; stroke: #FFFFFF; stroke-opacity: .5; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 21; }
+
+  .komet { --k: 1.9; position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
+    width: calc(132px * var(--k)); height: calc(28px * var(--k));
+    offset-path: path("M -120 900 C 520 880 1180 760 1560 520 S 1900 210 2080 150");
+    offset-anchor: calc(118px * var(--k)) 50%; offset-rotate: auto; offset-distance: 79%; }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .komet .tail { transform-origin: 118px 14px; animation: breathe 1.8s ease-in-out infinite alternate; }
+  @keyframes breathe { from { transform: scaleX(.88); } to { transform: scaleX(1.04); } }
+
+  /* Played once when the slide opens without ?step; with ?step it opens at rest. */
+  html.play .komet { animation: cross 3.4s cubic-bezier(.3, .1, .2, 1) both; }
+  html.play .route path { animation: trace 3.4s cubic-bezier(.3, .1, .2, 1) both; }
+  @keyframes cross { from { offset-distance: 0%; } to { offset-distance: 79%; } }
+  @keyframes trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 21; } }
+</style>
+<script>if (!new URLSearchParams(location.search).has('step')) document.documentElement.classList.add('play');</script>
+</head>
+<body class="frame frame-cover">
+  <div class="mesh"></div>
+  <svg class="route" viewBox="0 0 1920 1080" aria-hidden="true"><path pathLength="100" d="M -120 900 C 520 880 1180 760 1560 520 S 1900 210 2080 150"/></svg>
+  <div class="komet" aria-hidden="true"><svg viewBox="0 0 132 28"><defs><linearGradient id="kt" x1="0" x2="1"><stop offset="0" stop-color="#00E676" stop-opacity="0"/><stop offset=".75" stop-color="#00E676" stop-opacity=".6"/><stop offset="1" stop-color="#00E676"/></linearGradient></defs><path class="tail" d="M0 14 C40 13.5 82 7.5 118 4 L118 24 C82 20.5 40 14.5 0 14 Z" fill="url(#kt)"/><circle cx="118" cy="14" r="10" fill="#00E676" stroke="#FFFFFF" stroke-width="2"/></svg></div>
+  <div class="frame-inner">
+    <p class="frame-eyebrow">Knowledge Sharing</p>
+    <h1 class="frame-title">Outbox Pattern</h1>
+    <p class="frame-lead">Events, die nicht verloren gehen</p>
+  </div>
+  <img class="frame-logo" src="/brand/logo/miragon-logo-weiss.svg" alt="Miragon">
+</body></html>

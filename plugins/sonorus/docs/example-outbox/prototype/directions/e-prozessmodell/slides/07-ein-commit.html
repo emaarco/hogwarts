@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>07 – Das Event landet in derselben Transaktion</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); }
+  .canvas { position: absolute; inset: 0; background-color: var(--weiss);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--blau) 22%, var(--weiss)) 2px, transparent 2.6px);
+    background-size: 40px 40px; background-position: 20px 20px; }
+  .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .stage text { font-family: var(--font); fill: var(--schwarz); }
+  .stage .mono { font-family: var(--font-mono); }
+  .el { fill: var(--weiss); stroke: var(--blau); stroke-width: 4; }
+  .line { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .flow { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .tint { fill: color-mix(in srgb, var(--blau) 9%, var(--weiss)); }
+  .bar { fill: color-mix(in srgb, var(--blau) 18%, var(--weiss)); }
+  .watermark { position: absolute; right: 64px; bottom: 48px; height: 30px; }
+
+  /* The transaction subprocess: a faint dashed outline until click 3 draws its double border shut. */
+  .tx-ghost { fill: none; stroke: color-mix(in srgb, var(--blau) 35%, var(--weiss)); stroke-width: 4; stroke-dasharray: 12 10; }
+  .tx { fill: none; stroke: var(--blau); stroke-width: 5; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  body.is-ready .tx { transition: stroke-dashoffset 1100ms cubic-bezier(.6,0,.2,1); }
+  body[data-current-step="3"] .tx { stroke-dashoffset: 0; }
+
+  .token { position: absolute; left: 0; top: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%;
+    background: var(--gruen); border: 5px solid var(--schwarz);
+    offset-path: path("M200 400 H 550 V 750 H 1324"); offset-rotate: 0deg; offset-anchor: center; offset-distance: 0px; }
+  body.is-ready .token { transition: offset-distance 1000ms cubic-bezier(.45,0,.2,1); }
+  body[data-current-step="1"] .token { offset-distance: 460px; }
+  body[data-current-step="2"] .token { offset-distance: 1350px; }
+  body[data-current-step="3"] .token { offset-distance: 1474px; }
+</style>
+</head>
+<body>
+<div class="canvas"></div>
+<svg class="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 3 L18 10 L2 17 Z" fill="#335DE5"/>
+    </marker>
+    <symbol id="store" viewBox="0 0 44 48">
+      <path d="M3 9 a19 6 0 0 1 38 0 v30 a19 6 0 0 1 -38 0 Z" fill="#FFFFFF" stroke="#335DE5" stroke-width="3.5"/>
+      <path d="M3 9 a19 6 0 0 0 38 0 M3 15 a19 6 0 0 0 38 0" fill="none" stroke="#335DE5" stroke-width="3"/>
+    </symbol>
+  </defs>
+
+  <!-- transaction subprocess "ein Commit" -->
+  <rect class="tx-ghost" x="100" y="130" width="1300" height="840" rx="30"/>
+  <rect class="tx" pathLength="1" x="100" y="130" width="1300" height="840" rx="30"/>
+  <rect class="tx" pathLength="1" x="113" y="143" width="1274" height="814" rx="20" style="stroke-width: 4"/>
+  <text data-step="3" x="156" y="222" font-size="56" font-weight="700" style="fill: #2447C2">ein Commit</text>
+
+  <!-- start event -->
+  <circle class="el" cx="200" cy="400" r="34"/>
+  <path class="flow" d="M234 400 H 298" marker-end="url(#arrow)"/>
+
+  <!-- table orders -->
+  <rect class="el" x="300" y="290" width="500" height="220" rx="14"/>
+  <use href="#store" x="326" y="306" width="44" height="48"/>
+  <text class="mono" x="388" y="346" font-size="44" font-weight="700">orders</text>
+  <path class="line" d="M300 370 H 800 M300 440 H 800" stroke-width="3"/>
+  <rect class="bar" x="330" y="394" width="100" height="22" rx="4"/>
+  <rect class="bar" x="470" y="394" width="180" height="22" rx="4"/>
+  <rect class="bar" x="680" y="394" width="90" height="22" rx="4"/>
+  <g data-step="1">
+    <rect class="tint" x="302" y="442" width="496" height="66" rx="0"/>
+    <text class="mono" x="330" y="489" font-size="38" font-weight="700">4711</text>
+    <rect class="bar" x="620" y="464" width="150" height="22" rx="4"/>
+  </g>
+
+  <path class="flow" d="M550 512 H 550 V 588" marker-end="url(#arrow)"/>
+
+  <!-- table outbox with its readable row -->
+  <rect class="tint" x="302" y="672" width="108" height="156"/>
+  <rect class="el" x="300" y="590" width="900" height="240" rx="14"/>
+  <use href="#store" x="326" y="606" width="44" height="48"/>
+  <text class="mono" x="388" y="646" font-size="44" font-weight="700">outbox</text>
+  <path class="line" d="M300 670 H 1200" stroke-width="3"/>
+  <path class="line" d="M300 740 H 1200 M410 670 V 830 M700 670 V 830 M1000 670 V 830" stroke-width="2" style="stroke: color-mix(in srgb, #335DE5 40%, #FFFFFF)"/>
+  <rect x="300" y="670" width="110" height="160" fill="none" stroke="#335DE5" stroke-width="6"/>
+  <text class="mono" x="355" y="717" font-size="32" font-weight="700" text-anchor="middle">id</text>
+  <text class="mono" x="555" y="717" font-size="32" text-anchor="middle">aggregate_id</text>
+  <text class="mono" x="850" y="717" font-size="32" text-anchor="middle">type</text>
+  <text class="mono" x="1100" y="717" font-size="32" text-anchor="middle">sent_at</text>
+  <g data-step="2">
+    <text class="mono" x="355" y="799" font-size="38" font-weight="700" text-anchor="middle">1</text>
+    <text class="mono" x="555" y="799" font-size="38" text-anchor="middle">4711</text>
+    <text class="mono" x="850" y="799" font-size="36" text-anchor="middle">OrderCreated</text>
+    <text class="mono" x="1100" y="799" font-size="38" text-anchor="middle">null</text>
+  </g>
+
+  <!-- end event -->
+  <path class="flow" d="M1200 750 H 1288" marker-end="url(#arrow)"/>
+  <circle class="el" cx="1324" cy="750" r="34" stroke-width="8"/>
+</svg>
+<div class="token"></div>
+<img class="watermark" src="/brand/logo/miragon-logo-gruen.svg" alt="Miragon">
+</body>
+</html>

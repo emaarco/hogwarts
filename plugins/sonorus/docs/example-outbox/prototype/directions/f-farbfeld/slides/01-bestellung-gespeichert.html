@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>01 · #4711 gespeichert</title>
+<link rel="stylesheet" href="/brand/brand.css">
+<script src="/steps.js"></script>
+<style>
+  body { position: relative; font-family: var(--font); background: var(--grau); color: var(--schwarz); }
+
+  /* Two fields: the database side (blue) and the waiting services (grey). The field edge is the system boundary. */
+  .field-database { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; background: var(--blau); }
+
+  .order-number { position: absolute; left: 112px; top: 150px; margin: 0; font-size: 270px; font-weight: 700; line-height: 1; letter-spacing: -0.045em; color: var(--weiss); }
+  .order-saved { position: absolute; left: 120px; top: 452px; display: flex; align-items: center; gap: 36px; font-size: 112px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--weiss); }
+  .order-saved svg { width: 112px; height: 112px; flex: none; }
+
+  .services-waiting { position: absolute; left: 1180px; top: 150px; margin: 0; font-size: 136px; font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; }
+
+  /* Three waiting services: hollow squares, the first one is the Versand. */
+  .service { position: absolute; top: 690px; width: 150px; height: 150px; box-sizing: border-box; border: 16px solid var(--schwarz); }
+  .service--versand { left: 1360px; background: var(--schwarz); }
+  .service--rechnung { left: 1546px; }
+  .service--lager { left: 1732px; }
+
+  /* The event arrow: white on blue, black on grey, one continuous bar until it breaks at the field edge. */
+  .arrow-start { position: absolute; left: 120px; top: 749px; width: 960px; height: 32px; background: var(--weiss); }
+  .arrow-end { position: absolute; left: 1080px; top: 749px; width: 200px; height: 32px; background: var(--schwarz); transform-origin: 0 50%; }
+  .arrow-end::after { content: ''; position: absolute; left: 196px; top: -34px; border-left: 64px solid var(--schwarz); border-top: 50px solid transparent; border-bottom: 50px solid transparent; }
+  body.is-ready .arrow-end { transition: transform 700ms cubic-bezier(.55,0,.8,.4), left 700ms cubic-bezier(.55,0,.8,.4); }
+  body[data-current-step="1"] .arrow-end { left: 1120px; transform: translateY(196px) rotate(9deg); }
+
+  /* The break: a jagged bite out of the bar's end, in the colour of the blue field. */
+  .arrow-break { position: absolute; left: 940px; top: 729px; width: 140px; height: 72px; background: var(--blau); clip-path: polygon(46% 0, 100% 0, 100% 100%, 40% 100%, 74% 70%, 28% 50%, 72% 30%); }
+
+  .wordmark { position: absolute; left: 120px; bottom: 96px; height: 44px; }
+</style>
+</head>
+<body>
+  <div class="field-database"></div>
+
+  <p class="order-number">#4711</p>
+  <div class="order-saved">
+    <svg viewBox="0 0 112 112" aria-hidden="true"><polyline points="10,60 42,92 104,22" fill="none" stroke="#00E676" stroke-width="22" stroke-linecap="square"/></svg>
+    <span>gespeichert</span>
+  </div>
+
+  <p class="services-waiting">Versand<br>wartet</p>
+  <div class="service service--versand"></div>
+  <div class="service service--rechnung"></div>
+  <div class="service service--lager"></div>
+
+  <div class="arrow-start"></div>
+  <div class="arrow-end"></div>
+  <div class="arrow-break" data-step="1"></div>
+
+  <img class="wordmark" src="/brand/logo/miragon-logo-weiss.svg" alt="Miragon">
+</body>
+</html>

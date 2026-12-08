@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>03 · Erst speichern, dann senden</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* ---- G: Komet, shared ---- */
+  .canvas, .canvas * { box-sizing: border-box; }
+  .canvas { position: absolute; left: 0; top: 50%; width: 1606px; height: 640px; transform: translateY(-50%); }
+  .canvas > svg { position: absolute; left: 0; top: 0; width: 1606px; height: 640px; overflow: visible; }
+  .line { fill: none; stroke: var(--blau); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .node { fill: var(--weiss); stroke: var(--blau); stroke-width: 3; }
+  .label { position: absolute; font-size: 34px; font-weight: 600; line-height: 1; white-space: nowrap; }
+  .quiet { color: color-mix(in srgb, var(--schwarz) 62%, var(--weiss)); }
+  .mono { font-family: var(--font-mono); }
+  .komet { --k: 1.4; position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+    width: calc(132px * var(--k)); height: calc(28px * var(--k));
+    offset-anchor: calc(118px * var(--k)) 50%; offset-rotate: auto; }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .komet .tail { transform-origin: 118px 14px; animation: breathe 1.8s ease-in-out infinite alternate; }
+  @keyframes breathe { from { transform: scaleX(.88); } to { transform: scaleX(1.04); } }
+  :root { --aus: color-mix(in srgb, var(--schwarz) 28%, var(--grau)); }
+
+  /* ---- This slide ---- */
+  .code { position: absolute; left: 0; top: 0; width: 900px; height: 300px; padding: 25px 44px; background: var(--weiss);
+    border: 2px solid color-mix(in srgb, var(--blau) 28%, var(--weiss)); border-radius: 22px;
+    font-family: var(--font-mono); font-size: 34px; line-height: 50px; white-space: pre; }
+  .code .kw { color: var(--blau-link); font-weight: 600; }
+  .code .line-row { display: flex; align-items: center; gap: 18px; height: 50px; }
+  body.is-ready .code .send { transition: color 400ms ease; }
+  body[data-current-step="3"] .code .send, body[data-current-step="3"] .code .send .kw { color: var(--aus); }
+
+  .tl-label { position: absolute; top: 416px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 32px; font-weight: 700; line-height: 1; }
+  .crash-label { position: absolute; top: 414px; left: 540px; transform: translateX(-50%); font-size: 36px; font-weight: 700; line-height: 1; color: var(--fehler); }
+  .db-card { position: absolute; left: 1210px; top: 118px; width: 280px; height: 100px; background: var(--weiss);
+    border: 3px solid var(--blau); border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-family: var(--font-mono); font-size: 44px; font-weight: 700; }
+  .kafka { position: absolute; left: 1140px; top: 420px; width: 420px; height: 160px; background: var(--weiss);
+    border: 3px solid var(--blau); border-radius: 24px; padding: 26px 34px; }
+  .kafka .name { font-size: 34px; font-weight: 600; line-height: 1; }
+  .kafka .slots { display: flex; gap: 14px; margin-top: 30px; }
+  .kafka .slots i { width: 56px; height: 40px; border: 2px solid color-mix(in srgb, var(--blau) 35%, var(--weiss)); border-radius: 8px; }
+  body.is-ready .kafka { transition: border-color 400ms ease, background-color 400ms ease; }
+  body[data-current-step="3"] .kafka { border-color: var(--fehler); background: #FBEEF0; }
+  body[data-current-step="3"] .kafka .slots i { border-color: color-mix(in srgb, var(--fehler) 40%, var(--weiss)); }
+
+  /* Timeline states */
+  body.is-ready .tl, body.is-ready .commit-node, body.is-ready .send-node { transition: stroke 400ms ease, fill 400ms ease; }
+  body:not([data-current-step="0"]) .commit-node { fill: var(--blau); }
+  body[data-current-step="3"] .after-crash { stroke: var(--aus); stroke-dasharray: 3 12; }
+  body[data-current-step="3"] .send-node { stroke: var(--aus); }
+  body.is-ready .send-label { transition: color 400ms ease; }
+  body[data-current-step="3"] .send-label { color: var(--aus); }
+  .fall { fill: none; stroke: var(--aus); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 11; }
+
+  /* The event follows the commit, runs into the crash and drops away. */
+  #komet { offset-path: path("M 30 500 L 540 500 C 572 500 590 545 600 620"); offset-distance: 18%; }
+  body[data-current-step="1"] #komet { offset-distance: 42%; }
+  body[data-current-step="2"] #komet, body[data-current-step="3"] #komet { offset-distance: 100%; opacity: .4; }
+  body.is-ready #komet { transition: offset-distance 1200ms cubic-bezier(.45, 0, .55, 1), opacity 500ms ease 800ms; }
+  body.is-ready[data-current-step="1"] #komet { transition: offset-distance 1000ms cubic-bezier(.45, 0, .55, 1), opacity 300ms ease; }
+</style></head>
+<body class="frame frame-content" style="--progress: 23%">
+  <div class="frame-inner">
+    <header class="frame-head">
+      <p class="frame-eyebrow">Das Problem</p>
+      <h1 class="frame-title">Erst speichern, dann senden: Ein Crash dazwischen verliert das Event</h1>
+    </header>
+    <main class="frame-stage">
+      <div class="canvas">
+        <div class="code"><div class="line-row"><span class="kw">@Transactional</span></div><div class="line-row"><span><span class="kw">void</span> placeOrder() {</span></div><div class="line-row"><span>  orders.save(order);</span><svg data-step="1" width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#335DE5"/><path d="M10.5 18.5 L15.5 23.5 L25.5 13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="line-row send"><span>  kafka.send("orders", event);</span></div><div class="line-row"><span>}</span></div></div>
+
+        <svg viewBox="0 0 1606 640" aria-hidden="true">
+          <!-- Datenbank -->
+          <path class="node" d="M 1140 72 A 210 32 0 0 1 1560 72 V 268 A 210 32 0 0 1 1140 268 Z"/>
+          <path class="line" d="M 1140 72 A 210 32 0 0 0 1560 72"/>
+          <!-- Zeitleiste -->
+          <path class="line tl" d="M 0 500 H 540"/>
+          <path class="line tl after-crash" d="M 540 500 H 1132"/>
+          <path class="line tl after-crash" d="M 1118 488 L 1132 500 L 1118 512"/>
+          <circle class="node commit-node" cx="200" cy="500" r="14"/>
+          <circle class="node send-node" cx="880" cy="500" r="14"/>
+          <g data-step="2">
+            <path class="fall" d="M 540 500 C 572 500 590 545 600 620"/>
+            <circle cx="540" cy="500" r="28" fill="#CD1839"/>
+            <path transform="translate(526 486) scale(1.17)" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" fill="#FFFFFF"/>
+          </g>
+        </svg>
+
+        <div class="db-card" data-step="1">#4711<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#335DE5"/><path d="M10.5 18.5 L15.5 23.5 L25.5 13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="label quiet" style="left: 1350px; top: 318px; transform: translateX(-50%);">Datenbank</span>
+
+        <div class="kafka"><div class="name">Kafka</div><div class="slots"><i></i><i></i><i></i><i></i><i></i></div><svg data-step="3" style="position: absolute; right: 26px; top: 22px;" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#CD1839"/><path d="M 12 12 L 28 28 M 28 12 L 12 28" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg></div>
+
+        <span class="tl-label" style="left: 200px;">COMMIT</span>
+        <span class="crash-label" data-step="2">Crash</span>
+        <span class="tl-label send-label" style="left: 880px;">send()</span>
+
+        <div class="komet" id="komet" aria-hidden="true"><svg viewBox="0 0 132 28"><defs><linearGradient id="kt" x1="0" x2="1"><stop offset="0" stop-color="#00E676" stop-opacity="0"/><stop offset=".75" stop-color="#00E676" stop-opacity=".6"/><stop offset="1" stop-color="#00E676"/></linearGradient></defs><path class="tail" d="M0 14 C40 13.5 82 7.5 118 4 L118 24 C82 20.5 40 14.5 0 14 Z" fill="url(#kt)"/><circle cx="118" cy="14" r="10" fill="#00E676"/></svg></div>
+      </div>
+    </main>
+  </div>
+  <footer class="frame-foot">08.12.2026 · 02 · Das Problem · 1/3</footer>
+</body></html>

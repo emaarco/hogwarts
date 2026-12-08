@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>03 Erst speichern, dann senden</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* Modeler canvas: white card, hairline border, dot grid */
+  .canvas { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; border-radius: 16px;
+    border: 1.5px solid #E6E2E2; background-color: #FFFFFF;
+    background-image: radial-gradient(circle, #E3DFDF 1.6px, transparent 2.2px); background-size: 32px 32px; background-position: 15px 15px; }
+  .diagram { position: absolute; left: 0; top: 0; width: 1606px; height: 656px; overflow: visible; }
+  .diagram text { font-family: var(--font); fill: var(--schwarz); }
+  .diagram .mono { font-family: var(--font-mono); }
+  .shape { fill: #FFFFFF; stroke: var(--schwarz); stroke-width: 3; }
+  .shape.done { fill: #EEF1FD; stroke: var(--blau); }
+  .flow { fill: none; stroke: var(--blau); stroke-width: 3.5; }
+  .msg { fill: none; stroke: var(--blau); stroke-width: 3; stroke-dasharray: 12 9; }
+  .assoc { fill: none; stroke: #8F8A8A; stroke-width: 3; stroke-dasharray: 1 8; stroke-linecap: round; }
+  .label { font-size: 32px; font-weight: 600; }
+  .bracket { fill: none; stroke: var(--schwarz); stroke-width: 3; }
+  /* the running instance */
+  .token { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gruen); box-shadow: 0 0 0 4px var(--schwarz); offset-rotate: 0deg; offset-distance: 0%; z-index: 3; }
+  body.is-ready .token { transition: offset-distance 950ms cubic-bezier(.45, 0, .2, 1), background-color 300ms ease; }
+
+  /* slide: commit, crash, the event never reaches Kafka */
+  .token { offset-path: path('M100,420 H740'); }
+  body[data-current-step="1"] .token { offset-distance: 54.69%; }
+  body[data-current-step="2"] .token, body[data-current-step="3"] .token { offset-distance: 100%; background: var(--fehler); }
+  .commit { transition: none; }
+  body:not([data-current-step="0"]) .commit { fill: #EEF1FD; stroke: var(--blau); }
+  body[data-current-step="3"] .alive { opacity: 0; }
+  body.is-ready .alive, body.is-ready .commit { transition: opacity 300ms ease, fill 300ms ease, stroke 300ms ease; }
+  .diagram .code { font-family: var(--font-mono); font-size: 32px; }
+  .diagram .code .kw { fill: var(--blau-link); }
+  .dead { fill: none; stroke: #8F8A8A; stroke-width: 3; stroke-dasharray: 10 8; }
+</style></head>
+<body class="frame frame-content" style="--progress: 23%">
+  <div class="frame-inner">
+    <header class="frame-head">
+      <p class="frame-eyebrow">Das Problem</p>
+      <h1 class="frame-title">Erst speichern, dann senden: Ein Crash dazwischen verliert das Event</h1>
+    </header>
+    <main class="frame-stage">
+      <div class="canvas">
+        <svg class="diagram" viewBox="0 0 1606 656" aria-hidden="true">
+          <defs>
+            <marker id="seq" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,3 L19,10 L1,17 Z" fill="#335DE5"/></marker>
+            <marker id="msg-end" viewBox="0 0 22 22" refX="20" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,4 L20,11 L2,18 Z" fill="#FFFFFF" stroke="#335DE5" stroke-width="2.5"/></marker>
+            <marker id="msg-end-grey" viewBox="0 0 22 22" refX="20" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,4 L20,11 L2,18 Z" fill="#FFFFFF" stroke="#8F8A8A" stroke-width="2.5"/></marker>
+            <marker id="msg-start" viewBox="0 0 16 16" refX="8" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.5" fill="#FFFFFF" stroke="#335DE5" stroke-width="2.5"/></marker>
+            <marker id="msg-start-grey" viewBox="0 0 16 16" refX="8" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.5" fill="#FFFFFF" stroke="#8F8A8A" stroke-width="2.5"/></marker>
+            <marker id="assoc-end" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M4,3 L17,10 L4,17" fill="none" stroke="#8F8A8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <!-- the five-liner as a text annotation -->
+          <rect data-step="1" x="72" y="122" width="640" height="46" fill="#EEF1FD"/>
+          <rect data-step="1" x="72" y="122" width="5" height="46" fill="#335DE5"/>
+          <path class="bracket" d="M70,24 H40 V264 H70"/>
+          <text class="code" x="92" y="64"><tspan class="kw">@Transactional</tspan></text>
+          <text class="code" x="92" y="110"><tspan class="kw">void</tspan> placeOrder() {</text>
+          <text class="code" x="169" y="156">orders.save(order);</text>
+          <text class="code alive" x="169" y="202">kafka.send("orders", event);</text>
+          <text class="code" x="169" y="202" data-step="3" style="fill:#8F8A8A">kafka.send("orders", event);</text>
+          <path data-step="3" d="M164,191 H708" stroke="#8F8A8A" stroke-width="3"/>
+          <text class="code" x="92" y="248">}</text>
+          <path class="assoc" d="M40,270 L84,388"/>
+
+          <!-- process: start → COMMIT → send() -->
+          <circle class="shape" cx="100" cy="420" r="30"/>
+          <path class="flow" d="M130,420 H190" marker-end="url(#seq)"/>
+          <rect class="shape commit" x="190" y="360" width="260" height="120" rx="16"/>
+          <text class="mono" x="320" y="433" font-size="36" font-weight="700" text-anchor="middle">COMMIT</text>
+          <path class="flow" d="M450,420 H740" marker-end="url(#seq)"/>
+
+          <g class="alive">
+            <rect class="shape" x="740" y="360" width="260" height="120" rx="16"/>
+            <text class="mono" x="870" y="433" font-size="36" font-weight="700" text-anchor="middle">send()</text>
+            <path class="msg" d="M1000,420 H1180" marker-start="url(#msg-start)" marker-end="url(#msg-end)"/>
+          </g>
+          <g data-step="3">
+            <rect x="740" y="360" width="260" height="120" rx="16" fill="#FFFFFF" class="dead"/>
+            <text class="mono" x="870" y="433" font-size="36" font-weight="700" text-anchor="middle" style="fill:#8F8A8A">send()</text>
+            <path class="msg" d="M1000,420 H1180" style="stroke:#8F8A8A" marker-start="url(#msg-start-grey)" marker-end="url(#msg-end-grey)"/>
+          </g>
+
+          <!-- the order lands in the database -->
+          <g data-step="1">
+            <path class="assoc" d="M320,480 V514" marker-end="url(#assoc-end)"/>
+            <path class="shape" d="M260,532 V620 A60,13 0 0 0 380,620 V532"/>
+            <ellipse class="shape" cx="320" cy="532" rx="60" ry="13"/>
+            <path d="M260,542 A60,13 0 0 0 380,542 M260,552 A60,13 0 0 0 380,552" fill="none" stroke="#1D1D1D" stroke-width="3"/>
+            <text class="mono" x="320" y="601" font-size="28" font-weight="700" text-anchor="middle">#4711</text>
+          </g>
+
+          <!-- Kafka -->
+          <rect class="shape" x="1180" y="330" width="380" height="180" rx="3"/>
+          <text x="1212" y="388" font-size="40" font-weight="700">Kafka</text>
+          <g fill="none" stroke="#1D1D1D" stroke-width="3">
+            <rect x="1212" y="420" width="316" height="56" rx="4"/>
+            <path d="M1264.7,420 V476 M1317.3,420 V476 M1370,420 V476 M1422.7,420 V476 M1475.3,420 V476"/>
+          </g>
+          <g data-step="3">
+            <rect x="1180" y="330" width="380" height="180" rx="3" fill="#FBEEF0" stroke="#CD1839" stroke-width="4"/>
+            <text x="1212" y="388" font-size="40" font-weight="700">Kafka</text>
+            <g fill="none" stroke="#CD1839" stroke-width="3">
+              <rect x="1212" y="420" width="316" height="56" rx="4"/>
+              <path d="M1264.7,420 V476 M1317.3,420 V476 M1370,420 V476 M1422.7,420 V476 M1475.3,420 V476"/>
+            </g>
+            <circle cx="1560" cy="330" r="24" fill="#CD1839"/>
+            <path d="M1551,321 l18,18 M1569,321 l-18,18" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- the crash: interrupting error boundary event on send() -->
+          <g data-step="2">
+            <circle cx="790" cy="480" r="30" fill="#FFFFFF" stroke="#CD1839" stroke-width="3"/>
+            <circle cx="790" cy="480" r="24" fill="none" stroke="#CD1839" stroke-width="3"/>
+            <path d="M795,461 L779,484 L789,484 L784,499 L801,475 L791,475 Z" fill="#CD1839" stroke="#CD1839" stroke-width="2" stroke-linejoin="round"/>
+            <text x="790" y="560" font-size="38" font-weight="700" text-anchor="middle" style="fill:#CD1839">Crash</text>
+          </g>
+        </svg>
+        <div class="token" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
+  <footer class="frame-foot">08.12.2026 · 02 · Das Problem · 1/3</footer>
+</body></html>

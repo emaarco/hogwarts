@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>03 – Erst speichern, dann senden</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); }
+  .canvas { position: absolute; inset: 0; background-color: var(--weiss);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--blau) 22%, var(--weiss)) 2px, transparent 2.6px);
+    background-size: 40px 40px; background-position: 20px 20px; }
+  .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .stage text { font-family: var(--font); fill: var(--schwarz); }
+  .stage .mono { font-family: var(--font-mono); }
+  .el { fill: var(--weiss); stroke: var(--blau); stroke-width: 4; }
+  .line { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .flow { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .msg { fill: none; stroke: var(--blau); stroke-width: 4; stroke-dasharray: 14 10; }
+  .assoc { fill: none; stroke: var(--blau); stroke-width: 4; stroke-dasharray: 1 10; stroke-linecap: round; }
+  .watermark { position: absolute; right: 64px; bottom: 48px; height: 30px; }
+
+  /* The code is a BPMN text annotation attached to the process. */
+  .code { position: absolute; left: 176px; top: 78px; margin: 0; font-family: var(--font-mono); font-size: 48px; line-height: 72px; color: var(--schwarz); }
+  .code .ln { display: block; padding: 0 20px; margin-left: -20px; border-left: 6px solid transparent; }
+  .code .kw { color: var(--blau-link); font-weight: 600; }
+  .code .ann { color: var(--blau-link); }
+  body.is-ready .code .ln { transition: background-color 400ms, color 400ms, border-color 400ms; }
+  body:not([data-current-step="0"]) .code .ln-save { background: color-mix(in srgb, var(--blau) 10%, var(--weiss)); border-left-color: var(--blau); }
+  body[data-current-step="3"] .code .ln-send { color: color-mix(in srgb, var(--schwarz) 40%, var(--weiss)); }
+  body[data-current-step="3"] .code .ln-send .kw { color: inherit; }
+
+  /* Click 1: COMMIT completes. */
+  .commit rect, .commit text { transition: none; }
+  body.is-ready .commit rect, body.is-ready .commit text { transition: fill 400ms; }
+  body:not([data-current-step="0"]) .commit rect { fill: var(--blau); }
+  body:not([data-current-step="0"]) .commit text { fill: var(--weiss); }
+
+  /* Click 3: everything after the crash never runs, Kafka stays empty. */
+  .after * { transition: none; }
+  body.is-ready .after * { transition: stroke 400ms, fill 400ms; }
+  body[data-current-step="3"] .after .el,
+  body[data-current-step="3"] .after .flow,
+  body[data-current-step="3"] .after .msg { stroke: color-mix(in srgb, var(--schwarz) 30%, var(--weiss)); }
+  body[data-current-step="3"] .after .el { stroke-dasharray: 12 9; }
+  body[data-current-step="3"] .after .fill { fill: color-mix(in srgb, var(--schwarz) 30%, var(--weiss)); }
+  body[data-current-step="3"] .after text { fill: color-mix(in srgb, var(--schwarz) 42%, var(--weiss)); }
+  body.is-ready .kafka * { transition: stroke 400ms, fill 400ms; }
+  body[data-current-step="3"] .kafka .pool { stroke: var(--fehler); fill: #FBEEF0; }
+  body[data-current-step="3"] .kafka .cell { stroke: var(--fehler); }
+
+  /* The token rides the sequence flow. */
+  .token { position: absolute; left: 0; top: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%;
+    background: var(--gruen); border: 5px solid var(--schwarz);
+    offset-path: path("M160 720 H 880"); offset-rotate: 0deg; offset-anchor: center; offset-distance: 0px; }
+  body.is-ready .token { transition: offset-distance 900ms cubic-bezier(.45,0,.2,1), background-color 300ms; }
+  body[data-current-step="1"] .token { offset-distance: 400px; }
+  body[data-current-step="2"] .token,
+  body[data-current-step="3"] .token { offset-distance: 720px; background: var(--fehler); }
+</style>
+</head>
+<body>
+<div class="canvas"></div>
+<svg class="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 3 L18 10 L2 17 Z" fill="context-stroke"/>
+    </marker>
+    <marker id="msg-end" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M3 3 L18 10 L3 17 Z" fill="#FFFFFF" stroke="context-stroke" stroke-width="2.5"/>
+    </marker>
+    <marker id="msg-start" viewBox="0 0 20 20" refX="10" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="7" fill="#FFFFFF" stroke="context-stroke" stroke-width="3"/>
+    </marker>
+    <marker id="assoc-end" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M4 3 L18 10 L4 17" fill="none" stroke="#335DE5" stroke-width="3"/>
+    </marker>
+  </defs>
+
+  <!-- text annotation bracket and its association to the process -->
+  <path class="line" d="M162 84 H 132 V 440 H 162"/>
+  <path class="assoc" d="M132 444 L 156 680"/>
+
+  <!-- start event -->
+  <circle class="el" cx="160" cy="720" r="36"/>
+  <path class="flow" d="M196 720 H 238" marker-end="url(#arrow)"/>
+
+  <!-- COMMIT -->
+  <g class="commit">
+    <rect class="el" x="240" y="630" width="320" height="180" rx="24"/>
+    <text class="mono" x="400" y="738" font-size="50" font-weight="700" text-anchor="middle">COMMIT</text>
+  </g>
+  <!-- the database it writes to -->
+  <path class="assoc" d="M400 812 V 846" marker-end="url(#assoc-end)"/>
+  <path class="el" d="M320 872 a80 18 0 0 1 160 0 v120 a80 18 0 0 1 -160 0 Z"/>
+  <path class="line" d="M320 872 a80 18 0 0 0 160 0 M320 884 a80 18 0 0 0 160 0" stroke-width="3"/>
+  <text class="mono" data-step="1" x="400" y="964" font-size="36" font-weight="700" text-anchor="middle">#4711</text>
+
+  <!-- flow towards send(); the crash hits between them -->
+  <path class="flow" d="M560 720 H 898" marker-end="url(#arrow)"/>
+
+  <g class="after">
+    <rect class="el" x="900" y="630" width="320" height="180" rx="24"/>
+    <text class="mono" x="1060" y="740" font-size="52" font-weight="700" text-anchor="middle">send()</text>
+    <path class="flow" d="M1220 720 H 1288" marker-end="url(#arrow)"/>
+    <!-- message end event -->
+    <circle class="el" cx="1330" cy="720" r="40" stroke-width="9"/>
+    <rect class="fill" x="1308" y="705" width="44" height="30" rx="2" fill="#335DE5"/>
+    <path d="M1308 706 L1330 722 L1352 706" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <path class="msg" d="M1374 720 H 1436" marker-start="url(#msg-start)" marker-end="url(#msg-end)"/>
+  </g>
+
+  <!-- Kafka as a collapsed pool with an empty log -->
+  <g class="kafka">
+    <rect class="el pool" x="1440" y="620" width="380" height="200" rx="6"/>
+    <text x="1476" y="690" font-size="46" font-weight="700">Kafka</text>
+    <g class="cells">
+      <rect class="el cell" x="1476" y="724" width="50" height="56" stroke-width="3"/>
+      <rect class="el cell" x="1526" y="724" width="50" height="56" stroke-width="3"/>
+      <rect class="el cell" x="1576" y="724" width="50" height="56" stroke-width="3"/>
+      <rect class="el cell" x="1626" y="724" width="50" height="56" stroke-width="3"/>
+      <rect class="el cell" x="1676" y="724" width="50" height="56" stroke-width="3"/>
+      <rect class="el cell" x="1726" y="724" width="50" height="56" stroke-width="3"/>
+    </g>
+  </g>
+  <g data-step="3">
+    <circle cx="1820" cy="620" r="30" fill="#CD1839"/>
+    <path d="M1826 601 L1809 624 L1820 624 L1814 640 L1831 616 L1820 616 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Crash: interrupting error boundary event on send() -->
+  <g data-step="2">
+    <circle cx="960" cy="810" r="36" fill="#FFFFFF" stroke="#CD1839" stroke-width="4"/>
+    <circle cx="960" cy="810" r="29" fill="none" stroke="#CD1839" stroke-width="3"/>
+    <path d="M966 792 L950 814 L960 814 L954 829 L970 806 L960 806 Z" fill="#CD1839"/>
+    <text x="960" y="904" font-size="52" font-weight="700" text-anchor="middle" style="fill: #CD1839">Crash</text>
+  </g>
+</svg>
+
+<pre class="code"><span class="ln"><span class="ann">@Transactional</span></span><span class="ln"><span class="kw">void</span> placeOrder() {</span><span class="ln ln-save">    orders.save(order);</span><span class="ln ln-send">    kafka.send(<span>"orders"</span>, event);</span><span class="ln">}</span></pre>
+
+<div class="token"></div>
+<img class="watermark" src="/brand/logo/miragon-logo-gruen.svg" alt="Miragon">
+</body>
+</html>

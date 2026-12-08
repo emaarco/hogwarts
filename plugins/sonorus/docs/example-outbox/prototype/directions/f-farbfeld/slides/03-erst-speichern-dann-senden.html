@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>03 · Erst speichern, dann senden</title>
+<link rel="stylesheet" href="/brand/brand.css">
+<script src="/steps.js"></script>
+<style>
+  body { position: relative; font-family: var(--font); background: var(--grau); color: var(--schwarz); }
+
+  /* Left: the code and its timeline. Right: the two systems as fields, database (blue) over broker (black). */
+  .field-database { position: absolute; left: 1240px; top: 0; width: 680px; height: 560px; background: var(--blau); }
+  .field-broker { position: absolute; left: 1240px; top: 560px; width: 680px; height: 520px; background: var(--schwarz); }
+
+  .code { position: absolute; left: 120px; top: 112px; margin: 0; font-family: var(--font-mono); font-size: 46px; line-height: 1.5; font-weight: 500; white-space: pre; color: var(--schwarz); }
+  .code .annotation { color: var(--blau-link); }
+
+  /* Timeline */
+  .timeline-before, .timeline-after { position: absolute; top: 790px; height: 16px; background: var(--schwarz); }
+  .timeline-before { left: 120px; width: 520px; }
+  .timeline-after { left: 640px; width: 520px; }
+
+  .station { position: absolute; top: 738px; height: 120px; box-sizing: border-box; border: 12px solid var(--schwarz); background: var(--grau); display: flex; align-items: center; justify-content: center; font-size: 56px; line-height: 1; }
+  .station--commit { left: 120px; width: 330px; font-weight: 700; letter-spacing: 0.02em; }
+  .station--send { left: 830px; width: 330px; font-family: var(--font-mono); font-weight: 600; }
+
+  .crash { position: absolute; left: 556px; top: 616px; width: 170px; height: 330px; }
+  .crash-word { position: absolute; left: 548px; top: 962px; margin: 0; font-size: 56px; font-weight: 700; line-height: 1; color: var(--fehler); }
+
+  /* Systems */
+  .order-card { position: absolute; left: 1340px; top: 200px; width: 380px; height: 160px; background: var(--weiss); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 84px; font-weight: 700; letter-spacing: -0.02em; }
+  .order-check { position: absolute; left: 1752px; top: 228px; width: 104px; height: 104px; }
+
+  .broker-slot { position: absolute; top: 780px; width: 140px; height: 140px; box-sizing: border-box; border: 12px solid var(--weiss); }
+  .broker-slot--1 { left: 1340px; }
+  .broker-slot--2 { left: 1510px; }
+  .broker-slot--3 { left: 1680px; }
+  .broker-missing { position: absolute; left: 1340px; top: 780px; width: 140px; height: 140px; }
+
+  /* Click states: 1 commit, 2 crash, 3 send() never runs and the broker stays empty. */
+  body.is-ready .station, body.is-ready .timeline-after, body.is-ready .field-broker { transition: background 400ms ease, border-color 400ms ease, color 400ms ease, opacity 400ms ease; }
+  body[data-current-step="1"] .station--commit,
+  body[data-current-step="2"] .station--commit,
+  body[data-current-step="3"] .station--commit { background: var(--blau); border-color: var(--blau); color: var(--weiss); }
+  body[data-current-step="2"] .timeline-after,
+  body[data-current-step="3"] .timeline-after { opacity: 0; }
+  body[data-current-step="3"] .station--send { opacity: 0.3; text-decoration: line-through; text-decoration-thickness: 6px; }
+  body[data-current-step="3"] .field-broker { background: var(--fehler); }
+</style>
+</head>
+<body>
+  <div class="field-database"></div>
+  <div class="field-broker"></div>
+
+<pre class="code"><span class="annotation">@Transactional</span>
+void placeOrder() {
+  orders.save(order);
+  kafka.send("orders", event);
+}</pre>
+
+  <div class="timeline-before"></div>
+  <div class="timeline-after"></div>
+  <div class="station station--commit">COMMIT</div>
+  <div class="station station--send">send()</div>
+
+  <svg class="crash" data-step="2" viewBox="0 0 170 330" aria-hidden="true"><polygon points="110,0 20,180 82,180 40,330 158,128 96,128 150,0" fill="#CD1839"/></svg>
+  <p class="crash-word" data-step="2">Crash</p>
+
+  <div class="order-card" data-step="1">#4711</div>
+  <svg class="order-check" data-step="1" viewBox="0 0 112 112" aria-hidden="true"><polyline points="10,60 42,92 104,22" fill="none" stroke="#00E676" stroke-width="22" stroke-linecap="square"/></svg>
+
+  <div class="broker-slot broker-slot--1"></div>
+  <div class="broker-slot broker-slot--2"></div>
+  <div class="broker-slot broker-slot--3"></div>
+  <svg class="broker-missing" data-step="3" viewBox="0 0 140 140" aria-label="leer"><path d="M38 38 L102 102 M102 38 L38 102" stroke="#FFFFFF" stroke-width="18" stroke-linecap="square"/></svg>
+</body>
+</html>

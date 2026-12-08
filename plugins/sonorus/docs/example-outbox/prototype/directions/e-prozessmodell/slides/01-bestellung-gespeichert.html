@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>01 – Die Bestellung ist gespeichert</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); }
+  .canvas { position: absolute; inset: 0; background-color: var(--weiss);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--blau) 22%, var(--weiss)) 2px, transparent 2.6px);
+    background-size: 40px 40px; background-position: 20px 20px; }
+  .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .stage text { font-family: var(--font); fill: var(--schwarz); }
+  .stage .mono { font-family: var(--font-mono); }
+  .el { fill: var(--weiss); stroke: var(--blau); stroke-width: 4; }
+  .line { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .flow { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .msg { fill: none; stroke: var(--blau); stroke-width: 4; stroke-dasharray: 14 10; }
+  .assoc { fill: none; stroke: var(--blau); stroke-width: 4; stroke-dasharray: 1 10; stroke-linecap: round; }
+  .faint { fill: var(--weiss); stroke: color-mix(in srgb, var(--blau) 35%, var(--weiss)); stroke-width: 4; stroke-dasharray: 10 8; }
+  .faint-line { fill: none; stroke: color-mix(in srgb, var(--blau) 35%, var(--weiss)); stroke-width: 4; }
+  .token { fill: var(--gruen); stroke: var(--schwarz); stroke-width: 5; }
+  .wait-ring { fill: none; stroke: var(--gruen); stroke-width: 4; transform-box: fill-box; transform-origin: center;
+    animation: waiting 2.4s ease-out infinite; }
+  @keyframes waiting { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+  .tear { fill: none; stroke: var(--blau); stroke-width: 4; stroke-linejoin: miter; }
+
+  /* Click 1: the message flows tear behind their first segment, the rest drops away. */
+  .rest { transform-box: view-box; }
+  body.is-ready .rest { transition: transform 900ms cubic-bezier(.5,0,.75,0), opacity 900ms ease-in; }
+  body[data-current-step="1"] .rest { opacity: .22; }
+  body[data-current-step="1"] .rest-a { transform: translate(40px, 70px) rotate(2deg); }
+  body[data-current-step="1"] .rest-b { transform: translate(20px, 110px) rotate(3deg); }
+  body[data-current-step="1"] .rest-c { transform: translate(30px, 90px) rotate(-2deg); }
+
+  .watermark { position: absolute; right: 64px; bottom: 48px; height: 30px; }
+</style>
+</head>
+<body>
+<div class="canvas"></div>
+<svg class="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 3 L18 10 L2 17 Z" fill="#335DE5"/>
+    </marker>
+    <marker id="msg-end" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M3 3 L18 10 L3 17 Z" fill="#FFFFFF" stroke="#335DE5" stroke-width="2.5"/>
+    </marker>
+    <marker id="msg-start" viewBox="0 0 20 20" refX="10" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="7" fill="#FFFFFF" stroke="#335DE5" stroke-width="3"/>
+    </marker>
+    <marker id="assoc-end" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M4 3 L18 10 L4 17" fill="none" stroke="#335DE5" stroke-width="3"/>
+    </marker>
+  </defs>
+
+  <g transform="translate(0 40)">
+    <!-- Ordering process: the task that saved #4711 -->
+    <rect class="el" x="140" y="330" width="440" height="240" rx="28"/>
+    <text class="mono" x="360" y="440" font-size="80" font-weight="700" text-anchor="middle">#4711</text>
+    <text x="360" y="514" font-size="52" font-weight="600" text-anchor="middle">gespeichert</text>
+
+    <!-- data association to the database (BPMN data store) -->
+    <path class="assoc" d="M360 574 V 664" marker-end="url(#assoc-end)"/>
+    <path class="el" d="M265 690 a95 22 0 0 1 190 0 v140 a95 22 0 0 1 -190 0 Z"/>
+    <path class="line" d="M265 690 a95 22 0 0 0 190 0 M265 705 a95 22 0 0 0 190 0 M265 720 a95 22 0 0 0 190 0"/>
+
+    <!-- sequence flow to the intermediate throwing message event -->
+    <path class="flow" d="M580 450 H 672" marker-end="url(#arrow)"/>
+    <circle class="el" cx="720" cy="450" r="46"/>
+    <circle class="el" cx="720" cy="450" r="38" stroke-width="3"/>
+    <rect x="697" y="435" width="46" height="31" rx="2" fill="#335DE5"/>
+    <path d="M697 436 L720 453 L743 436" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <!-- the instance stands at the throw event -->
+    <circle class="token" cx="688" cy="486" r="18"/>
+
+    <!-- message flows: first segment stays, the rest tears off at click 1 -->
+    <path class="msg" d="M720 404 V 352" marker-start="url(#msg-start)"/>
+    <path class="msg" d="M766 450 H 832" marker-start="url(#msg-start)"/>
+    <path class="msg" d="M720 496 V 548" marker-start="url(#msg-start)"/>
+    <g class="rest rest-a"><path class="msg" d="M720 344 V 260 H 1058" marker-end="url(#msg-end)"/></g>
+    <g class="rest rest-b"><path class="msg" d="M840 450 H 900 V 500 H 1058" marker-end="url(#msg-end)"/></g>
+    <g class="rest rest-c"><path class="msg" d="M720 556 V 710 H 1058" marker-end="url(#msg-end)"/></g>
+    <g data-step="1">
+      <path class="tear" d="M698 356 l11 -9 l11 9 l11 -9 l11 9"/>
+      <path class="tear" d="M836 428 l9 11 l-9 11 l9 11 l-9 11"/>
+      <path class="tear" d="M698 544 l11 9 l11 -9 l11 9 l11 -9"/>
+    </g>
+
+    <!-- Versand: pool waiting at a message catch event -->
+    <rect class="el" x="1060" y="140" width="740" height="240" rx="6"/>
+    <path class="line" d="M1300 140 V 380"/>
+    <text x="1180" y="275" font-size="40" font-weight="700" text-anchor="middle">Versand</text>
+    <circle class="el" cx="1400" cy="260" r="42"/>
+    <circle class="el" cx="1400" cy="260" r="34" stroke-width="3"/>
+    <rect class="el" x="1379" y="246" width="42" height="29" rx="2" stroke-width="3"/>
+    <path class="line" d="M1379 247 L1400 263 L1421 247" stroke-width="3"/>
+    <circle class="wait-ring" cx="1368" cy="292" r="18"/>
+    <circle class="token" cx="1368" cy="292" r="18"/>
+    <text x="1478" y="282" font-size="68" font-weight="700">wartet</text>
+
+    <!-- Rechnung -->
+    <rect class="el" x="1060" y="410" width="740" height="180" rx="6"/>
+    <path class="line" d="M1300 410 V 590"/>
+    <text x="1180" y="515" font-size="40" font-weight="700" text-anchor="middle">Rechnung</text>
+    <circle class="el" cx="1400" cy="500" r="42"/>
+    <circle class="el" cx="1400" cy="500" r="34" stroke-width="3"/>
+    <rect class="el" x="1379" y="486" width="42" height="29" rx="2" stroke-width="3"/>
+    <path class="line" d="M1379 487 L1400 503 L1421 487" stroke-width="3"/>
+    <path class="faint-line" d="M1442 500 H 1540"/>
+    <rect class="faint" x="1540" y="450" width="200" height="100" rx="18"/>
+    <circle class="wait-ring" cx="1368" cy="532" r="18" style="animation-delay: .8s"/>
+    <circle class="token" cx="1368" cy="532" r="18"/>
+
+    <!-- Lager -->
+    <rect class="el" x="1060" y="620" width="740" height="180" rx="6"/>
+    <path class="line" d="M1300 620 V 800"/>
+    <text x="1180" y="725" font-size="40" font-weight="700" text-anchor="middle">Lager</text>
+    <circle class="el" cx="1400" cy="710" r="42"/>
+    <circle class="el" cx="1400" cy="710" r="34" stroke-width="3"/>
+    <rect class="el" x="1379" y="696" width="42" height="29" rx="2" stroke-width="3"/>
+    <path class="line" d="M1379 697 L1400 713 L1421 697" stroke-width="3"/>
+    <path class="faint-line" d="M1442 710 H 1540"/>
+    <rect class="faint" x="1540" y="660" width="200" height="100" rx="18"/>
+    <circle class="wait-ring" cx="1368" cy="742" r="18" style="animation-delay: 1.6s"/>
+    <circle class="token" cx="1368" cy="742" r="18"/>
+  </g>
+</svg>
+<img class="watermark" src="/brand/logo/miragon-logo-gruen.svg" alt="Miragon">
+</body>
+</html>

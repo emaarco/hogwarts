@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>01 · #4711 gespeichert</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  /* ---- Direction D: Komet, shared ---- */
+  * { box-sizing: border-box; }
+  body { position: relative; font-family: var(--font); color: var(--weiss); background: var(--schwarz); -webkit-font-smoothing: antialiased; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; z-index: 1; }
+  .wordmark { position: absolute; left: 140px; bottom: 76px; height: 40px; z-index: 2; }
+  .komet { --k: 1; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    width: calc(240px * var(--k)); height: calc(48px * var(--k));
+    offset-anchor: calc(214px * var(--k)) calc(24px * var(--k)); offset-rotate: auto;
+    transform-origin: calc(214px * var(--k)) calc(24px * var(--k)); }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .komet .tail { transform-origin: 214px 24px; animation: tail-breathe 1.6s ease-in-out infinite alternate; }
+  @keyframes tail-breathe { from { transform: scaleX(.9); } to { transform: scaleX(1.04); } }
+  .step-marker { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ---- On the mesh: solid black objects, white line work ---- */
+  .object { fill: var(--schwarz); stroke: var(--weiss); stroke-width: 4; stroke-linejoin: round; }
+  .wire { fill: none; stroke: var(--weiss); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-thin { fill: none; stroke: var(--weiss); stroke-width: 3; stroke-linecap: round; }
+
+  /* ---- This slide ---- */
+  .card { position: absolute; left: 206px; top: 452px; width: 388px; height: 184px; z-index: 2;
+    background: var(--weiss); color: var(--schwarz); border-radius: 18px; padding: 30px 36px; }
+  .card .id { font-family: var(--font-mono); font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .card .state { font-size: 40px; font-weight: 500; margin-top: 18px; line-height: 1; }
+  .check { position: absolute; right: -30px; top: -30px; width: 76px; height: 76px; border-radius: 50%;
+    background: var(--gruen); display: grid; place-items: center; }
+  .check svg { width: 44px; height: 44px; }
+
+  .service { position: absolute; left: 1380px; width: 420px; height: 150px; z-index: 2;
+    background: var(--schwarz); border: 4px solid var(--weiss); border-radius: 22px;
+    display: flex; align-items: center; gap: 28px; padding: 0 36px; }
+  .service svg { width: 56px; height: 56px; flex: none; }
+  .service .label { font-size: 44px; font-weight: 600; line-height: 1.05; }
+  .service .bar { height: 18px; border-radius: 9px; background: var(--weiss); opacity: .35; }
+  .service.quiet { border-color: rgba(255, 255, 255, .55); }
+  .service.quiet svg { opacity: .55; }
+
+  body.is-ready .bridge, body.is-ready .beyond { transition: opacity 300ms ease; }
+  body[data-current-step="1"] .bridge { opacity: 0; }
+  body[data-current-step="1"] .beyond { opacity: .32; }
+  body[data-current-step="1"] .beyond .wire { stroke-dasharray: 2 18; }
+
+  /* The event: flies DB → Versand. After the break it reaches the gap and falls. */
+  #komet { --k: 1.6; offset-path: path("M 640 544 L 1190 544 C 1290 544 1280 330 1372 330");
+    animation: fly 3.4s cubic-bezier(.45, 0, .35, 1) -1.3s infinite; }
+  @keyframes fly {
+    0% { offset-distance: 0px; opacity: 0; }
+    8% { opacity: 1; }
+    82% { offset-distance: 100%; opacity: 1; }
+    90%, 100% { offset-distance: 100%; opacity: 0; }
+  }
+  body[data-current-step="1"] #komet { animation: fly-and-fall 3.8s cubic-bezier(.45, 0, .35, 1) -2.05s infinite; }
+  @keyframes fly-and-fall {
+    0% { offset-distance: 0px; opacity: 0; transform: none; }
+    8% { opacity: 1; }
+    42% { offset-distance: 232px; opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    72% { offset-distance: 244px; opacity: 0; transform: translate(26px, 230px) rotate(62deg); }
+    100% { offset-distance: 244px; opacity: 0; transform: translate(26px, 230px) rotate(62deg); }
+  }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <marker id="tip" viewBox="0 0 20 20" refX="14" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2 L16 10 L2 18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Database: black cylinder with white line work -->
+  <path class="object" d="M 180 300 A 220 56 0 0 1 620 300 V 790 A 220 56 0 0 1 180 790 Z"/>
+  <path class="wire-thin" d="M 180 300 A 220 56 0 0 0 620 300" opacity=".9"/>
+  <path class="wire-thin" d="M 180 420 A 220 56 0 0 0 620 420" opacity=".35"/>
+  <path class="wire-thin" d="M 180 690 A 220 56 0 0 0 620 690" opacity=".35"/>
+
+  <!-- The arrow DB → services; it breaks at click 1 -->
+  <path class="wire" d="M 624 544 L 880 544"/>
+  <g class="bridge"><path class="wire" d="M 878 544 L 962 544"/></g>
+  <g class="beyond">
+    <path class="wire" d="M 960 544 L 1190 544"/>
+    <path class="wire" d="M 1190 544 C 1290 544 1280 330 1366 330" marker-end="url(#tip)"/>
+    <path class="wire" d="M 1190 544 L 1366 544" marker-end="url(#tip)"/>
+    <path class="wire" d="M 1190 544 C 1290 544 1280 750 1366 750" marker-end="url(#tip)"/>
+  </g>
+  <!-- Jagged ends of the broken arrow -->
+  <g data-step="1">
+    <path class="wire" d="M 880 544 L 896 526 L 906 560 L 916 536"/>
+    <path class="wire" d="M 962 544 L 948 562 L 940 530 L 930 552"/>
+  </g>
+  <!-- Where the event went: a fading trace into nothing -->
+  <g data-step="1" fill="#00E676">
+    <circle cx="886" cy="600" r="8" opacity=".85"/>
+    <circle cx="892" cy="650" r="7" opacity=".65"/>
+    <circle cx="898" cy="698" r="6" opacity=".48"/>
+    <circle cx="903" cy="744" r="5" opacity=".34"/>
+    <circle cx="907" cy="788" r="4" opacity=".22"/>
+    <circle cx="910" cy="830" r="3" opacity=".12"/>
+  </g>
+</svg>
+
+<div class="card">
+  <div class="id">#4711</div>
+  <div class="state">gespeichert</div>
+  <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+</div>
+
+<div class="service" style="top: 255px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+  <div class="label">Versand wartet</div>
+</div>
+<div class="service quiet" style="top: 469px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+  <div class="bar" style="width: 180px;"></div>
+</div>
+<div class="service quiet" style="top: 675px;">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+  <div class="bar" style="width: 130px;"></div>
+</div>
+
+<div class="komet" id="komet">
+  <svg viewBox="0 0 240 48" aria-hidden="true">
+    <defs><linearGradient id="komet-tail" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#00E676" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#00E676" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#00E676"/>
+    </linearGradient></defs>
+    <path class="tail" d="M0 24 C70 23.4 150 15 214 10 L214 38 C150 33 70 24.6 0 24 Z" fill="url(#komet-tail)"/>
+    <circle cx="214" cy="24" r="14" fill="#00E676"/>
+  </svg>
+</div>
+
+<img class="wordmark" src="/brand/logo/miragon-logo-weiss.svg" alt="Miragon">
+</body>
+</html>

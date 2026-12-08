@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>06 – Die Outbox</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  body { position: relative; font-family: var(--font); color: var(--weiss); background: var(--schwarz); }
+  .content { position: absolute; inset: 0; z-index: 1; }
+  .bar { position: absolute; left: 140px; top: 420px; width: 96px; height: 10px; border-radius: 999px; background: var(--weiss); }
+  h1 { position: absolute; left: 132px; top: 456px; margin: 0; font-size: 168px; line-height: 1; font-weight: 800; letter-spacing: -0.035em; color: var(--weiss); }
+  .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .flow-out { fill: none; stroke: var(--weiss); stroke-width: 8; stroke-dasharray: 26 18; animation: send 1.6s linear infinite; }
+  @keyframes send { to { stroke-dashoffset: -44; } }
+  .wordmark { position: absolute; left: 140px; bottom: 64px; height: 40px; }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="content">
+  <svg class="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <!-- The outbox as BPMN: one giant intermediate throwing message event, the "Postausgang" -->
+    <path class="flow-out" d="M1716 540 H 1940"/>
+    <circle cx="1400" cy="540" r="306" fill="#1D1D1D" stroke="#FFFFFF" stroke-width="12"/>
+    <circle cx="1400" cy="540" r="276" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+    <rect x="1250" y="436" width="300" height="210" rx="10" fill="#FFFFFF"/>
+    <path d="M1252 440 L1400 552 L1548 440" fill="none" stroke="#1D1D1D" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="1176" cy="764" r="34" fill="#00E676" stroke="#1D1D1D" stroke-width="8"/>
+  </svg>
+  <span class="bar"></span>
+  <h1>Die Outbox</h1>
+  <img class="wordmark" src="/brand/logo/miragon-logo-weiss.svg" alt="Miragon">
+</div>
+</body>
+</html>

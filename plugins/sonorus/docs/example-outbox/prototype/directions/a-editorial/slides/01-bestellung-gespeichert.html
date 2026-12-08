@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>01 · #4711 gespeichert</title>
+<script src="/steps.js"></script>
+<style>
+  @font-face { font-family: "Display"; src: local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"); }
+  :root { --ink: #0F0F0D; --paper: #EFEBE1; --accent: #FF3B14; --ghost: #C9C5BB; }
+  body { position: relative; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Helvetica, sans-serif; }
+  .display { font-family: "Display", "DIN Condensed", Impact, sans-serif; line-height: 0.82; letter-spacing: -0.01em; }
+  .serif { font-family: Didot, "Bodoni 72", Georgia, serif; font-style: italic; font-weight: 400; }
+  .folio { position: absolute; left: 120px; top: 64px; font: 700 28px "Helvetica Neue", sans-serif; letter-spacing: 0.12em; }
+  .folio::after { content: ""; display: inline-block; width: 64px; height: 8px; background: var(--ink); margin-left: 20px; vertical-align: middle; }
+  svg.stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  .order-number { position: absolute; left: 120px; width: 620px; top: 440px; text-align: center; font-size: 196px; }
+  .saved { position: absolute; left: 120px; width: 620px; top: 650px; text-align: center; font-size: 84px; }
+
+  .service-main { position: absolute; left: 1300px; top: 236px; width: 500px; height: 200px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 124px; padding-top: 12px; box-sizing: border-box; }
+  .waits { position: absolute; left: 1300px; top: 750px; width: 500px; text-align: center; font-size: 170px; line-height: 1; }
+
+  .flow-intact, .fork { transition: opacity 300ms ease, stroke 300ms ease; }
+  body:not([data-current-step="0"]) .flow-intact { opacity: 0; }
+  body:not([data-current-step="0"]) .fork { stroke: var(--ghost); }
+</style>
+</head>
+<body>
+  <div class="folio">01</div>
+
+  <svg class="stage" viewBox="0 0 1920 1080" fill="none" stroke-linecap="square">
+    <!-- database: minimal thick cylinder -->
+    <g stroke="var(--ink)" stroke-width="14">
+      <ellipse cx="430" cy="250" rx="300" ry="70"/>
+      <path d="M130 250 V840 A300 70 0 0 0 730 840 V250"/>
+    </g>
+
+    <!-- the event path, intact -->
+    <path class="flow-intact" d="M760 540 H1150" stroke="var(--ink)" stroke-width="18"/>
+    <!-- the event path, broken at click 1 -->
+    <g data-step="1">
+      <path d="M760 540 H900" stroke="var(--ink)" stroke-width="18"/>
+      <path d="M1056 540 H1150" class="downstream" stroke="var(--ghost)" stroke-width="18"/>
+      <path d="M930 610 L975 470 M985 610 L1030 470" stroke="var(--accent)" stroke-width="18" stroke-linecap="butt"/>
+    </g>
+    <!-- fork to the three waiting services -->
+    <g class="fork" stroke="var(--ink)" stroke-width="18">
+      <path d="M1150 540 H1200 V336 H1300"/>
+      <path d="M1200 540 V514 H1300"/>
+      <path d="M1200 540 V652 H1300"/>
+    </g>
+    <!-- the two other services: blank, waiting -->
+    <rect x="1307" y="471" width="486" height="86" stroke="var(--ink)" stroke-width="14"/>
+    <rect x="1307" y="609" width="486" height="86" stroke="var(--ink)" stroke-width="14"/>
+  </svg>
+
+  <div class="order-number display">#4711</div>
+  <div class="saved serif">gespeichert <svg width="70" height="58" viewBox="0 0 70 58" fill="none" style="vertical-align: -4px"><path d="M6 30 L26 50 L64 6" stroke="var(--ink)" stroke-width="12"/></svg></div>
+
+  <div class="service-main display">Versand</div>
+  <div class="waits serif">wartet</div>
+</body>
+</html>

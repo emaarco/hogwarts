@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>01 Bestellung gespeichert</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* Modeler canvas: white card, hairline border, dot grid */
+  .canvas { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; border-radius: 16px;
+    border: 1.5px solid #E6E2E2; background-color: #FFFFFF;
+    background-image: radial-gradient(circle, #E3DFDF 1.6px, transparent 2.2px); background-size: 32px 32px; background-position: 15px 15px; }
+  .diagram { position: absolute; left: 0; top: 0; width: 1606px; height: 656px; overflow: visible; }
+  .diagram text { font-family: var(--font); fill: var(--schwarz); }
+  .diagram .mono { font-family: var(--font-mono); }
+  .shape { fill: #FFFFFF; stroke: var(--schwarz); stroke-width: 3; }
+  .shape.done { fill: #EEF1FD; stroke: var(--blau); }
+  .flow { fill: none; stroke: var(--blau); stroke-width: 3.5; }
+  .msg { fill: none; stroke: var(--blau); stroke-width: 3; stroke-dasharray: 12 9; }
+  .assoc { fill: none; stroke: #8F8A8A; stroke-width: 3; stroke-dasharray: 1 8; stroke-linecap: round; }
+  .label { font-size: 32px; font-weight: 600; }
+  .bracket { fill: none; stroke: var(--schwarz); stroke-width: 3; }
+  /* the running instance */
+  .token { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gruen); box-shadow: 0 0 0 4px var(--schwarz); offset-rotate: 0deg; offset-distance: 0%; z-index: 3; }
+  body.is-ready .token { transition: offset-distance 950ms cubic-bezier(.45, 0, .2, 1); }
+
+  /* slide: the message flow to the services tears */
+  .token { offset-path: path('M450,230 H610 L638,258'); }
+  body[data-current-step="1"] .token { offset-distance: 100%; }
+  .intact { opacity: 1; }
+  body[data-current-step="1"] .intact { opacity: 0; }
+  .downstream { stroke: #8F8A8A; }
+  body.is-ready .intact { transition: opacity 300ms ease; }
+</style></head>
+<body class="frame frame-content" style="--progress: 8%">
+  <div class="frame-inner">
+    <header class="frame-head">
+      <p class="frame-eyebrow">Einstieg</p>
+      <h1 class="frame-title">Die Bestellung ist gespeichert – aber niemand erfährt davon</h1>
+    </header>
+    <main class="frame-stage">
+      <div class="canvas">
+        <svg class="diagram" viewBox="0 0 1606 656" aria-hidden="true">
+          <defs>
+            <marker id="seq" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,3 L19,10 L1,17 Z" fill="#335DE5"/></marker>
+            <marker id="msg-end" viewBox="0 0 22 22" refX="20" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,4 L20,11 L2,18 Z" fill="#FFFFFF" stroke="#335DE5" stroke-width="2.5"/></marker>
+            <marker id="msg-end-grey" viewBox="0 0 22 22" refX="20" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,4 L20,11 L2,18 Z" fill="#FFFFFF" stroke="#8F8A8A" stroke-width="2.5"/></marker>
+            <marker id="msg-start" viewBox="0 0 16 16" refX="8" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.5" fill="#FFFFFF" stroke="#335DE5" stroke-width="2.5"/></marker>
+            <marker id="assoc-end" viewBox="0 0 20 20" refX="17" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M4,3 L17,10 L4,17" fill="none" stroke="#8F8A8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <!-- order process: start → Bestellung speichern → message end event -->
+          <circle class="shape" cx="100" cy="230" r="32"/>
+          <path class="flow" d="M132,230 H190" marker-end="url(#seq)"/>
+          <rect class="shape done" x="190" y="160" width="260" height="140" rx="16"/>
+          <text class="label" x="320" y="222" text-anchor="middle">Bestellung</text>
+          <text class="label" x="320" y="262" text-anchor="middle">speichern</text>
+          <path class="flow" d="M450,230 H574" marker-end="url(#seq)"/>
+          <circle class="shape" cx="610" cy="230" r="36" style="stroke-width:8"/>
+          <rect x="593" y="219" width="34" height="23" rx="2" fill="#1D1D1D"/>
+          <path d="M594,221 L610,233 L626,221" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+          <text class="mono" x="610" y="312" font-size="28" text-anchor="middle">OrderCreated</text>
+
+          <!-- database: data store with the saved order -->
+          <path class="assoc" d="M320,300 V384" marker-end="url(#assoc-end)"/>
+          <path class="shape" d="M245,406 V494 A75,16 0 0 0 395,494 V406"/>
+          <ellipse class="shape" cx="320" cy="406" rx="75" ry="16"/>
+          <path d="M245,418 A75,16 0 0 0 395,418 M245,430 A75,16 0 0 0 395,430" fill="none" stroke="#1D1D1D" stroke-width="3"/>
+          <text class="label" x="320" y="560" text-anchor="middle" font-size="30">Datenbank</text>
+          <!-- text annotation: #4711 gespeichert -->
+          <path class="assoc" d="M398,448 H452"/>
+          <path class="bracket" d="M490,418 H460 V478 H490"/>
+          <path d="M486,446 l9,9 l18,-20" fill="none" stroke="#335DE5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="530" y="460" font-size="34" font-weight="600">#4711 gespeichert</text>
+
+          <!-- message flows to the waiting services -->
+          <g class="intact">
+            <path class="msg" d="M650,230 H900 V195 H1180" marker-start="url(#msg-start)" marker-end="url(#msg-end)"/>
+            <path class="msg" d="M650,230 H900 V375 H1180" marker-end="url(#msg-end)"/>
+            <path class="msg" d="M650,230 H900 V555 H1180" marker-end="url(#msg-end)"/>
+          </g>
+          <g data-step="1">
+            <path class="msg" d="M650,230 H764" marker-start="url(#msg-start)"/>
+            <path d="M770,206 l10,8 l-10,8 l10,8 l-10,8 l10,8 M796,206 l10,8 l-10,8 l10,8 l-10,8 l10,8" fill="none" stroke="#1D1D1D" stroke-width="3" stroke-linejoin="round"/>
+            <g transform="translate(0 14)" opacity="0.55">
+              <path class="msg downstream" d="M812,216 H900 V181 H1180" marker-end="url(#msg-end-grey)"/>
+              <path class="msg downstream" d="M900,216 V361 H1180" marker-end="url(#msg-end-grey)"/>
+              <path class="msg downstream" d="M900,216 V541 H1180" marker-end="url(#msg-end-grey)"/>
+            </g>
+          </g>
+
+          <!-- services as collapsed pools -->
+          <rect class="shape" x="1180" y="140" width="360" height="110" rx="3"/>
+          <text x="1360" y="207" font-size="36" font-weight="700" text-anchor="middle">Versand</text>
+          <rect class="shape" x="1180" y="320" width="360" height="110" rx="3"/>
+          <text x="1360" y="387" font-size="36" font-weight="700" text-anchor="middle">Rechnung</text>
+          <rect class="shape" x="1180" y="500" width="360" height="110" rx="3"/>
+          <text x="1360" y="567" font-size="36" font-weight="700" text-anchor="middle">Lager</text>
+
+          <!-- text annotation: Versand wartet -->
+          <g data-step="1">
+            <path class="bracket" d="M1236,40 H1206 V100 H1236"/>
+            <circle cx="1240" cy="70" r="15" fill="none" stroke="#1D1D1D" stroke-width="3"/>
+            <path d="M1240,62 V70 L1246,75" fill="none" stroke="#1D1D1D" stroke-width="3" stroke-linecap="round"/>
+            <text x="1270" y="82" font-size="34" font-weight="600">Versand wartet</text>
+            <path class="assoc" d="M1206,100 V136"/>
+          </g>
+        </svg>
+        <div class="token" aria-hidden="true"></div>
+      </div>
+    </main>
+  </div>
+  <footer class="frame-foot">08.12.2026 · 01 · Einstieg · 1/2</footer>
+</body></html>

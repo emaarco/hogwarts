@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>03 · Erst speichern, dann senden</title>
+<script src="/steps.js"></script>
+<style>
+  @font-face { font-family: "Display"; src: local("HelveticaNeue-CondensedBlack"), local("Helvetica Neue Condensed Black"); }
+  :root { --ink: #0F0F0D; --paper: #EFEBE1; --accent: #FF3B14; --ghost: #C9C5BB; }
+  body { position: relative; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Helvetica, sans-serif; }
+  .display { font-family: "Display", "DIN Condensed", Impact, sans-serif; line-height: 0.82; letter-spacing: -0.01em; }
+  .mono { font-family: "SF Mono", SFMono-Regular, Menlo, monospace; }
+  .folio { position: absolute; left: 120px; top: 64px; font: 700 28px "Helvetica Neue", sans-serif; letter-spacing: 0.12em; }
+  .folio::after { content: ""; display: inline-block; width: 64px; height: 8px; background: var(--ink); margin-left: 20px; vertical-align: middle; }
+  svg.stage { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  .code { position: absolute; left: 120px; top: 146px; margin: 0; font-size: 46px; line-height: 1.34; font-weight: 500; white-space: pre; }
+  .code span { padding: 0 10px; margin: 0 -10px; transition: background 300ms ease, color 300ms ease; }
+
+  .label { position: absolute; text-align: center; transition: color 300ms ease; }
+  .commit { left: 180px; width: 400px; top: 506px; font-size: 112px; padding-top: 10px; }
+  .crash { left: 1070px; width: 300px; top: 506px; font-size: 112px; color: var(--accent); text-align: left; }
+  .send { left: 1360px; width: 400px; top: 516px; font-size: 76px; font-weight: 700; }
+  .order-card { position: absolute; left: 230px; width: 300px; top: 852px; text-align: center; font-size: 96px; }
+
+  .after-crash, .send-tick { transition: stroke 300ms ease; }
+
+  /* click 1: the commit happens */
+  body:not([data-current-step="0"]) .commit { background: var(--ink); color: var(--paper); }
+  body:not([data-current-step="0"]) .code .save { background: var(--ink); color: var(--paper); }
+  /* click 3: send() never runs */
+  body[data-current-step="3"] .send { color: var(--ghost); text-decoration: line-through; text-decoration-thickness: 8px; }
+  body[data-current-step="3"] .code .kafka { color: var(--ghost); }
+  body[data-current-step="2"] .after-crash,
+  body[data-current-step="3"] .after-crash,
+  body[data-current-step="3"] .send-tick { stroke: var(--ghost); }
+</style>
+</head>
+<body>
+  <div class="folio">03</div>
+
+<pre class="code mono">@Transactional
+void placeOrder() {
+    <span class="save">orders.save(order);</span>
+    <span class="kafka">kafka.send("orders", event);</span>
+}</pre>
+
+  <svg class="stage" viewBox="0 0 1920 1080" fill="none">
+    <!-- the timeline -->
+    <path d="M120 676 H960" stroke="var(--ink)" stroke-width="16"/>
+    <path class="after-crash" d="M960 676 H1780 M1740 646 L1790 676 L1740 706" stroke="var(--ink)" stroke-width="16" stroke-linejoin="miter"/>
+    <path d="M380 636 V716" stroke="var(--ink)" stroke-width="16"/>
+    <path class="send-tick" d="M1560 636 V716" stroke="var(--ink)" stroke-width="16"/>
+
+    <!-- click 1: the order lands in the database -->
+    <g data-step="1" stroke="var(--ink)" stroke-width="12">
+      <ellipse cx="380" cy="786" rx="160" ry="34"/>
+      <path d="M220 786 V950 A160 34 0 0 0 540 950 V786"/>
+    </g>
+
+    <!-- click 2: crash -->
+    <polygon data-step="2" points="1010,486 915,696 985,696 930,876 1060,626 985,626 1050,486" fill="var(--accent)"/>
+
+    <!-- click 3: Kafka stays empty -->
+    <g data-step="3" stroke="var(--accent)" stroke-width="12">
+      <rect x="1390" y="780" width="340" height="150"/>
+      <path d="M1475 780 V930 M1560 780 V930 M1645 780 V930"/>
+    </g>
+  </svg>
+
+  <div class="label commit display">COMMIT</div>
+  <div class="label crash display" data-step="2">Crash</div>
+  <div class="label send mono">send()</div>
+  <div class="order-card display" data-step="1">#4711</div>
+</body>
+</html>

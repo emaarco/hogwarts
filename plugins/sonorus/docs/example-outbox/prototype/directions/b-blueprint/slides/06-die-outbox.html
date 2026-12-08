@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>06 · Die Outbox</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Blueprint sheet: shared across every slide of direction B ---- */
+  :root {
+    --ground: #0d3c70;
+    --plate: #114783;
+    --ink: #eef6ff;
+    --ink-dim: rgba(238, 246, 255, .5);
+    --ink-faint: rgba(238, 246, 255, .2);
+    --cyan: #5fd6ff;
+    --orange: #ff8c2b;
+    --signal: #7dffb2;
+    --display: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+  body {
+    position: relative; color: var(--ink); font-family: var(--display);
+    background:
+      radial-gradient(ellipse 70% 65% at 50% 48%, rgba(120, 190, 255, .11), rgba(0, 0, 0, 0) 70%),
+      radial-gradient(ellipse 120% 120% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(2, 16, 40, .5) 100%),
+      linear-gradient(rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(90deg, rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--ground);
+  }
+  svg.layer { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .display { font-family: var(--display); }
+  .mono { font-family: var(--mono); }
+  .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.5; }
+  .bold { stroke-width: 5; }
+  .dim { stroke: var(--ink-dim); }
+  .faint { stroke: var(--ink-faint); }
+  .cyan { stroke: var(--cyan); }
+  .warn { stroke: var(--orange); }
+  .hidden-line { stroke-dasharray: 10 8; }
+  .center-line { stroke-dasharray: 40 8 6 8; }
+  .pen { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.6, 0, .3, 1); }
+  .is-hidden .pen { stroke-dashoffset: 100; }
+
+
+  /* ---- This slide ---- */
+  .flag { animation: none; }
+</style>
+</head>
+<body data-sheet="06" data-sheets="12">
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="dim-arrow" viewBox="0 0 24 24" refX="22" refY="12" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M2,6 L22,12 L2,18 Z" fill="rgba(238,246,255,.7)"/>
+    </marker>
+    <pattern id="ground-hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="rgba(238,246,255,.45)" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- section balloon -->
+  <circle cx="214" cy="268" r="50" fill="none" stroke="#5fd6ff" stroke-width="4"/>
+  <text x="214" y="290" class="mono" font-size="60" font-weight="700" fill="#5fd6ff" text-anchor="middle">3</text>
+  <line class="line cyan" x1="264" y1="268" x2="520" y2="268"/>
+
+  <!-- title -->
+  <text x="160" y="520" class="display" font-size="170" font-weight="500" fill="#eef6ff">Die</text>
+  <text x="152" y="740" class="display" font-size="250" font-weight="700" fill="#eef6ff">Outbox</text>
+
+  <!-- side elevation -->
+  <line class="line thin faint center-line" x1="970" y1="480" x2="1560" y2="480"/>
+  <rect class="line" x="1010" y="380" width="510" height="200" rx="6" fill="rgba(95,214,255,.07)"/>
+  <line class="line" x1="1044" y1="380" x2="1044" y2="580"/>
+  <path class="line thin" d="M1030,440 V520"/>
+  <!-- envelope inside, hidden lines -->
+  <path class="line dim hidden-line" d="M1100,430 H1350 V540 H1100 Z M1100,430 L1225,492 L1350,430"/>
+  <!-- post and plate -->
+  <rect class="line" x="1180" y="580" width="170" height="18" fill="rgba(95,214,255,.07)"/>
+  <rect class="line" x="1240" y="598" width="50" height="290" fill="rgba(95,214,255,.05)"/>
+  <rect x="1110" y="888" width="310" height="26" fill="url(#ground-hatch)"/>
+  <line class="line" x1="1110" y1="888" x2="1420" y2="888"/>
+  <!-- flag: raised, mail is outgoing -->
+  <g class="flag">
+    <rect x="1438" y="226" width="16" height="320" fill="rgba(95,214,255,.18)" stroke="#5fd6ff" stroke-width="3"/>
+    <path d="M1454,226 H1548 V292 H1454 Z" fill="rgba(95,214,255,.35)" stroke="#5fd6ff" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="1446" cy="530" r="12" fill="#0d3c70" stroke="#5fd6ff" stroke-width="3"/>
+    <path d="M1446,530 m-60,0 a60,60 0 0 1 60,-60" fill="none" stroke="#5fd6ff" stroke-width="2" stroke-dasharray="6 6" marker-start="url(#dim-arrow)"/>
+  </g>
+
+  <!-- side dimensions -->
+  <path class="line thin dim" d="M1010,370 V316 M1520,370 V316"/>
+  <line class="line thin dim" x1="1010" y1="330" x2="1520" y2="330" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+  <path class="line thin dim" d="M1000,380 H950 M1000,580 H950"/>
+  <line class="line thin dim" x1="964" y1="380" x2="964" y2="580" marker-start="url(#dim-arrow)" marker-end="url(#dim-arrow)"/>
+
+  <!-- view direction A -->
+  <path d="M900,480 H962" stroke="#eef6ff" stroke-width="3" marker-end="url(#dim-arrow)"/>
+  <text x="884" y="460" class="mono" font-size="36" font-weight="600" fill="#eef6ff" text-anchor="end">A</text>
+
+  <!-- front elevation, view A -->
+  <line class="line thin faint center-line" x1="1736" y1="300" x2="1736" y2="910"/>
+  <path class="line" d="M1646,580 V470 A90,90 0 0 1 1826,470 V580 Z" fill="rgba(95,214,255,.07)"/>
+  <path class="line thin" d="M1664,580 V470 A72,72 0 0 1 1808,470 V580"/>
+  <rect class="line thin" x="1722" y="404" width="28" height="16" rx="3"/>
+  <path class="line dim hidden-line" d="M1680,486 H1792 V556 H1680 Z M1680,486 L1736,522 L1792,486"/>
+  <rect class="line" x="1666" y="580" width="140" height="18" fill="rgba(95,214,255,.07)"/>
+  <rect class="line" x="1711" y="598" width="50" height="290" fill="rgba(95,214,255,.05)"/>
+  <rect x="1650" y="888" width="172" height="26" fill="url(#ground-hatch)"/>
+  <line class="line" x1="1650" y1="888" x2="1822" y2="888"/>
+  <text x="1736" y="330" class="mono" font-size="36" font-weight="600" fill="#eef6ff" text-anchor="middle">A</text>
+  <line class="line thin" x1="1716" y1="342" x2="1756" y2="342"/>
+</svg>
+
+<script>
+  /* Blueprint sheet: drawing frame, zone grid, title block, revision clouds. */
+  (() => {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const { sheet, sheets = '12', frameGap = '' } = document.body.dataset;
+    const [gapStart, gapEnd] = frameGap ? frameGap.split(',').map(Number) : [];
+    const outer = 24, inner = 64, width = 1920, height = 1080;
+
+    const bottomEdge = (y) => gapStart === undefined
+      ? `M${y === height - outer ? outer : inner},${y} H${y === height - outer ? width - outer : width - inner}`
+      : `M${y === height - outer ? outer : inner},${y} H${gapStart} M${gapEnd},${y} H${y === height - outer ? width - outer : width - inner}`;
+    const frameOutline = (inset, bottom) =>
+      `M${inset},${height - inset} V${inset} H${width - inset} V${height - inset} ${bottomEdge(bottom)}`;
+
+    const zoneColumns = 8, zoneRows = 4;
+    const columnWidth = (width - 2 * outer) / zoneColumns, rowHeight = (height - 2 * outer) / zoneRows;
+    let zones = '';
+    for (let column = 0; column < zoneColumns; column++) {
+      const x = outer + columnWidth * (column + .5);
+      zones += `<text x="${x}" y="54" text-anchor="middle">${column + 1}</text>`;
+      const boundaryX = outer + columnWidth * column;
+      const insideGap = gapStart !== undefined && boundaryX > gapStart && boundaryX < gapEnd;
+      if (column > 0) zones += `<path d="M${boundaryX},${outer} V${inner}${insideGap ? '' : ` M${boundaryX},${height - inner} V${height - outer}`}"/>`;
+    }
+    for (let row = 0; row < zoneRows; row++) {
+      const y = outer + rowHeight * (row + .5) + 10;
+      const letter = 'ABCD'[row];
+      zones += `<text x="44" y="${y}" text-anchor="middle">${letter}</text><text x="${width - 44}" y="${y}" text-anchor="middle">${letter}</text>`;
+      if (row > 0) zones += `<path d="M${outer},${outer + rowHeight * row} H${inner} M${width - inner},${outer + rowHeight * row} H${width - outer}"/>`;
+    }
+
+    const titleBlock = `
+      <g class="title-block">
+        <rect x="1536" y="936" width="320" height="80" fill="rgba(13,60,112,.92)" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1616,936 V1016" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1556,964 H1596 V996 H1556 Z M1556,964 L1576,980 L1596,964" fill="none" stroke="#5fd6ff" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="1642" y="992" font-family="SF Mono, Menlo, monospace" font-size="44" font-weight="600" fill="#eef6ff">${sheet}</text>
+        <text x="1712" y="992" font-family="SF Mono, Menlo, monospace" font-size="30" fill="rgba(238,246,255,.5)">/ ${sheets}</text>
+      </g>`;
+
+    const centeringMarks = `
+      <path d="M960,24 L948,${inner - 8} H972 Z M960,${height - 24} L948,${height - inner + 8} H972 Z M24,540 L${inner - 8},528 V552 Z M${width - 24},540 L${width - inner + 8},528 V552 Z" fill="rgba(238,246,255,.35)"/>`;
+
+    const frame = document.createElementNS(svgNamespace, 'svg');
+    frame.setAttribute('class', 'layer');
+    frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    frame.innerHTML = `
+      <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .09 0 0 0 0"/></filter>
+      <rect width="${width}" height="${height}" filter="url(#paper-grain)"/>
+      <path d="${frameOutline(outer, height - outer)}" fill="none" stroke="rgba(238,246,255,.45)" stroke-width="2"/>
+      <path d="${frameOutline(inner, height - inner)}" fill="none" stroke="rgba(238,246,255,.6)" stroke-width="3"/>
+      <g fill="rgba(238,246,255,.38)" stroke="rgba(238,246,255,.35)" stroke-width="1.5" font-family="SF Mono, Menlo, monospace" font-size="28">${zones}</g>
+      ${centeringMarks}
+      ${titleBlock}`;
+    document.body.prepend(frame);
+
+    /* Revision cloud: scalloped ellipse, data-cloud="cx,cy,rx,ry,bumps". */
+    document.querySelectorAll('[data-cloud]').forEach((path) => {
+      const [cx, cy, rx, ry, bumps] = path.dataset.cloud.split(',').map(Number);
+      const points = Array.from({ length: bumps + 1 }, (_, index) => {
+        const angle = (index / bumps) * Math.PI * 2;
+        return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)];
+      });
+      const d = points.reduce((result, [x, y], index) => {
+        if (index === 0) return `M${x.toFixed(1)},${y.toFixed(1)}`;
+        const [previousX, previousY] = points[index - 1];
+        const radius = Math.hypot(x - previousX, y - previousY) * .58;
+        return `${result} A${radius.toFixed(1)},${radius.toFixed(1)} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;
+      }, '');
+      path.setAttribute('d', d);
+    });
+  })();
+</script>
+</body>
+</html>

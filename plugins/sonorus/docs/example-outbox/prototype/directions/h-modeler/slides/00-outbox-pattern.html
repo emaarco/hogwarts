@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>00 Outbox Pattern</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* one picture element on the mesh: a throwing message event, the instance resting on it */
+  .cover-event { position: absolute; z-index: 1; right: 190px; top: 50%; width: 420px; height: 420px; margin-top: -210px; }
+  .cover-token { position: absolute; z-index: 1; right: 198px; top: 50%; margin-top: 118px; width: 72px; height: 72px; border-radius: 50%;
+    background: var(--gruen); box-shadow: 0 0 0 7px var(--schwarz); }
+</style></head>
+<body class="frame frame-cover">
+  <div class="mesh"></div>
+  <svg class="cover-event" viewBox="0 0 420 420" aria-hidden="true">
+    <circle cx="210" cy="210" r="200" fill="#1D1D1D" stroke="#FFFFFF" stroke-width="7"/>
+    <circle cx="210" cy="210" r="178" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <rect x="122" y="152" width="176" height="118" rx="8" fill="#FFFFFF"/>
+    <path d="M126,158 L210,222 L294,158" fill="none" stroke="#1D1D1D" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+  <div class="cover-token" aria-hidden="true"></div>
+  <div class="frame-inner">
+    <p class="frame-eyebrow">Knowledge Sharing</p>
+    <h1 class="frame-title">Outbox Pattern</h1>
+    <p class="frame-lead">Events, die nicht verloren gehen</p>
+  </div>
+  <img class="frame-logo" src="/brand/logo/miragon-logo-weiss.svg" alt="Miragon">
+</body></html>
