@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prototype gallery</title>
+  <style>
+    body { margin: 0; padding: 32px 40px; background: #f4f4f5; color: #18181b; font-family: system-ui, sans-serif; }
+    h1 { margin: 0 0 24px; font-size: 24px; }
+    section { margin-bottom: 48px; }
+    header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: 20px; }
+    header a { color: #2563eb; }
+    .note { margin: 0 0 16px; max-width: 900px; color: #52525b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, 384px); gap: 20px; }
+    figure { margin: 0; }
+    .thumbnail { position: relative; display: block; width: 384px; height: 216px; overflow: hidden; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+    .thumbnail iframe { width: 1920px; height: 1080px; border: 0; transform: scale(0.2); transform-origin: top left; pointer-events: none; }
+    .thumbnail::after { content: ''; position: absolute; inset: 0; }
+    figcaption { margin-top: 6px; font-size: 13px; color: #52525b; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Prototype gallery</h1>
+  <main id="decks"></main>
+  <script>
+    const decksElement = document.getElementById('decks');
+
+    function element(tag, properties = {}, children = []) {
+      const created = Object.assign(document.createElement(tag), properties);
+      created.append(...children);
+      return created;
+    }
+
+    function slideFigure(deckPath, slide, index) {
+      const thumbnail = element('a', { className: 'thumbnail', href: `player.html?deck=${deckPath}#${index + 1}` }, [
+        element('iframe', { src: `${deckPath}${slide.file}?step=all`, loading: 'lazy', title: slide.file, tabIndex: -1 }),
+      ]);
+      const caption = `${index + 1}. ${slide.section ? `${slide.section} · ` : ''}${slide.file.split('/').pop()}`;
+      return element('figure', {}, [thumbnail, element('figcaption', { textContent: caption })]);
+    }
+
+    async function renderDeck(deck) {
+      const deckPath = deck.path.replace(/\/?$/, '/');
+      const manifest = await fetch(`${deckPath}slides.json`).then((response) => response.json());
+      const header = element('header', {}, [
+        element('h2', { textContent: deck.title }),
+        element('a', { href: `player.html?deck=${deckPath}`, textContent: 'present' }),
+        element('a', { href: `${deckPath}direction.md`, textContent: 'direction' }),
+      ]);
+      const note = deck.note ? [element('p', { className: 'note', textContent: deck.note })] : [];
+      const grid = element('div', { className: 'grid' }, manifest.slides.map((slide, index) => slideFigure(deckPath, slide, index)));
+      return element('section', {}, [header, ...note, grid]);
+    }
+
+    fetch('gallery.json')
+      .then((response) => response.json())
+      .then(async (gallery) => {
+        document.getElementById('title').textContent = gallery.title || 'Prototype gallery';
+        for (const deck of gallery.decks) decksElement.append(await renderDeck(deck));
+      })
+      .catch((error) => { decksElement.textContent = `Cannot read gallery.json: ${error.message}`; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "sonorus",
+  "description": "Builds a talk in three gated phases: a persona-reviewed outline, clickable HTML prototypes of the whole deck, and only then the Slidev deck in your template.",
+  "version": "0.0.0",
+  "author": {
+    "name": "emaarco"
+  },
+  "repository": "https://github.com/emaarco/hogwarts",
+  "license": "MIT"
+}
