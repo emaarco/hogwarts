@@ -1,5 +1,5 @@
 {
   "plugins/felix-felicis": "4.0.0",
   "plugins/revelio": "2.0.1",
-  "plugins/sonorus": "0.0.0"
+  "plugins/sonorus": "1.0.0"
 }
