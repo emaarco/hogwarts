@@ -1,6 +1,6 @@
 # Phase 3: Deck
 
-Translate the approved prototype into the Slidev deck built on the speaker's template. The prototype says what each slide looks like; the template says how to build it. Every slide of the deck ends as close to its prototype screenshot as the template allows, with the explanation in the speaker notes.
+Translate the approved prototype into the Slidev deck built on the speaker's template. Every slide ends as close to its prototype screenshot as the template allows, with the explanation in the speaker notes.
 
 ## 1. Find the deck and its rules
 
@@ -23,7 +23,7 @@ When the template's rules rule a picture out, the template wins: pick the closes
 Build one section of the storyboard at a time and close it before the next:
 
 1. For each slide, pick the layout and components from `mapping.md`, put the on-slide words from `STORYBOARD.md`, and turn every `data-step` of the prototype into a Slidev click.
-2. Write the speaker notes from the slide's **Speaker notes** in `STORYBOARD.md` into Slidev's note comment at the end of the slide. Text that the prototype left out of the slide stays in the notes.
+2. Write the slide's **Speaker notes** from `STORYBOARD.md` into Slidev's note comment at the end of the slide.
 3. Run the template's production build and its validator. A section is **closed** when both are green.
 4. Screenshot each slide of the section from the dev server at 1920×1080 in its last click state and compare it with `prototype/deck/screenshots/`. Fix slides whose picture lost its message; note smaller differences for the gate.
 

@@ -19,6 +19,7 @@ Read what the speaker handed over: `$ARGUMENTS`, files or folders they named, li
 Draft it yourself in the main conversation, the strongest model of the run, from the template in [`../assets/storyboard-template.md`](../assets/storyboard-template.md). Write it to `STORYBOARD.md` in the workspace with `status: storyboard-draft`.
 
 - **Arc first.** Pick the arc that fits the takeaway (problem, attempt, insight, result; or question, journey, answer) and name its sections before you list slides.
+- **Frame slides** where the template has them: a cover, a section break per section, a closing.
 - **One idea per slide**, with an assertion headline: a sentence that states the slide's point, not a topic label.
 - **A picture idea per slide**: what the audience sees, described as a scene (a diagram, a contrast, a number, a before/after), not as a layout.
 - **On-slide words** stay at a handful; the speaker-notes gist holds the explanation.
