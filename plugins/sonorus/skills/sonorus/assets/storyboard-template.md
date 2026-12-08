@@ -22,13 +22,14 @@ brand: <corporate design or deck template the slides fit, or none>
 
 ## Slides
 
-### 1. <Assertion headline: the slide's point as a sentence>
+### 1. <Title, at most five words>
 
+- **Claim**: <the slide's point, one sentence of at most twelve words>
 - **Section**: <section>
 - **Purpose**: <what this slide does for the arc>
 - **Picture**: <what the audience sees, described as a scene>
 - **On the slide**: <the few words that appear>
-- **Clicks**: <what appears step by step, or none>
+- **Clicks**: <at most two states, or none>
 - **Speaker notes**: <the explanation the speaker gives>
 - **Minutes**: <n>
 - **Sources**: <links or none>

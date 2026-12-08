@@ -20,11 +20,11 @@ Draft it yourself in the main conversation, the strongest model of the run, from
 
 - **Arc first.** Pick the arc that fits the takeaway (problem, attempt, insight, result; or question, journey, answer) and name its sections before you list slides.
 - **Frame slides** where the template has them: a cover, a section break per section, a closing.
-- **One idea per slide**, with an assertion headline: a sentence that states the slide's point, not a topic label.
-- **A picture idea per slide**: what the audience sees, described as a scene (a diagram, a contrast, a number, a before/after), not as a layout.
+- **One idea per slide**: a **title** of at most five words and a **claim**, one sentence of at most twelve words that states the slide's point.
+- **A picture idea per slide**: what the audience sees, described as a scene (a diagram, a contrast, a number, a before/after), not as a layout. One picture that changes across slides, its parts in fixed positions, beats a new picture per slide; a concrete example (one order, one click, one team) beats an abstraction.
 - **On-slide words** stay at a handful; the speaker-notes gist holds the explanation.
 - **Timing** per slide adds up to the talk's length minus questions, with a buffer of about ten percent.
-- **Sources** sit on the slide that uses them.
+- **Sources** are listed per slide here and shown together on a references slide at the end. Open every link; on a 403 (often bot protection) or a 404 (perhaps a private repo) ask the speaker.
 
 ## 3. Review loop with personas
 
