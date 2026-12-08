@@ -44,7 +44,7 @@ Then the gallery is `http://localhost:4173/`, and a deck plays at `http://localh
 Hand this contract to every agent that writes slides.
 
 - One self-contained HTML file per slide, designed for a **1920×1080** `<body>`, with `<script src="/steps.js"></script>` in its `<head>`. `steps.js` scales the slide to the window and runs its click states.
-- **Click states**: an element with `data-step="n"` appears at click n. For other changes, style on `body[data-current-step="n"]`. `?step=all` opens the slide in its last state, which the screenshots and the gallery use.
+- **Click states**: an element with `data-step="n"` appears at click n. For other changes, style on `body[data-current-step="n"]`. The slide's click count is its highest `data-step`, so a click that only changes styling still needs an element with that `data-step`. `?step=all` opens the slide in its last state, which the screenshots and the gallery use. Transitions start only after the slide has loaded, so a screenshot shows the requested state.
 - **The picture carries the message**: a diagram, a contrast, a large number, a metaphor, a before and after, built from HTML, CSS and inline SVG. The on-slide words come from the slide's **On the slide** line in `STORYBOARD.md`; everything else stays in the speaker notes there.
 - Fonts come from the system or from files inside `prototype/`; the speaker's own assets are copied into the deck folder. The prototype loads nothing from the network, so it runs offline in the talk room.
 - Every slide in a deck follows its `direction.md`. Ambition is welcome; a slide that breaks the direction's motif needs a reason the agent states in its report.

@@ -10,7 +10,7 @@
   style.textContent = `
     html { margin: 0; overflow: hidden; background: #000; }
     body { margin: 0; width: ${SLIDE_WIDTH}px; height: ${SLIDE_HEIGHT}px; overflow: hidden; transform-origin: top left; }
-    [data-step] { transition: opacity 300ms ease; }
+    body.is-ready [data-step] { transition: opacity 300ms ease; }
     [data-step].is-hidden { opacity: 0; pointer-events: none; }
   `;
   document.head.appendChild(style);
@@ -67,6 +67,7 @@
     show(requestedStep === 'all' ? stepCount() : Number(requestedStep) || 0);
     fitToViewport();
     window.addEventListener('resize', fitToViewport);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
