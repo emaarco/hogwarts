@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prototype player</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
+    iframe { display: block; width: 100vw; height: 100vh; border: 0; }
+    footer {
+      position: fixed; right: 16px; bottom: 12px; padding: 4px 10px; border-radius: 6px;
+      background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 13px; opacity: 0.4;
+    }
+    footer:hover { opacity: 1; }
+    footer a { color: #fff; }
+    body.hide-footer footer { display: none; }
+  </style>
+</head>
+<body>
+  <iframe id="stage" title="Slide"></iframe>
+  <footer><span id="position"></span> · <a href="index.html">gallery</a> · h hides this</footer>
+  <script>
+    const deckPath = (new URLSearchParams(location.search).get('deck') || 'deck').replace(/\/?$/, '/');
+    const stage = document.getElementById('stage');
+    const position = document.getElementById('position');
+    let slides = [];
+    let currentIndex = 0;
+
+    function load(index, atLastStep = false) {
+      currentIndex = Math.min(Math.max(index, 0), slides.length - 1);
+      const slide = slides[currentIndex];
+      stage.src = `${deckPath}${slide.file}${atLastStep ? '?step=all' : ''}`;
+      position.textContent = `${currentIndex + 1} / ${slides.length}${slide.section ? ` · ${slide.section}` : ''}`;
+      history.replaceState(null, '', `#${currentIndex + 1}`);
+    }
+
+    function slideSteps() {
+      return stage.contentWindow && stage.contentWindow.slideSteps;
+    }
+
+    function forward() {
+      if (slideSteps() && slideSteps().next()) return;
+      if (currentIndex < slides.length - 1) load(currentIndex + 1);
+    }
+
+    function backward() {
+      if (slideSteps() && slideSteps().previous()) return;
+      if (currentIndex > 0) load(currentIndex - 1, true);
+    }
+
+    function handleKey(key) {
+      if (['ArrowRight', ' ', 'PageDown'].includes(key)) forward();
+      if (['ArrowLeft', 'PageUp'].includes(key)) backward();
+      if (key === 'Home') load(0);
+      if (key === 'End') load(slides.length - 1);
+      if (key === 'h') document.body.classList.toggle('hide-footer');
+      if (key === 'f') document.documentElement.requestFullscreen();
+    }
+
+    document.addEventListener('keydown', (event) => handleKey(event.key));
+    window.addEventListener('message', (event) => {
+      if (event.source === stage.contentWindow && event.data && event.data.sonorusKey) handleKey(event.data.sonorusKey);
+    });
+    stage.addEventListener('load', () => stage.contentWindow.focus());
+
+    fetch(`${deckPath}slides.json`)
+      .then((response) => response.json())
+      .then((manifest) => {
+        slides = manifest.slides;
+        document.title = manifest.title || document.title;
+        load((Number(location.hash.slice(1)) || 1) - 1);
+      })
+      .catch((error) => { position.textContent = `Cannot read ${deckPath}slides.json: ${error.message}`; });
+  </script>
+</body>
+</html>
