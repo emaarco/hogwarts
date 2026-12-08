@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>03 · Erst speichern, dann senden</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Post office base ---- */
+  :root {
+    --paper: #efe5cf; --paper-light: #f8f1e2; --kraft: #c19567; --kraft-dark: #7c5432; --wood: #5b3a21; --wood-deep: #2e1d10;
+    --ink: #1d2742; --red: #c4302b; --green: #2e6b45; --brass: #c09a48; --muted: #9a8a70;
+    --display: Rockwell, "Roboto Slab", Georgia, serif;
+    --typed: "American Typewriter", "Courier New", serif;
+    --mono: "Courier New", Courier, monospace;
+    --numeral: "DIN Condensed", "Arial Narrow", sans-serif;
+  }
+  body {
+    position: relative; font-family: var(--typed); color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(90, 58, 20, .22) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      var(--paper);
+  }
+  .airmail { position: absolute; left: 0; right: 0; height: 20px; z-index: 5;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 36px, var(--paper-light) 36px 50px, var(--ink) 50px 86px, var(--paper-light) 86px 100px); }
+  .airmail.top { top: 0; } .airmail.bottom { bottom: 0; }
+  .abs { position: absolute; }
+  body:not(.ready) *, body:not(.ready) *::before, body:not(.ready) *::after { transition: none !important; }
+  .stamp-ink { filter: url(#ink); }
+  .stamp { font-family: var(--display); font-weight: 700; letter-spacing: .02em;
+    border: 7px double currentColor; border-radius: 12px; padding: 6px 26px 2px; line-height: 1.1; }
+  .lands[data-step] { transition: opacity 160ms ease, scale 280ms cubic-bezier(.2, 1.7, .45, 1); }
+  .lands[data-step].is-hidden { scale: 1.7; }
+  .drops[data-step] { transition: opacity 250ms ease, translate 420ms cubic-bezier(.3, 1.4, .5, 1); }
+  .drops[data-step].is-hidden { translate: 0 -70px; }
+
+  /* ---- Slide: the telegram form with the code ---- */
+  .form { left: 150px; top: 62px; width: 1620px; height: 486px; box-sizing: border-box; padding: 44px 0 0 190px;
+    background: repeating-linear-gradient(transparent 0 82px, rgba(29, 39, 66, .1) 82px 84px) 0 46px, var(--paper-light);
+    box-shadow: 0 26px 44px rgba(46, 29, 16, .28); transform: rotate(-.6deg); }
+  .form::before { content: ""; position: absolute; left: 140px; top: 0; bottom: 0; width: 4px; background: rgba(196, 48, 43, .55); }
+  .form::after { content: ""; position: absolute; inset: 14px; border: 2px solid rgba(29, 39, 66, .18); pointer-events: none; }
+  .code { margin: 0; font-family: var(--mono); font-weight: 700; font-size: 58px; line-height: 84px; color: var(--ink); white-space: pre; }
+  .code .annotation { color: var(--red); }
+  .code .line { position: relative; display: block; }
+  .code .send { transition: color 300ms ease; }
+  body[data-current-step="3"] .code .send { color: rgba(29, 39, 66, .38); }
+    .margin-tick { position: absolute; left: 56px; width: 60px; height: 60px; }
+  .margin-tick.save { top: 210px; }
+
+  /* ---- Slide: the route below ---- */
+  .route { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .route path { fill: none; stroke-linecap: round; transition: stroke 300ms ease, opacity 300ms ease; }
+  .route .track { stroke: var(--ink); stroke-width: 8; stroke-dasharray: 24 16; opacity: .55; }
+  body[data-current-step="3"] .route .after-crash { stroke: var(--muted); opacity: .35; }
+
+  .cabinet { left: 150px; top: 640px; width: 300px; height: 360px; padding: 20px; box-sizing: border-box; border-radius: 8px;
+    background: linear-gradient(90deg, #6b4527, #8a5d36 20%, #6e4828 50%, #8a5d36 80%, #6b4527);
+    box-shadow: 0 20px 34px rgba(46, 29, 16, .3); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 12px; }
+  .cabinet::before { content: ""; position: absolute; left: -12px; right: -12px; top: -20px; height: 26px; border-radius: 5px; background: linear-gradient(#8f6139, #5b3a21); }
+  .hole { position: relative; overflow: hidden; border-radius: 3px; background: linear-gradient(#170e07, #3a2414 70%, #4a2e19); box-shadow: inset 0 8px 14px rgba(0,0,0,.7); }
+  .hole i { position: absolute; left: 16%; right: 16%; bottom: 0; height: 32%; background: var(--paper-light); transform: rotate(-3deg); }
+  .order-card { left: 310px; top: 760px; width: 270px; height: 136px; z-index: 2; transform: rotate(-5deg); box-sizing: border-box; padding: 26px 0 0 30px;
+    background: var(--paper-light); border-left: 10px solid var(--red); box-shadow: 0 14px 24px rgba(46, 29, 16, .3);
+    font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; }
+
+  .commit { left: 600px; top: 776px; color: var(--green); font-family: var(--numeral); font-size: 84px; padding: 10px 28px 0; transform: rotate(-7deg); background: rgba(248, 241, 226, .7); }
+
+  .bolt { left: 935px; top: 600px; width: 190px; height: 430px; }
+  .crash { left: 1100px; top: 616px; color: var(--red); font-size: 64px; transform: rotate(6deg); background: rgba(248, 241, 226, .7); }
+
+  .send-label { left: 1168px; top: 772px; padding: 14px 30px 10px; font-family: var(--mono); font-weight: 700; font-size: 60px; line-height: 1;
+    background: var(--paper-light); border: 4px solid var(--ink); border-radius: 6px; box-shadow: 0 10px 18px rgba(46,29,16,.18);
+    transition: opacity 300ms ease, filter 300ms ease; }
+  body[data-current-step="3"] .send-label { opacity: .3; filter: grayscale(1); }
+
+  .van { left: 1460px; top: 640px; width: 380px; height: 330px; }
+  .van .body { fill: var(--paper-light); stroke: var(--ink); stroke-width: 7; transition: fill 400ms ease, stroke 400ms ease; }
+  .van .lettering { fill: var(--ink); font-family: Rockwell, Georgia, serif; font-weight: 700; font-size: 58px; transition: fill 400ms ease; }
+  .van .empty { stroke: var(--red); stroke-width: 6; }
+  .van .hold { fill: rgba(29, 39, 66, .08); transition: fill 400ms ease; }
+  body[data-current-step="3"] .van .body { stroke: var(--red); fill: #f6d9d2; }
+  body[data-current-step="3"] .van .lettering { fill: var(--red); }
+  body[data-current-step="3"] .van .hold { fill: rgba(196, 48, 43, .25); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" class="abs" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.85" result="speckle"/>
+      <feComposite in="SourceGraphic" in2="speckle" operator="in" result="speckled"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="speckled" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="airmail top"></div><div class="airmail bottom"></div>
+
+<div class="abs form">
+  <svg class="margin-tick save stamp-ink" data-step="1" viewBox="0 0 60 60" fill="none" stroke="#2e6b45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32 L24 48 L52 12"/></svg>
+  <pre class="code"><span class="line"><span class="annotation">@Transactional</span></span><span class="line">void placeOrder() {</span><span class="line">    orders.save(order);</span><span class="line send">    kafka.send("orders", event);</span><span class="line">}</span></pre>
+</div>
+
+<svg class="abs route" viewBox="0 0 1920 1080" aria-hidden="true">
+  <path class="track" d="M560 830 L1010 830"/>
+  <path class="track after-crash" d="M1040 830 L1460 830"/>
+</svg>
+
+<div class="abs cabinet"><div class="hole"><i></i></div><div class="hole"></div><div class="hole"></div><div class="hole"><i></i></div><div class="hole"><i></i></div><div class="hole"></div></div>
+<div class="abs order-card drops" data-step="1">#4711</div>
+
+<div class="abs commit stamp stamp-ink lands" data-step="1">COMMIT</div>
+
+<svg class="abs bolt lands" data-step="2" viewBox="0 0 190 430" aria-hidden="true">
+  <path d="M120 0 L30 200 L92 200 L18 430 L176 160 L108 160 L170 0 Z" fill="#c4302b" stroke="#f8f1e2" stroke-width="8" stroke-linejoin="round"/>
+</svg>
+<div class="abs crash stamp stamp-ink lands" data-step="2">Crash</div>
+
+<div class="abs send-label">send()</div>
+
+<svg class="abs van" viewBox="0 0 380 330" aria-hidden="true">
+  <path class="body" d="M12 40 H252 V262 H12 Z"/>
+  <rect class="hold" x="30" y="58" width="204" height="186"/>
+  <path class="body" d="M252 112 H318 L366 180 V262 H252 Z"/>
+  <path d="M268 128 H310 L344 176 H268 Z" fill="#cfd8e3" stroke="#1d2742" stroke-width="5"/>
+  <text class="lettering" x="132" y="122" text-anchor="middle">Kafka</text>
+  <g class="empty stamp-ink lands" data-step="3"><path d="M70 150 L194 232 M194 150 L70 232"/></g>
+  <circle cx="84" cy="270" r="34" fill="#1d2742"/><circle cx="84" cy="270" r="13" fill="#c09a48"/>
+  <circle cx="300" cy="270" r="34" fill="#1d2742"/><circle cx="300" cy="270" r="13" fill="#c09a48"/>
+</svg>
+<script>document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready'))));</script>
+</body>
+</html>

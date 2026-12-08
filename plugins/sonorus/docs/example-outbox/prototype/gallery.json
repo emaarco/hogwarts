@@ -1,0 +1,14 @@
+{
+  "title": "Outbox Pattern – Richtungen aus drei Runden",
+  "decks": [
+    { "title": "Runde 3 · G: Komet", "path": "directions/g-komet/", "note": "Template-Rahmen mit Überschrift, auf der Bühne ruhige blaue Liniendiagramme und ein grüner Komet als einziges bewegtes Element." },
+    { "title": "Runde 3 · H: Modeler", "path": "directions/h-modeler/", "note": "Template-Rahmen mit Überschrift, die Bühne ist ein Modeler-Canvas in BPMN mit grünem Token." },
+    { "title": "Runde 3 · I: Isometrie", "path": "directions/i-isometrie/", "note": "Template-Rahmen mit Überschrift, auf der Bühne dezente isometrische Szenen in Markenfarben." },
+    { "title": "Runde 2 · D: Komet", "path": "directions/d-komet/", "note": "In der Miragon-CI, aber ohne Template-Rahmen und ohne Überschriften." },
+    { "title": "Runde 2 · E: Prozessmodell", "path": "directions/e-prozessmodell/", "note": "In der Miragon-CI, aber ohne Template-Rahmen und ohne Überschriften." },
+    { "title": "Runde 2 · F: Farbfeld", "path": "directions/f-farbfeld/", "note": "In der Miragon-CI, aber ohne Template-Rahmen und ohne Überschriften." },
+    { "title": "Runde 1 · A: Editorial", "path": "directions/a-editorial/", "note": "Frei, ohne Marke und ohne Rahmen." },
+    { "title": "Runde 1 · B: Blueprint", "path": "directions/b-blueprint/", "note": "Frei, ohne Marke und ohne Rahmen." },
+    { "title": "Runde 1 · C: Post office", "path": "directions/c-post-office/", "note": "Frei, ohne Marke und ohne Rahmen." }
+  ]
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>11 · Die Outbox wächst</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Blueprint sheet: shared across every slide of direction B ---- */
+  :root {
+    --ground: #0d3c70;
+    --plate: #114783;
+    --ink: #eef6ff;
+    --ink-dim: rgba(238, 246, 255, .5);
+    --ink-faint: rgba(238, 246, 255, .2);
+    --cyan: #5fd6ff;
+    --orange: #ff8c2b;
+    --signal: #7dffb2;
+    --display: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+  body {
+    position: relative; color: var(--ink); font-family: var(--display);
+    background:
+      radial-gradient(ellipse 70% 65% at 50% 48%, rgba(120, 190, 255, .11), rgba(0, 0, 0, 0) 70%),
+      radial-gradient(ellipse 120% 120% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(2, 16, 40, .5) 100%),
+      linear-gradient(rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(90deg, rgba(238, 246, 255, .08) 1.5px, transparent 1.5px) 0 0 / 120px 120px,
+      linear-gradient(rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(238, 246, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--ground);
+  }
+  svg.layer { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .display { font-family: var(--display); }
+  .mono { font-family: var(--mono); }
+  .line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 1.5; }
+  .bold { stroke-width: 5; }
+  .dim { stroke: var(--ink-dim); }
+  .faint { stroke: var(--ink-faint); }
+  .cyan { stroke: var(--cyan); }
+  .warn { stroke: var(--orange); }
+  .hidden-line { stroke-dasharray: 10 8; }
+  .center-line { stroke-dasharray: 40 8 6 8; }
+  .pen { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.6, 0, .3, 1); }
+  .is-hidden .pen { stroke-dashoffset: 100; }
+
+
+  /* ---- This slide ---- */
+  .row-bar { stroke-width: 9; stroke-linecap: round; }
+</style>
+</head>
+<body data-sheet="11" data-sheets="12" data-frame-gap="1100,1500">
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="growth" x1="0" y1="130" x2="0" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5fd6ff"/>
+      <stop offset=".55" stop-color="#5fd6ff"/>
+      <stop offset=".8" stop-color="#ff8c2b"/>
+    </linearGradient>
+    <marker id="dim-arrow" viewBox="0 0 24 24" refX="22" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M2,6 L22,12 L2,18 Z" fill="#5fd6ff"/>
+    </marker>
+  </defs>
+
+  <!-- the number -->
+  <text x="150" y="560" class="display" font-size="270" font-weight="700" fill="#eef6ff" letter-spacing="-4">2,4 Mio.</text>
+  <text x="162" y="690" class="display" font-size="88" font-weight="600" fill="#5fd6ff">Zeilen nach <tspan class="mono" font-size="80" font-weight="700">30</tspan> Tagen</text>
+  <line class="line thin dim" x1="162" y1="740" x2="1010" y2="740"/>
+  <path class="line thin dim" d="M162,726 V754 M1010,726 V754"/>
+
+  <!-- leader to the table -->
+  <line class="line cyan" x1="1040" y1="420" x2="1110" y2="420"/>
+  <circle cx="1040" cy="420" r="9" fill="#5fd6ff"/>
+
+  <!-- the table: grows past the sheet -->
+  <g id="growing-table"></g>
+
+  <!-- 30 day ticks along an open-ended dimension line -->
+  <g id="day-ticks"></g>
+</svg>
+
+<script>
+  (() => {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const table = document.getElementById('growing-table');
+    const tableLeft = 1120, tableRight = 1420, headerTop = 130, headerHeight = 48;
+    const columnEdges = [1120, 1196, 1336, 1420];
+    const overflowStart = 760;
+    let markup = `<rect x="${tableLeft}" y="${headerTop}" width="${tableRight - tableLeft}" height="${headerHeight}" fill="rgba(95,214,255,.18)" stroke="#eef6ff" stroke-width="3"/>`;
+    markup += columnEdges.slice(1, -1).map((x) => `<line x1="${x}" y1="${headerTop}" x2="${x}" y2="1080" stroke="rgba(238,246,255,.35)" stroke-width="1.5"/>`).join('');
+    markup += `<line x1="${tableLeft}" y1="${headerTop}" x2="${tableLeft}" y2="1080" stroke="#eef6ff" stroke-width="3"/><line x1="${tableRight}" y1="${headerTop}" x2="${tableRight}" y2="1080" stroke="#eef6ff" stroke-width="3"/>`;
+    let seed = 7;
+    const nextRandom = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    let y = headerTop + headerHeight;
+    let rowHeight = 34;
+    while (y < 1080) {
+      const overflow = Math.min(1, Math.max(0, (y - overflowStart) / 220));
+      const color = overflow > 0 ? `rgba(255,140,43,${.3 + overflow * .65})` : 'rgba(238,246,255,.32)';
+      markup += `<line x1="${tableLeft}" y1="${y}" x2="${tableRight}" y2="${y}" stroke="${overflow > 0 ? 'rgba(255,140,43,.5)' : 'rgba(238,246,255,.25)'}" stroke-width="1.5"/>`;
+      const barY = y + rowHeight / 2;
+      columnEdges.slice(0, -1).forEach((left, column) => {
+        const cellWidth = columnEdges[column + 1] - left - 24;
+        const barWidth = cellWidth * (.45 + nextRandom() * .5);
+        markup += `<line class="row-bar" x1="${left + 12}" y1="${barY}" x2="${left + 12 + barWidth}" y2="${barY}" stroke="${color}" stroke-width="${Math.max(4, rowHeight * .28)}" stroke-linecap="round"/>`;
+      });
+      y += rowHeight;
+      rowHeight = Math.max(14, rowHeight - .9);
+    }
+    table.innerHTML = markup;
+
+    const ticks = document.getElementById('day-ticks');
+    const lineX = 1478, top = headerTop, dayCount = 30, daySpacing = (1080 - top) / dayCount;
+    let tickMarkup = `<line x1="${tableRight + 8}" y1="${top}" x2="${lineX + 22}" y2="${top}" stroke="rgba(238,246,255,.6)" stroke-width="1.5"/>`;
+    tickMarkup += `<line x1="${lineX}" y1="${top}" x2="${lineX}" y2="1080" stroke="url(#growth)" stroke-width="4" marker-start="url(#dim-arrow)"/>`;
+    for (let day = 1; day <= dayCount; day++) {
+      const tickY = top + day * daySpacing;
+      const tickLength = day % 5 === 0 ? 30 : 14;
+      tickMarkup += `<line x1="${lineX - tickLength / 2}" y1="${tickY}" x2="${lineX + tickLength / 2}" y2="${tickY}" stroke="url(#growth)" stroke-width="3"/>`;
+    }
+    ticks.innerHTML = tickMarkup;
+  })();
+</script>
+
+<script>
+  /* Blueprint sheet: drawing frame, zone grid, title block, revision clouds. */
+  (() => {
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const { sheet, sheets = '12', frameGap = '' } = document.body.dataset;
+    const [gapStart, gapEnd] = frameGap ? frameGap.split(',').map(Number) : [];
+    const outer = 24, inner = 64, width = 1920, height = 1080;
+
+    const bottomEdge = (y) => gapStart === undefined
+      ? `M${y === height - outer ? outer : inner},${y} H${y === height - outer ? width - outer : width - inner}`
+      : `M${y === height - outer ? outer : inner},${y} H${gapStart} M${gapEnd},${y} H${y === height - outer ? width - outer : width - inner}`;
+    const frameOutline = (inset, bottom) =>
+      `M${inset},${height - inset} V${inset} H${width - inset} V${height - inset} ${bottomEdge(bottom)}`;
+
+    const zoneColumns = 8, zoneRows = 4;
+    const columnWidth = (width - 2 * outer) / zoneColumns, rowHeight = (height - 2 * outer) / zoneRows;
+    let zones = '';
+    for (let column = 0; column < zoneColumns; column++) {
+      const x = outer + columnWidth * (column + .5);
+      zones += `<text x="${x}" y="54" text-anchor="middle">${column + 1}</text>`;
+      const boundaryX = outer + columnWidth * column;
+      const insideGap = gapStart !== undefined && boundaryX > gapStart && boundaryX < gapEnd;
+      if (column > 0) zones += `<path d="M${boundaryX},${outer} V${inner}${insideGap ? '' : ` M${boundaryX},${height - inner} V${height - outer}`}"/>`;
+    }
+    for (let row = 0; row < zoneRows; row++) {
+      const y = outer + rowHeight * (row + .5) + 10;
+      const letter = 'ABCD'[row];
+      zones += `<text x="44" y="${y}" text-anchor="middle">${letter}</text><text x="${width - 44}" y="${y}" text-anchor="middle">${letter}</text>`;
+      if (row > 0) zones += `<path d="M${outer},${outer + rowHeight * row} H${inner} M${width - inner},${outer + rowHeight * row} H${width - outer}"/>`;
+    }
+
+    const titleBlock = `
+      <g class="title-block">
+        <rect x="1536" y="936" width="320" height="80" fill="rgba(13,60,112,.92)" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1616,936 V1016" stroke="rgba(238,246,255,.5)" stroke-width="1.5"/>
+        <path d="M1556,964 H1596 V996 H1556 Z M1556,964 L1576,980 L1596,964" fill="none" stroke="#5fd6ff" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="1642" y="992" font-family="SF Mono, Menlo, monospace" font-size="44" font-weight="600" fill="#eef6ff">${sheet}</text>
+        <text x="1712" y="992" font-family="SF Mono, Menlo, monospace" font-size="30" fill="rgba(238,246,255,.5)">/ ${sheets}</text>
+      </g>`;
+
+    const centeringMarks = `
+      <path d="M960,24 L948,${inner - 8} H972 Z M960,${height - 24} L948,${height - inner + 8} H972 Z M24,540 L${inner - 8},528 V552 Z M${width - 24},540 L${width - inner + 8},528 V552 Z" fill="rgba(238,246,255,.35)"/>`;
+
+    const frame = document.createElementNS(svgNamespace, 'svg');
+    frame.setAttribute('class', 'layer');
+    frame.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    frame.innerHTML = `
+      <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .09 0 0 0 0"/></filter>
+      <rect width="${width}" height="${height}" filter="url(#paper-grain)"/>
+      <path d="${frameOutline(outer, height - outer)}" fill="none" stroke="rgba(238,246,255,.45)" stroke-width="2"/>
+      <path d="${frameOutline(inner, height - inner)}" fill="none" stroke="rgba(238,246,255,.6)" stroke-width="3"/>
+      <g fill="rgba(238,246,255,.38)" stroke="rgba(238,246,255,.35)" stroke-width="1.5" font-family="SF Mono, Menlo, monospace" font-size="28">${zones}</g>
+      ${centeringMarks}
+      ${titleBlock}`;
+    document.body.prepend(frame);
+
+    /* Revision cloud: scalloped ellipse, data-cloud="cx,cy,rx,ry,bumps". */
+    document.querySelectorAll('[data-cloud]').forEach((path) => {
+      const [cx, cy, rx, ry, bumps] = path.dataset.cloud.split(',').map(Number);
+      const points = Array.from({ length: bumps + 1 }, (_, index) => {
+        const angle = (index / bumps) * Math.PI * 2;
+        return [cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)];
+      });
+      const d = points.reduce((result, [x, y], index) => {
+        if (index === 0) return `M${x.toFixed(1)},${y.toFixed(1)}`;
+        const [previousX, previousY] = points[index - 1];
+        const radius = Math.hypot(x - previousX, y - previousY) * .58;
+        return `${result} A${radius.toFixed(1)},${radius.toFixed(1)} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;
+      }, '');
+      path.setAttribute('d', d);
+    });
+  })();
+</script>
+</body>
+</html>

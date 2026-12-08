@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>11 · Die Outbox wächst</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* ---- G: Komet, shared ---- */
+  .canvas, .canvas * { box-sizing: border-box; }
+  .canvas { position: absolute; left: 0; top: 50%; width: 1606px; height: 640px; transform: translateY(-50%); }
+  @keyframes breathe { from { transform: scaleX(.88); } to { transform: scaleX(1.04); } }
+
+  /* ---- This slide ---- */
+  .number { position: absolute; left: 0; top: 150px; font-size: 200px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; }
+  .number-label { position: absolute; left: 6px; top: 390px; font-size: 48px; font-weight: 600; line-height: 1; }
+
+  .tname { position: absolute; left: 920px; top: 40px; font-family: var(--font-mono); font-size: 32px; font-weight: 600; line-height: 1; }
+  /* The table has no bottom: it runs out of the slide. */
+  .table { position: absolute; left: 920px; top: 88px; width: 686px; height: 2000px; background: var(--weiss);
+    border: 3px solid var(--blau); border-bottom: 0; border-radius: 16px 16px 0 0; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 96px 96px 236px 1fr; align-items: stretch; font-family: var(--font-mono); font-size: 28px; line-height: 1; }
+  .row > span { display: flex; align-items: center; padding-left: 14px; white-space: nowrap; }
+  .head { height: 50px; background: color-mix(in srgb, var(--blau) 7%, var(--weiss)); border-bottom: 2px solid color-mix(in srgb, var(--blau) 30%, var(--weiss)); }
+  .data { height: 58px; border-bottom: 1px solid color-mix(in srgb, var(--blau) 12%, var(--weiss)); overflow: hidden; }
+  .muted { color: color-mix(in srgb, var(--schwarz) 62%, var(--weiss)); }
+  .data .lead { justify-content: flex-end; padding: 0 12px 0 0; }
+  .data .lead svg { display: block; width: 79px; height: 17px; overflow: visible; }
+
+  /* A new row arrives at the top: it opens, its comet flies in and rests. Only when the slide plays (no ?step). */
+  .data.incoming { animation: open-row 700ms cubic-bezier(.3, .6, .3, 1) both; }
+  .data.incoming .lead svg { animation: dock 1100ms cubic-bezier(.25, .6, .25, 1) both; }
+  .data.newest .lead svg .tail { transform-origin: 118px 14px; animation: breathe 1.8s ease-in-out infinite alternate; }
+  @keyframes open-row { from { height: 0; } to { height: 58px; } }
+  @keyframes dock { from { transform: translateX(-360px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+</style></head>
+<body class="frame frame-content" style="--progress: 85%">
+  <div class="frame-inner">
+    <header class="frame-head">
+      <p class="frame-eyebrow">Konsequenzen</p>
+      <h1 class="frame-title">Die Outbox wächst – plane das Aufräumen von Anfang an</h1>
+    </header>
+    <main class="frame-stage">
+      <div class="canvas">
+        <div class="number">2,4 Mio.</div>
+        <div class="number-label">Zeilen nach 30 Tagen</div>
+
+        <div class="tname">outbox</div>
+        <div class="table">
+          <div class="row head"><span></span><span>id</span><span>aggregate_id</span><span>sent_at</span></div>
+          <div id="rows"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="frame-foot">08.12.2026 · 04 · Konsequenzen · 2/2</footer>
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs><linearGradient id="kt" x1="0" x2="1"><stop offset="0" stop-color="#00E676" stop-opacity="0"/><stop offset=".75" stop-color="#00E676" stop-opacity=".6"/><stop offset="1" stop-color="#00E676"/></linearGradient></defs></svg>
+<script>
+  // Fills the outbox with resting comets; when the slide plays, a new row with a new comet arrives every few seconds.
+  const rowsElement = document.getElementById('rows');
+  const COMET = '<svg viewBox="0 0 132 28"><path class="tail" d="M0 14 C40 13.5 82 7.5 118 4 L118 24 C82 20.5 40 14.5 0 14 Z" fill="url(#kt)"/><circle cx="118" cy="14" r="10" fill="#00E676"/></svg>';
+  const MAX_ROWS = 18;
+  let sequence = 0;
+  let minuteOfDay = 18 * 60 + 2;
+
+  const hexId = (n) => ((n * 2654435761) >>> 0).toString(16).slice(-4);
+  const time = (minutes) => `08.12. ${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+
+  function buildRow(n, minutes, sentAt) {
+    const row = document.createElement('div');
+    row.className = 'row data';
+    row.innerHTML = `<span class="lead">${COMET}</span><span>${hexId(n)}</span><span>${81200 + n}</span>` +
+      (sentAt ? `<span>${time(minutes)}</span>` : '<span class="muted">null</span>');
+    return row;
+  }
+
+  function markSent(row, minutes) {
+    row.classList.remove('newest');
+    row.lastElementChild.outerHTML = `<span>${time(minutes)}</span>`;
+  }
+
+  // Oldest at the bottom, newest at the top, the newest one not yet sent.
+  for (let n = 0; n < 14; n++) {
+    sequence = n;
+    minuteOfDay = 18 * 60 + 2 + n;
+    rowsElement.prepend(buildRow(n, minuteOfDay, n < 13));
+  }
+  rowsElement.firstElementChild.classList.add('newest');
+
+  function arrive() {
+    markSent(rowsElement.firstElementChild, minuteOfDay);
+    sequence += 1;
+    minuteOfDay += 1;
+    const row = buildRow(sequence, minuteOfDay, false);
+    row.classList.add('incoming', 'newest');
+    rowsElement.prepend(row);
+    while (rowsElement.children.length > MAX_ROWS) rowsElement.lastElementChild.remove();
+  }
+
+  if (!new URLSearchParams(location.search).has('step')) setInterval(arrive, 2600);
+</script>
+</body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>07 · Ein Commit</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  /* ---- Direction D: Komet, shared ---- */
+  * { box-sizing: border-box; }
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); -webkit-font-smoothing: antialiased; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .accent-bar { position: absolute; left: 120px; top: 72px; width: 72px; height: 7px; border-radius: 999px; background: var(--gradient-brand); }
+  .komet { --k: 1; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    width: calc(240px * var(--k)); height: calc(48px * var(--k));
+    offset-anchor: calc(214px * var(--k)) calc(24px * var(--k)); offset-rotate: auto;
+    transform-origin: calc(214px * var(--k)) calc(24px * var(--k)); }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .komet .tail { transform-origin: 214px 24px; animation: tail-breathe 1.6s ease-in-out infinite alternate; }
+  @keyframes tail-breathe { from { transform: scaleX(.9); } to { transform: scaleX(1.04); } }
+  .step-marker { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ---- This slide ---- */
+  .tname { position: absolute; font-family: var(--font-mono); font-size: 36px; font-weight: 600; line-height: 44px; }
+  .table { position: absolute; left: 500px; width: 840px; background: var(--weiss); border: 3px solid var(--blau); border-radius: 14px; overflow: hidden; }
+  .row { display: grid; align-items: center; font-family: var(--font-mono); font-size: 28px; line-height: 1; }
+  .row > span { height: 100%; display: flex; align-items: center; padding-left: 14px; }
+  .head { height: 52px; background: color-mix(in srgb, var(--blau) 8%, var(--weiss)); border-bottom: 2px solid color-mix(in srgb, var(--blau) 35%, var(--weiss)); }
+  .data { height: 68px; }
+  .orders .row { grid-template-columns: 116px 160px 1fr 1fr; }
+  .outbox .row { grid-template-columns: 116px 104px 232px 232px 1fr; }
+  .ph { display: block; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--blau) 22%, var(--weiss)); }
+  .strong { font-weight: 700; font-size: 30px; }
+  .key { background: var(--blau); color: var(--weiss); font-weight: 700; }
+  .head .key { background: var(--blau-link); }
+
+  .commit-label { position: absolute; left: 120px; top: 504px; font-size: 44px; font-weight: 700; line-height: 54px; white-space: nowrap; }
+  .arm { fill: none; stroke: var(--blau); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  body[data-current-step="3"] .arm { stroke-dashoffset: 0; }
+  body.is-ready .arm { transition: stroke-dashoffset 700ms cubic-bezier(.6, 0, .2, 1); }
+
+  /* The event flies in from the left and docks in the outbox row. */
+  #komet { --k: .6; offset-path: path("M -200 695 L 607 695"); offset-distance: 0%; opacity: 0; }
+  body[data-current-step="2"] #komet,
+  body[data-current-step="3"] #komet { offset-distance: 100%; opacity: 1; }
+  body.is-ready #komet { transition: offset-distance 1200ms cubic-bezier(.2, .7, .2, 1), opacity 200ms ease; }
+</style>
+</head>
+<body>
+<span class="accent-bar"></span>
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- One database -->
+  <path d="M 460 250 A 440 48 0 0 1 1380 250 V 800 A 440 48 0 0 1 460 800 Z" fill="#F9F7F7" stroke="#335DE5" stroke-width="4"/>
+  <path d="M 460 250 A 440 48 0 0 0 1380 250" fill="none" stroke="#335DE5" stroke-width="4"/>
+
+  <!-- One commit: the bracket closes from both ends and meets in the middle -->
+  <path class="arm" pathLength="100" d="M 452 330 H 414 V 531"/>
+  <path class="arm" pathLength="100" d="M 452 732 H 414 V 531"/>
+  <g data-step="3">
+    <circle cx="414" cy="531" r="22" fill="#335DE5"/>
+    <path d="M 404 531 L 411 538 L 425 524" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+
+<div class="commit-label" data-step="3">ein Commit</div>
+
+<div class="tname" style="left: 500px; top: 330px;">orders</div>
+<div class="table orders" style="top: 380px;">
+  <div class="row head"><span></span><span><i class="ph" style="width: 44px;"></i></span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 110px;"></i></span></div>
+  <div class="row data" data-step="1"><span></span><span class="strong">4711</span><span><i class="ph" style="width: 190px;"></i></span><span><i class="ph" style="width: 140px;"></i></span></div>
+</div>
+
+<div class="tname" style="left: 500px; top: 556px;">outbox</div>
+<div class="table outbox" style="top: 606px;">
+  <div class="row head"><span></span><span class="key">id</span><span>aggregate_id</span><span>type</span><span>sent_at</span></div>
+  <div class="row data" data-step="2"><span></span><span class="key">7f3c</span><span class="strong">4711</span><span>OrderCreated</span><span>null</span></div>
+</div>
+
+<div class="komet" id="komet">
+  <svg viewBox="0 0 240 48" aria-hidden="true">
+    <defs><linearGradient id="komet-tail" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#00E676" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#00E676" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#00E676"/>
+    </linearGradient></defs>
+    <path class="tail" d="M0 24 C70 23.4 150 15 214 10 L214 38 C150 33 70 24.6 0 24 Z" fill="url(#komet-tail)"/>
+    <circle cx="214" cy="24" r="14" fill="#00E676"/>
+  </svg>
+</div>
+</body>
+</html>

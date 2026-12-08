@@ -14,6 +14,8 @@ When an agent builds a talk straight in a deck template, the first draft inherit
 | 2. Prototype | Claude builds clickable HTML slides inside your brand (colours, type, logo, backgrounds) but without your template's layouts: first 2 or 3 visual directions on a handful of slides, then your chosen direction on every slide, built section by section in parallel, plus proposals to tighten the storyline. You review it all in a browser gallery. | `prototype/` |
 | 3. Deck | Claude translates the approved prototype into your Slidev template: recurring pictures become reusable Vue components, the explanation goes into speaker notes, and each section must pass the template's build and validator. | the Slidev deck |
 
+See [the Outbox Pattern example](docs/example-outbox/) for a storyboard and three rounds of prototype directions from a real run.
+
 You approve each phase before the next one starts. Each phase writes its file, so you can stop after any gate and pick up later: `/sonorus` reads `STORYBOARD.md` and resumes where it left off.
 
 ## ⚡ Install

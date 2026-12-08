@@ -1,0 +1,39 @@
+/* Miragon CI basics for the prototype: fonts, palette, signature backgrounds.
+   Source: miragon-brand corporate-design tokens and the slidev-deck-template toolkit.
+   Layouts and components are deliberately not part of this file. */
+@font-face { font-family: 'Geist'; src: url('/brand/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Geist Mono'; src: url('/brand/fonts/GeistMono-Variable.woff2') format('woff2'); font-weight: 100 900; }
+
+:root {
+  --blau: #335DE5;        /* primary: leads, surfaces, backgrounds */
+  --gruen: #00E676;       /* accent only: key visual, one word, one arrow; never text on white */
+  --grau: #F9F7F7;        /* quiet neutral surface */
+  --schwarz: #1D1D1D;     /* text on light, dark ground; never #000 */
+  --weiss: #FFFFFF;
+  --blau-link: #2447C2;   /* AA blue for text on white */
+  --fehler: #CD1839;      /* status: error, only for states, always with text or icon */
+  --warnung: #FFB000;     /* status: warning, never text on light */
+  --gradient-brand: linear-gradient(120deg, #335DE5 30%, #00E676);
+  --font: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+/* The template's signature background for cover, closing and big moments:
+   a slowly moving mesh of blue, black and green (CSS version of its WebGL shader). */
+.mesh { position: absolute; inset: 0; overflow: hidden; background: #1D1D1D; z-index: 0; }
+.mesh::before {
+  content: ''; position: absolute; inset: -50%;
+  background:
+    radial-gradient(38% 38% at 24% 30%, #335DE5 0%, transparent 60%),
+    radial-gradient(34% 34% at 76% 22%, #00E676 0%, transparent 60%),
+    radial-gradient(44% 44% at 70% 76%, #00E676 0%, transparent 60%),
+    radial-gradient(40% 40% at 28% 80%, #1D1D1D 0%, transparent 62%),
+    radial-gradient(55% 55% at 50% 50%, #335DE5 0%, transparent 72%);
+  filter: blur(48px);
+  animation: mesh-float 22s ease-in-out infinite alternate;
+}
+@keyframes mesh-float {
+  0%   { transform: translate(-4%, -3%) scale(1.06) rotate(0deg); }
+  50%  { transform: translate(3%, 2%) scale(1.16) rotate(7deg); }
+  100% { transform: translate(2%, -4%) scale(1.10) rotate(-6deg); }
+}

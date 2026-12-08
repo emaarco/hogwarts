@@ -1,0 +1,11 @@
+{
+  "title": "Outbox Pattern",
+  "slides": [
+    { "file": "slides/00-outbox-pattern.html", "section": "Cover", "storyboard": 0 },
+    { "file": "slides/01-bestellung-gespeichert.html", "section": "Einstieg", "storyboard": 1 },
+    { "file": "slides/03-erst-speichern-dann-senden.html", "section": "Das Problem", "storyboard": 3 },
+    { "file": "slides/06-die-outbox.html", "section": "Die Outbox", "storyboard": 6 },
+    { "file": "slides/07-eine-transaktion.html", "section": "Die Outbox", "storyboard": 7 },
+    { "file": "slides/11-outbox-waechst.html", "section": "Konsequenzen", "storyboard": 11 }
+  ]
+}

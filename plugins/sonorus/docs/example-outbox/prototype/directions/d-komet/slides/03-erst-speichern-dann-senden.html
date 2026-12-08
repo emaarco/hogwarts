@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>03 · Erst speichern, dann senden</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  /* ---- Direction D: Komet, shared ---- */
+  * { box-sizing: border-box; }
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); -webkit-font-smoothing: antialiased; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .accent-bar { position: absolute; left: 120px; top: 72px; width: 72px; height: 7px; border-radius: 999px; background: var(--gradient-brand); }
+  .komet { --k: 1; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+    width: calc(240px * var(--k)); height: calc(48px * var(--k));
+    offset-anchor: calc(214px * var(--k)) calc(24px * var(--k)); offset-rotate: auto;
+    transform-origin: calc(214px * var(--k)) calc(24px * var(--k)); }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .komet .tail { transform-origin: 214px 24px; animation: tail-breathe 1.6s ease-in-out infinite alternate; }
+  @keyframes tail-breathe { from { transform: scaleX(.9); } to { transform: scaleX(1.04); } }
+  .line { fill: none; stroke: var(--blau); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .mono { font-family: var(--font-mono); }
+  .label { position: absolute; font-family: var(--font-mono); font-size: 40px; font-weight: 700; line-height: 1; transform: translateX(-50%); white-space: nowrap; }
+
+  /* ---- This slide ---- */
+  .code { position: absolute; left: 120px; top: 110px; padding: 36px 56px; background: var(--grau); border-radius: 18px;
+    font-family: var(--font-mono); font-size: 48px; line-height: 66px; white-space: pre; }
+  .code .kw { color: var(--blau-link); }
+  .code .send-line { }
+  body[data-current-step="3"] .code .send-line,
+  body[data-current-step="3"] .code .send-line .kw { color: color-mix(in srgb, var(--schwarz) 32%, var(--weiss)); }
+
+  .node { fill: var(--weiss); stroke: var(--blau); stroke-width: 4; }
+  .commit-node { }
+  body[data-current-step="1"] .commit-node,
+  body[data-current-step="2"] .commit-node,
+  body[data-current-step="3"] .commit-node { fill: var(--blau); }
+
+  .after-crash { }
+  body[data-current-step="2"] .after-crash,
+  body[data-current-step="3"] .after-crash { stroke: color-mix(in srgb, var(--schwarz) 28%, var(--weiss)); stroke-dasharray: 2 16; }
+
+  .send-label { }
+  body[data-current-step="3"] .send-label { color: color-mix(in srgb, var(--schwarz) 32%, var(--weiss)); }
+  .send-node { }
+  body[data-current-step="3"] .send-node { stroke: color-mix(in srgb, var(--schwarz) 32%, var(--weiss)); stroke-dasharray: 6 8; }
+
+  .kafka-frame { fill: var(--weiss); stroke: var(--blau); stroke-width: 4; }
+  .kafka-cell { stroke: var(--blau); stroke-width: 3; }
+  body[data-current-step="3"] .kafka-frame { fill: #FBEEF0; stroke: var(--fehler); }
+  body[data-current-step="3"] .kafka-cell { stroke: var(--fehler); }
+
+  body.is-ready .send-line, body.is-ready .send-line .kw, body.is-ready .commit-node, body.is-ready .after-crash,
+  body.is-ready .bridge, body.is-ready .send-label, body.is-ready .send-node, body.is-ready .kafka-frame, body.is-ready .kafka-cell {
+    transition: color 400ms ease, fill 400ms ease, stroke 400ms ease, opacity 200ms ease; }
+  body[data-current-step="2"] .bridge, body[data-current-step="3"] .bridge { opacity: 0; }
+  .crash-label { color: var(--fehler); font-family: var(--font); }
+
+  .card { position: absolute; left: 340px; top: 880px; width: 280px; height: 92px; border-radius: 14px;
+    background: var(--weiss); border: 3px solid var(--blau); display: flex; align-items: center; gap: 18px; padding: 0 24px; }
+  .card .id { font-family: var(--font-mono); font-size: 44px; font-weight: 700; }
+  .card .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--gruen); display: grid; place-items: center; flex: none; }
+  .card .dot svg { width: 24px; height: 24px; }
+
+  /* The event rides the time axis: waits, passes the commit, is lost in the crash. */
+  #komet { offset-path: path("M 120 700 L 1800 700"); offset-distance: 150px; }
+  body[data-current-step="1"] #komet { offset-distance: 620px; }
+  body[data-current-step="2"] #komet,
+  body[data-current-step="3"] #komet { offset-distance: 832px; opacity: 0; }
+  body.is-ready #komet { transition: offset-distance 1100ms cubic-bezier(.55, 0, .25, 1), opacity 260ms ease 950ms; }
+</style>
+</head>
+<body>
+<span class="accent-bar"></span>
+
+<div class="code"><span class="kw">@Transactional</span>
+<span class="kw">void</span> placeOrder() {
+    orders.save(order);
+<span class="send-line">    kafka.send(<span class="kw">"orders"</span>, event);</span>
+}</div>
+
+<svg class="layer" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Time axis -->
+  <path class="line" d="M 120 700 L 934 700"/>
+  <path class="line bridge" d="M 930 700 L 992 700"/>
+  <path class="line after-crash" d="M 988 700 L 1800 700"/>
+
+  <!-- COMMIT writes the database -->
+  <circle class="node commit-node" cx="480" cy="700" r="18"/>
+  <path class="line" d="M 480 722 L 480 786" stroke-width="3"/>
+  <path d="M 340 806 A 140 26 0 0 1 620 806 V 1000 A 140 26 0 0 1 340 1000 Z" fill="#F9F7F7" stroke="#335DE5" stroke-width="4"/>
+  <path d="M 340 806 A 140 26 0 0 0 620 806" fill="none" stroke="#335DE5" stroke-width="4"/>
+
+  <!-- send() would write Kafka -->
+  <circle class="node send-node" cx="1440" cy="700" r="18"/>
+  <path class="line" d="M 1440 722 L 1440 786" stroke-width="3" stroke-dasharray="4 10"/>
+  <rect class="kafka-frame" x="1290" y="800" width="300" height="150" rx="16"/>
+  <path class="kafka-cell" d="M 1350 800 V 950 M 1410 800 V 950 M 1470 800 V 950 M 1530 800 V 950"/>
+  <g data-step="3">
+    <circle cx="1650" cy="875" r="34" fill="#CD1839"/>
+    <path d="M 1636 861 L 1664 889 M 1664 861 L 1636 889" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crash -->
+  <g data-step="2">
+    <path d="M 978 596 L 930 708 L 968 708 L 944 812 L 1012 680 L 972 680 L 1000 596 Z" fill="#CD1839" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+    <!-- what is left of the event -->
+    <g fill="#00E676">
+      <circle cx="1026" cy="726" r="9" opacity=".9"/>
+      <circle cx="1052" cy="764" r="7" opacity=".7"/>
+      <circle cx="1034" cy="800" r="6" opacity=".5"/>
+      <circle cx="1080" cy="806" r="5" opacity=".38"/>
+      <circle cx="1066" cy="846" r="4" opacity=".24"/>
+      <circle cx="1104" cy="858" r="3" opacity=".14"/>
+    </g>
+  </g>
+</svg>
+
+<div class="label" style="left: 480px; top: 618px;">COMMIT</div>
+<div class="label send-label" style="left: 1440px; top: 618px;">send()</div>
+<div class="label crash-label" data-step="2" style="left: 960px; top: 846px;">Crash</div>
+
+<div class="card" data-step="1">
+  <span class="id">#4711</span>
+  <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+</div>
+
+<div class="komet" id="komet">
+  <svg viewBox="0 0 240 48" aria-hidden="true">
+    <defs><linearGradient id="komet-tail" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#00E676" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#00E676" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#00E676"/>
+    </linearGradient></defs>
+    <path class="tail" d="M0 24 C70 23.4 150 15 214 10 L214 38 C150 33 70 24.6 0 24 Z" fill="url(#komet-tail)"/>
+    <circle cx="214" cy="24" r="14" fill="#00E676"/>
+  </svg>
+</div>
+</body>
+</html>

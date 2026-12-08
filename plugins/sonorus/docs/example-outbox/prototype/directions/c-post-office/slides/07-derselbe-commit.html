@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>07 · Das Event landet in derselben Transaktion</title>
+<script src="/steps.js"></script>
+<style>
+  /* ---- Post office base ---- */
+  :root {
+    --paper: #efe5cf; --paper-light: #f8f1e2; --kraft: #c19567; --kraft-dark: #7c5432; --wood: #5b3a21; --wood-deep: #2e1d10;
+    --ink: #1d2742; --red: #c4302b; --green: #2e6b45; --brass: #c09a48; --muted: #9a8a70;
+    --display: Rockwell, "Roboto Slab", Georgia, serif;
+    --typed: "American Typewriter", "Courier New", serif;
+    --mono: "Courier New", Courier, monospace;
+    --numeral: "DIN Condensed", "Arial Narrow", sans-serif;
+  }
+  body {
+    position: relative; font-family: var(--typed); color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(90, 58, 20, .22) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      var(--paper);
+  }
+  .airmail { position: absolute; left: 0; right: 0; height: 20px; z-index: 5;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 36px, var(--paper-light) 36px 50px, var(--ink) 50px 86px, var(--paper-light) 86px 100px); }
+  .airmail.top { top: 0; } .airmail.bottom { bottom: 0; }
+  .abs { position: absolute; }
+  body:not(.ready) *, body:not(.ready) *::before, body:not(.ready) *::after { transition: none !important; }
+  .stamp-ink { filter: url(#ink); }
+  .stamp { font-family: var(--display); font-weight: 700; letter-spacing: .02em;
+    border: 7px double currentColor; border-radius: 12px; padding: 6px 26px 2px; line-height: 1.1; }
+  .lands[data-step] { transition: opacity 160ms ease, scale 280ms cubic-bezier(.2, 1.7, .45, 1); }
+  .lands[data-step].is-hidden { scale: 1.7; }
+  .drops[data-step] { transition: opacity 250ms ease, translate 420ms cubic-bezier(.3, 1.4, .5, 1); }
+  .drops[data-step].is-hidden { translate: 0 -90px; }
+
+  /* ---- Slide: the sorting cabinet holds two tables ---- */
+  .cabinet { left: 100px; top: 300px; width: 1220px; height: 690px; box-sizing: border-box; padding: 30px 30px 0; border-radius: 10px;
+    background: linear-gradient(90deg, #6b4527, #8a5d36 14%, #6e4828 50%, #8a5d36 86%, #6b4527);
+    box-shadow: 0 30px 50px rgba(46, 29, 16, .35), inset 0 0 0 4px rgba(0,0,0,.25);
+    display: grid; grid-template-columns: 430px 1fr; grid-template-rows: 490px 1fr; column-gap: 30px; }
+  .cabinet::before { content: ""; position: absolute; left: -18px; right: -18px; top: -26px; height: 34px; border-radius: 6px;
+    background: linear-gradient(#8f6139, #5b3a21); box-shadow: 0 6px 10px rgba(0,0,0,.25); }
+  .hole { position: relative; border-radius: 4px; overflow: hidden;
+    background: linear-gradient(#170e07, #3a2414 70%, #4a2e19); box-shadow: inset 0 14px 22px rgba(0,0,0,.75); }
+  .plate-row { display: grid; place-items: center; }
+  .plate { padding: 10px 40px 6px; border-radius: 8px; font-family: var(--mono); font-weight: 700; font-size: 54px; line-height: 1.1; color: var(--wood-deep);
+    background: linear-gradient(#e2c27a, #b8913f 60%, #9c7a30); box-shadow: inset 0 0 0 4px rgba(60, 40, 10, .45), 0 6px 10px rgba(0,0,0,.35); }
+
+  /* orders: index cards standing in the drawer */
+  .old-card { position: absolute; height: 60px; background: #e6d8bb; border-top: 3px solid #cdbb98; }
+  .old-card.a { bottom: 280px; left: 46px; right: 46px; } .old-card.b { bottom: 255px; left: 40px; right: 40px; } .old-card.c { bottom: 230px; left: 36px; right: 36px; }
+  .order-card { position: absolute; left: 34px; right: 34px; bottom: 26px; height: 210px; box-sizing: border-box; padding: 50px 0 0 30px;
+    background: repeating-linear-gradient(transparent 0 52px, rgba(29, 39, 66, .1) 52px 54px), var(--paper-light);
+    border-left: 12px solid var(--red); box-shadow: 0 -8px 18px rgba(0,0,0,.4);
+    font-family: var(--display); font-weight: 700; font-size: 88px; line-height: 1; }
+
+  /* outbox: one envelope, its address lines are the row */
+  .envelope { position: absolute; left: 30px; right: 30px; bottom: 24px; height: 420px; box-sizing: border-box;
+    background: var(--paper-light); box-shadow: 0 -8px 18px rgba(0,0,0,.4); }
+  .envelope::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, transparent 49.6%, rgba(29,39,66,.12) 50%, transparent 50.6%) left top / 50% 46% no-repeat,
+                linear-gradient(to bottom left, transparent 49.6%, rgba(29,39,66,.12) 50%, transparent 50.6%) right top / 50% 46% no-repeat; }
+  .field { font-family: var(--mono); font-weight: 700; font-size: 42px; line-height: 1; white-space: nowrap; }
+  .sent-at { left: 30px; top: 34px; padding: 26px 34px; border: 5px dashed var(--muted); border-radius: 50%; color: #6d604b; font-size: 38px; }
+  .id-stamp { right: 30px; top: 24px; width: 156px; height: 180px; display: grid; place-items: center; box-sizing: border-box;
+    background: var(--red); color: var(--paper-light); font-family: var(--display); font-weight: 700; font-size: 70px;
+    outline: 8px dotted var(--paper-light); outline-offset: -4px; box-shadow: 0 0 0 10px rgba(192, 154, 72, .9), 0 0 0 16px rgba(192, 154, 72, .35); transform: rotate(3deg); }
+  .address { left: 64px; top: 236px; display: grid; row-gap: 30px; }
+  .address .field { padding-bottom: 8px; border-bottom: 3px dotted rgba(29, 39, 66, .35); }
+
+  /* the clamp: one commit */
+  .clamp { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .clamp path { fill: none; stroke: var(--red); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1300; stroke-dashoffset: 1300; transition: stroke-dashoffset 700ms cubic-bezier(.5, 0, .2, 1); }
+  body[data-current-step="3"] .clamp path { stroke-dashoffset: 0; }
+  .commit { left: 432px; top: 64px; color: var(--red); font-size: 76px; transform: rotate(-3deg); background: rgba(248, 241, 226, .75); }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" class="abs" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.85" result="speckle"/>
+      <feComposite in="SourceGraphic" in2="speckle" operator="in" result="speckled"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="speckled" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="airmail top"></div><div class="airmail bottom"></div>
+
+<div class="abs cabinet">
+  <div class="hole">
+    <div class="old-card a"></div><div class="old-card b"></div><div class="old-card c"></div>
+    <div class="order-card drops" data-step="1">#4711</div>
+  </div>
+  <div class="hole">
+    <div class="envelope drops" data-step="2">
+      <div class="abs field sent-at">sent_at = null</div>
+      <div class="abs id-stamp">id</div>
+      <div class="abs address">
+        <div class="field">aggregate_id = 4711</div>
+        <div class="field">type = OrderCreated</div>
+      </div>
+    </div>
+  </div>
+  <div class="plate-row"><div class="plate">orders</div></div>
+  <div class="plate-row"><div class="plate">outbox</div></div>
+</div>
+
+<svg class="abs clamp" viewBox="0 0 1920 1080" data-step="3" aria-hidden="true">
+  <path d="M100 262 Q100 222 140 222 L670 222 Q710 222 710 182 Q710 222 750 222 L1280 222 Q1320 222 1320 262"/>
+</svg>
+<div class="abs commit stamp stamp-ink lands" data-step="3">ein Commit</div>
+
+<script>document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready'))));</script>
+</body>
+</html>

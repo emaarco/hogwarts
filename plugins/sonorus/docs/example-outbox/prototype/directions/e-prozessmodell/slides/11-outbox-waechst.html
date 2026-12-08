@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>11 – Die Outbox wächst</title>
+<script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css">
+<style>
+  body { position: relative; font-family: var(--font); color: var(--schwarz); background: var(--weiss); }
+  .canvas { position: absolute; inset: 0; background-color: var(--weiss);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--blau) 22%, var(--weiss)) 2px, transparent 2.6px);
+    background-size: 40px 40px; background-position: 20px 20px; }
+  .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .stage text { font-family: var(--font); fill: var(--schwarz); }
+  .el { fill: var(--weiss); stroke: var(--blau); stroke-width: 4; }
+  .line { fill: none; stroke: var(--blau); stroke-width: 4; }
+  .bar { fill: color-mix(in srgb, var(--blau) 18%, var(--weiss)); }
+  .idcell { fill: color-mix(in srgb, var(--blau) 32%, var(--weiss)); }
+  .rule { stroke: color-mix(in srgb, var(--blau) 30%, var(--weiss)); stroke-width: 2; }
+  .rows { animation: grow 1.6s linear infinite; }
+  @keyframes grow { from { transform: translateY(0); } to { transform: translateY(64px); } }
+  .token { fill: var(--gruen); stroke: var(--schwarz); stroke-width: 5; }
+  .wait-ring { fill: none; stroke: var(--gruen); stroke-width: 4; transform-box: fill-box; transform-origin: center;
+    animation: waiting 2.4s ease-out infinite; }
+  @keyframes waiting { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+
+  .number { position: absolute; left: 112px; top: 250px; margin: 0; font-size: 240px; line-height: 1; font-weight: 800; letter-spacing: -0.045em; }
+  .unit { position: absolute; left: 124px; top: 522px; margin: 0; font-size: 112px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+  .when { position: absolute; left: 262px; top: 712px; margin: 0; font-size: 72px; line-height: 1; font-weight: 600; }
+  .watermark { position: absolute; left: 124px; bottom: 48px; height: 30px; }
+</style>
+</head>
+<body>
+<div class="canvas"></div>
+<svg class="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="store-body"><path d="M1242 230 a258 52 0 0 0 516 0 V 1140 H 1242 Z"/></clipPath>
+    <g id="row">
+      <rect class="idcell" x="1290" y="20" width="76" height="24" rx="4"/>
+      <rect class="bar" x="1400" y="20" width="200" height="24" rx="4"/>
+      <rect class="bar" x="1630" y="20" width="84" height="24" rx="4"/>
+      <line class="rule" x1="1246" y1="64" x2="1754" y2="64"/>
+    </g>
+  </defs>
+
+  <!-- timer intermediate catch event: 30 Tage -->
+  <circle class="el" cx="176" cy="738" r="52"/>
+  <circle class="el" cx="176" cy="738" r="43" stroke-width="3"/>
+  <circle cx="176" cy="738" r="31" fill="none" stroke="#335DE5" stroke-width="3"/>
+  <path class="line" d="M176 738 V 716 M176 738 L 192 746" stroke-width="4" stroke-linecap="round"/>
+  <path class="line" d="M176 709 v6 M176 761 v6 M147 738 h6 M199 738 h6" stroke-width="3"/>
+  <circle class="wait-ring" cx="140" cy="776" r="18"/>
+  <circle class="token" cx="140" cy="776" r="18"/>
+
+  <!-- the outbox as a BPMN data store that grows out of the slide -->
+  <path class="el" d="M1240 180 a260 52 0 0 1 520 0 V 1140 H 1240 Z"/>
+  <g clip-path="url(#store-body)">
+    <g class="rows">
+      <use href="#row" y="172"/><use href="#row" y="236"/><use href="#row" y="300"/><use href="#row" y="364"/>
+      <use href="#row" y="428"/><use href="#row" y="492"/><use href="#row" y="556"/><use href="#row" y="620"/>
+      <use href="#row" y="684"/><use href="#row" y="748"/><use href="#row" y="812"/><use href="#row" y="876"/>
+      <use href="#row" y="940"/><use href="#row" y="1004"/><use href="#row" y="1068"/>
+    </g>
+  </g>
+  <path class="el" d="M1240 180 a260 52 0 0 0 520 0" style="fill: none"/>
+  <path class="line" d="M1240 202 a260 52 0 0 0 520 0 M1240 224 a260 52 0 0 0 520 0"/>
+</svg>
+<p class="number">2,4 Mio.</p>
+<p class="unit">Zeilen</p>
+<p class="when">nach 30 Tagen</p>
+<img class="watermark" src="/brand/logo/miragon-logo-gruen.svg" alt="Miragon">
+</body>
+</html>

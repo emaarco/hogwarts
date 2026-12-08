@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>06 · Die Outbox</title>
+<link rel="stylesheet" href="/brand/brand.css">
+<script src="/steps.js"></script>
+<style>
+  body { position: relative; font-family: var(--font); background: var(--grau); color: var(--schwarz); }
+
+  /* The one brand moment of the set: the animated mesh, seen only through the silhouette of a mailbox. */
+  .mailbox {
+    position: absolute; inset: 0;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 1080'%3E%3Cpath fill-rule='evenodd' d='M80 400 A260 260 0 0 1 600 400 V760 H80 Z M196 424 H484 V476 H196 Z'/%3E%3Crect x='290' y='758' width='100' height='330'/%3E%3Crect x='624' y='236' width='30' height='344'/%3E%3Crect x='624' y='236' width='124' height='92'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 1080'%3E%3Cpath fill-rule='evenodd' d='M80 400 A260 260 0 0 1 600 400 V760 H80 Z M196 424 H484 V476 H196 Z'/%3E%3Crect x='290' y='758' width='100' height='330'/%3E%3Crect x='624' y='236' width='30' height='344'/%3E%3Crect x='624' y='236' width='124' height='92'/%3E%3C/svg%3E");
+    -webkit-mask-size: 760px 1080px; mask-size: 760px 1080px;
+    -webkit-mask-position: 1060px 0; mask-position: 1060px 0;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+
+  .accent-bar { position: absolute; left: 124px; top: 392px; width: 176px; height: 22px; background: var(--gruen); }
+  .chapter-title { position: absolute; left: 112px; top: 448px; margin: 0; font-weight: 700; line-height: 0.92; letter-spacing: -0.045em; }
+  .chapter-title .article { display: block; font-size: 160px; }
+  .chapter-title .name { display: block; font-size: 272px; }
+
+  .wordmark { position: absolute; left: 124px; top: 112px; height: 44px; }
+</style>
+</head>
+<body>
+  <div class="mailbox"><div class="mesh"></div></div>
+
+  <img class="wordmark" src="/brand/logo/miragon-logo-blau.svg" alt="Miragon">
+  <div class="accent-bar"></div>
+  <h1 class="chapter-title"><span class="article">Die</span><span class="name">Outbox</span></h1>
+</body>
+</html>

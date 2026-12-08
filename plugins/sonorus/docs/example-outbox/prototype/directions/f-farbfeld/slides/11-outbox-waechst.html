@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>11 · Die Outbox wächst</title>
+<link rel="stylesheet" href="/brand/brand.css">
+<script src="/steps.js"></script>
+<style>
+  body { position: relative; font-family: var(--font); background: var(--grau); color: var(--schwarz); }
+
+  /* The number owns the blue field; the table owns the grey field and runs out of the slide at the bottom. */
+  .field-number { position: absolute; left: 0; top: 0; width: 1180px; height: 1080px; background: var(--blau); }
+
+  .row-count { position: absolute; left: 96px; top: 96px; margin: 0; font-size: 520px; font-weight: 700; line-height: 0.8; letter-spacing: -0.055em; color: var(--gruen); }
+  .row-count-unit { position: absolute; left: 120px; top: 596px; margin: 0; font-size: 128px; font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; color: var(--weiss); }
+
+  .table { position: absolute; left: 1268px; top: 120px; width: 564px; height: 1040px; background: var(--weiss); border: 16px solid var(--schwarz); border-bottom: none; box-sizing: border-box; overflow: hidden; }
+  .table-head { height: 72px; background: var(--schwarz); }
+  .table-body {
+    position: absolute; left: 0; right: 0; top: 72px; bottom: 0;
+    background:
+      linear-gradient(90deg, transparent 176px, var(--schwarz) 176px, var(--schwarz) 184px, transparent 184px, transparent 356px, var(--schwarz) 356px, var(--schwarz) 364px, transparent 364px),
+      repeating-linear-gradient(180deg, var(--weiss) 0, var(--weiss) 40px, var(--schwarz) 40px, var(--schwarz) 46px);
+    animation: rows-arriving 1.2s linear infinite;
+  }
+  /* New rows keep arriving: the ruled body drifts up one row per tick. */
+  @keyframes rows-arriving { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 -46px; } }
+</style>
+</head>
+<body>
+  <div class="field-number"></div>
+  <p class="row-count">2,4</p>
+  <p class="row-count-unit">Mio. Zeilen<br>nach 30 Tagen</p>
+
+  <div class="table">
+    <div class="table-head"></div>
+    <div class="table-body"></div>
+  </div>
+</body>
+</html>

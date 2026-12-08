@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>07 · Ein Commit</title><script src="/steps.js"></script>
+<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">
+<style>
+  /* ---- G: Komet, shared ---- */
+  .canvas, .canvas * { box-sizing: border-box; }
+  .canvas { position: absolute; left: 0; top: 50%; width: 1606px; height: 640px; transform: translateY(-50%); }
+  .canvas > svg { position: absolute; left: 0; top: 0; width: 1606px; height: 640px; overflow: visible; }
+  .line { fill: none; stroke: var(--blau); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .node { fill: var(--weiss); stroke: var(--blau); stroke-width: 3; }
+  .label { position: absolute; font-size: 34px; font-weight: 600; line-height: 1; white-space: nowrap; }
+  .mono { font-family: var(--font-mono); }
+  .komet { --k: 1.4; position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+    width: calc(132px * var(--k)); height: calc(28px * var(--k));
+    offset-anchor: calc(118px * var(--k)) 50%; offset-rotate: auto; }
+  .komet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .komet .tail { transform-origin: 118px 14px; animation: breathe 1.8s ease-in-out infinite alternate; }
+  @keyframes breathe { from { transform: scaleX(.88); } to { transform: scaleX(1.04); } }
+  :root { --aus: color-mix(in srgb, var(--schwarz) 28%, var(--grau)); }
+
+  /* ---- This slide ---- */
+  .tname { position: absolute; left: 370px; font-family: var(--font-mono); font-size: 32px; font-weight: 600; line-height: 1; }
+  .table { position: absolute; left: 370px; width: 800px; background: var(--weiss); border: 3px solid var(--blau); border-radius: 16px; overflow: hidden; }
+  .row { display: grid; align-items: stretch; font-family: var(--font-mono); font-size: 28px; line-height: 1; }
+  .row > span { display: flex; align-items: center; padding-left: 14px; }
+  .head { height: 50px; background: color-mix(in srgb, var(--blau) 7%, var(--weiss)); border-bottom: 2px solid color-mix(in srgb, var(--blau) 30%, var(--weiss)); }
+  .data { height: 68px; }
+  .orders .row { grid-template-columns: 84px 100px 1fr 1fr; }
+  .outbox .row { grid-template-columns: 84px 100px 230px 226px 1fr; }
+  .ph { display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--blau) 20%, var(--weiss)); }
+  .strong { font-weight: 700; }
+  .key { background: var(--blau); color: var(--weiss); font-weight: 700; }
+  .head .key { background: var(--blau-link); }
+  .muted { color: color-mix(in srgb, var(--schwarz) 62%, var(--weiss)); }
+
+  .commit-label { position: absolute; right: calc(1606px - 240px); top: 271px; font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .bracket-guide { fill: none; stroke: var(--aus); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 10; }
+  .arm { fill: none; stroke: var(--blau); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  body[data-current-step="3"] .arm { stroke-dashoffset: 0; }
+  body.is-ready .arm { transition: stroke-dashoffset 700ms cubic-bezier(.6, 0, .2, 1); }
+
+  /* The event is born at click 2: it flies in and docks in the outbox row. */
+  #komet { --k: .6; offset-path: path("M -150 560 C 60 560 200 449 445 449"); offset-distance: 0%; opacity: 0;
+    transform: scale(2.2); transform-origin: calc(118px * .6) 50%; }
+  body[data-current-step="2"] #komet, body[data-current-step="3"] #komet { offset-distance: 100%; opacity: 1; transform: scale(1); }
+  body.is-ready #komet { transition: offset-distance 1300ms cubic-bezier(.25, .6, .25, 1), transform 1300ms cubic-bezier(.25, .6, .25, 1), opacity 250ms ease; }
+</style></head>
+<body class="frame frame-content" style="--progress: 54%">
+  <div class="frame-inner">
+    <header class="frame-head">
+      <p class="frame-eyebrow">Die Outbox</p>
+      <h1 class="frame-title">Das Event landet in derselben Transaktion wie die Daten</h1>
+    </header>
+    <main class="frame-stage">
+      <div class="canvas">
+        <svg viewBox="0 0 1606 640" aria-hidden="true">
+          <!-- One database -->
+          <path class="node" d="M 330 40 A 440 34 0 0 1 1210 40 V 560 A 440 34 0 0 1 330 560 Z"/>
+          <path class="line" d="M 330 40 A 440 34 0 0 0 1210 40"/>
+          <!-- One commit: a dotted guide, then both arms close and meet in the middle -->
+          <path class="bracket-guide" d="M 312 96 H 280 V 484 H 312"/>
+          <path class="arm" pathLength="100" d="M 312 96 H 280 V 290"/>
+          <path class="arm" pathLength="100" d="M 312 484 H 280 V 290"/>
+          <g data-step="3">
+            <circle cx="280" cy="290" r="22" fill="#335DE5"/>
+            <path d="M 270 290 L 277 297 L 291 283" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+
+        <div class="commit-label" data-step="3">ein Commit</div>
+
+        <div class="tname" style="top: 100px;">orders</div>
+        <div class="table orders" style="top: 145px;">
+          <div class="row head"><span></span><span>id</span><span><i class="ph" style="width: 150px;"></i></span><span><i class="ph" style="width: 110px;"></i></span></div>
+          <div class="row data" data-step="1"><span></span><span class="strong">4711</span><span><i class="ph" style="width: 190px;"></i></span><span><i class="ph" style="width: 130px;"></i></span></div>
+        </div>
+
+        <div class="tname" style="top: 318px;">outbox</div>
+        <div class="table outbox" style="top: 362px;">
+          <div class="row head"><span></span><span class="key">id</span><span>aggregate_id</span><span>type</span><span>sent_at</span></div>
+          <div class="row data" data-step="2"><span></span><span class="key">e81f</span><span class="strong">4711</span><span>OrderCreated</span><span class="muted">null</span></div>
+        </div>
+
+        <div class="komet" id="komet" aria-hidden="true"><svg viewBox="0 0 132 28"><defs><linearGradient id="kt" x1="0" x2="1"><stop offset="0" stop-color="#00E676" stop-opacity="0"/><stop offset=".75" stop-color="#00E676" stop-opacity=".6"/><stop offset="1" stop-color="#00E676"/></linearGradient></defs><path class="tail" d="M0 14 C40 13.5 82 7.5 118 4 L118 24 C82 20.5 40 14.5 0 14 Z" fill="url(#kt)"/><circle cx="118" cy="14" r="10" fill="#00E676"/></svg></div>
+      </div>
+    </main>
+  </div>
+  <footer class="frame-foot">08.12.2026 · 03 · Die Outbox · 2/4</footer>
+</body></html>
