@@ -15,7 +15,7 @@ Build a talk in the order that produces good slides: the story first, then the p
 | 2. Prototype | `prototype/` (clickable HTML deck) | the speaker approves the pictures in a browser |
 | 3. Deck | the Slidev deck | the deck builds, validates and matches the prototype |
 
-The deck template comes in only in phase 3. A template's layouts and components pull a first draft towards text and cards, and the storyline then gets judged only after a lot of slide code exists. Phases 1 and 2 keep the template out of view on purpose.
+The deck template's layouts and components come in only in phase 3. They pull a first draft towards text and cards, and the storyline then gets judged only after a lot of slide code exists. Its brand (colours, type, logo, backgrounds) does frame phase 2, so the approved pictures still fit the template.
 
 ## Step 1: Find the workspace and the phase
 

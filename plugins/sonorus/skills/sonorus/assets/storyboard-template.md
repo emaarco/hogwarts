@@ -5,6 +5,7 @@ audience: <who, and what they already know>
 length: <minutes of talk> + <minutes of questions>
 language: <slides> / <speaker notes>
 takeaway: <the one sentence the audience repeats afterwards>
+brand: <corporate design or deck template the slides fit, or none>
 ---
 
 # <talk title>

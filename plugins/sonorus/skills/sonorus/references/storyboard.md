@@ -12,6 +12,7 @@ Read what the speaker handed over: `$ARGUMENTS`, files or folders they named, li
 - **Occasion**: knowledge sharing, conference talk, workshop, pitch.
 - **Language** of the slides and of the speaker notes.
 - **Sources**: material the talk must use or cite.
+- **Brand**: the corporate design or deck template the slides must fit, if any.
 
 ## 2. Draft the storyboard
 

@@ -11,7 +11,7 @@ When an agent builds a talk straight in a deck template, the first draft inherit
 | Phase | What happens | You get |
 |---|---|---|
 | 1. Storyboard | Claude drafts the story arc, slide list, timing and sources. Four reviewer agents (a newcomer, a domain expert, a didactics coach, a designer) read it over a few rounds until none of them has a serious objection. | `STORYBOARD.md` |
-| 2. Prototype | Claude ignores your template and builds clickable HTML slides: first 2 or 3 visual directions on a handful of slides, then your chosen direction on every slide, built section by section in parallel, plus proposals to tighten the storyline. You review it all in a browser gallery. | `prototype/` |
+| 2. Prototype | Claude builds clickable HTML slides inside your brand (colours, type, logo, backgrounds) but without your template's layouts: first 2 or 3 visual directions on a handful of slides, then your chosen direction on every slide, built section by section in parallel, plus proposals to tighten the storyline. You review it all in a browser gallery. | `prototype/` |
 | 3. Deck | Claude translates the approved prototype into your Slidev template: recurring pictures become reusable Vue components, the explanation goes into speaker notes, and each section must pass the template's build and validator. | the Slidev deck |
 
 You approve each phase before the next one starts. Each phase writes its file, so you can stop after any gate and pick up later: `/sonorus` reads `STORYBOARD.md` and resumes where it left off.

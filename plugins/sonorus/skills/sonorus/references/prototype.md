@@ -2,7 +2,7 @@
 
 Turn the approved `STORYBOARD.md` into a clickable HTML deck: every slide, every click state, keyboard navigation, visually ambitious and with few words. First two or three **directions** on a handful of slides, then the chosen direction on every slide.
 
-**Leave the deck template closed in this phase**: read none of its layouts, components or theme. The prototype answers what each slide should look like; phase 3 answers how the template builds it.
+**The brand frames this phase; the template's layouts and components stay closed.** The prototype answers what each slide should look like; phase 3 answers how the template builds it. When the talk has a corporate design or a deck template, collect its **brand** into `prototype/brand/` before the first direction: fonts, logo files, the palette and its rules, and the signature backgrounds (for example a cover gradient) as a small `brand.css`. Every direction is a creative take inside that brand: directions that ignore it look striking in the gallery and then fail the template in phase 3. Read the template's layouts only to learn its look (backgrounds, mood, how light and dark slides alternate), never to copy them.
 
 ## The prototype folder
 
@@ -12,6 +12,7 @@ prototype/
 ├── player.html           # copied from assets/player.html
 ├── steps.js              # copied from assets/steps.js
 ├── gallery.json          # the decks the gallery shows
+├── brand/                # fonts, logos, brand.css from the corporate design
 ├── directions/
 │   └── a-<name>/         # one folder per direction
 │       ├── direction.md
@@ -46,13 +47,13 @@ Hand this contract to every agent that writes slides.
 - One self-contained HTML file per slide, designed for a **1920×1080** `<body>`, with `<script src="/steps.js"></script>` in its `<head>`. `steps.js` scales the slide to the window and runs its click states.
 - **Click states**: an element with `data-step="n"` appears at click n. For other changes, style on `body[data-current-step="n"]`. The slide's click count is its highest `data-step`, so a click that only changes styling still needs an element with that `data-step`. `?step=all` opens the slide in its last state, which the screenshots and the gallery use. Transitions start only after the slide has loaded, so a screenshot shows the requested state.
 - **The picture carries the message**: a diagram, a contrast, a large number, a metaphor, a before and after, built from HTML, CSS and inline SVG. The on-slide words come from the slide's **On the slide** line in `STORYBOARD.md`; everything else stays in the speaker notes there.
-- Fonts come from the system or from files inside `prototype/`; the speaker's own assets are copied into the deck folder. The prototype loads nothing from the network, so it runs offline in the talk room.
+- Brand fonts, logos and colours come from `/brand/` (link `/brand/brand.css`), used unchanged; other fonts come from the system. The speaker's own assets are copied into the deck folder. The prototype loads nothing from the network, so it runs offline in the talk room.
 - Every slide in a deck follows its `direction.md`. Ambition is welcome; a slide that breaks the direction's motif needs a reason the agent states in its report.
 
 ## 1. Directions on representative slides
 
 1. Pick **4 to 6 representative slides** from `STORYBOARD.md` that cover the deck's range: the opening, a section break, a concept explanation, a comparison or number, a process or architecture picture, and the closing.
-2. Launch **2 or 3 agents in parallel**, one per direction. Give each the slide contract, the paths of `STORYBOARD.md` and the representative slide numbers, and a distinct starting concept that you set so the directions differ in kind, not in colour (for example an editorial direction with large type, a diagrammatic blueprint direction, a direction built on one physical metaphor). Each agent writes its `direction.md`, its slides and its `slides.json` into `directions/<letter>-<name>/`, and returns the folder path plus one line on its concept.
+2. Launch **2 or 3 agents in parallel**, one per direction. Give each the slide contract, the paths of `STORYBOARD.md`, `prototype/brand/` and the brand's rules, the representative slide numbers, and a distinct starting concept that you set so the directions differ in kind, not in colour (for example an editorial direction with large type, a diagrammatic blueprint direction, a direction built on one physical metaphor). Each agent writes its `direction.md`, its slides and its `slides.json` into `directions/<letter>-<name>/`, and returns the folder path plus one line on its concept.
 3. Copy the assets, write `gallery.json`, start the server and check every slide (see **Checks**).
 4. Ask the speaker to review the gallery in their browser, then ask with `AskUserQuestion`: which direction, a mix (which parts of which), or another round with new concepts. Iterate on the directions the speaker names until they pick one. Note the choice and the reasons at the top of the chosen `direction.md`.
 
