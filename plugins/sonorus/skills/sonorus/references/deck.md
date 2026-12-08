@@ -10,7 +10,7 @@ Translate the approved prototype into the Slidev deck built on the speaker's tem
 
 ## 2. Map pictures to components
 
-Write `prototype/deck/mapping.md` before you migrate a slide. List every **recurring picture** in the prototype (a motif used on several slides: a timeline, a big-number reveal, a before/after split, an annotated diagram) and map each to one of:
+The prototype's frames map to the template's own layouts (cover, section, the content layout with its title), so only the stage needs mapping. Write `prototype/deck/mapping.md` before you migrate a slide. List every **recurring picture** in the prototype (a motif used on several slides: a timeline, a big-number reveal, a before/after split, an annotated diagram) and map each to one of:
 
 1. **A template layout or component** that renders it faithfully.
 2. **A new reusable Vue component** in the place the template reserves for deck-specific components, taking the slide's content as props and slots and its click states from Slidev's `v-click`. Build one component per picture, used by every slide that shows it.
