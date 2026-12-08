@@ -43,9 +43,10 @@ At a gate, ask the speaker with `AskUserQuestion` whether to approve, revise or 
 
 ## Rules for every phase
 
-- **`STORYBOARD.md` is the single source of truth for content.** Slide order, headlines, the words on a slide, speaker notes and sources live there. When a later phase changes the story (a slide cut, merged or moved), change `STORYBOARD.md` first and the prototype or deck after it.
+- **`STORYBOARD.md` is the single source of truth for content.** Slide order, titles and claims, the words on a slide, speaker notes and sources live there. When a later phase changes the story (a slide cut, merged or moved), change `STORYBOARD.md` first and the prototype or deck after it.
 - **The speaker owns the talk.** Reviewers and subagents propose; the speaker decides. Every proposal that changes the story arc goes to the speaker before it lands.
-- **A headline and a picture, few other words.** The headline states the slide's point, the picture shows it, and the speaker explains it. What would be a paragraph on a slide goes into the speaker notes.
+- **Title, claim, picture.** The title names the slide, the claim states its point in one sentence, the picture shows it, and the speaker explains it. What would be a paragraph on a slide goes into the speaker notes.
+- **Nothing invented.** Code and facts come verbatim from a source that was read; an example value or an own assessment is marked as one.
 - **Material stays local.** The talk may be internal: build pictures from HTML, CSS, SVG and the speaker's own assets, and send nothing to image generation or other external services.
 - **Subagents get a brief, not the conversation.** Each one receives the files and rules it needs by path, plus the exact output it must return. A reviewer gets no earlier findings, so every read is fresh.
 
