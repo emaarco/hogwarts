@@ -15,12 +15,7 @@
     {
       "name": "felix-felicis",
       "source": "./plugins/felix-felicis",
-      "description": "Liquid luck for running a repo — audits, branch protection, releases, dependency updates and everyday chores."
-    },
-    {
-      "name": "sonorus",
-      "source": "./plugins/sonorus",
-      "description": "Builds a talk in three gated phases: a persona-reviewed storyboard, clickable HTML prototypes of the whole deck, then the Slidev deck in your template."
+      "description": "Liquid luck for running a repo — audits, branch protection, releases, dependency updates, talks and everyday chores."
     }
   ]
 }

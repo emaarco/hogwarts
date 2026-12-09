@@ -1,6 +1,6 @@
 # 📣 Sonorus
 
-> *Sonorus* — the charm that carries a voice across a whole hall.
+> *Sonorus* — the charm that carries a voice across a whole hall. A skill of [Felix Felicis](../../).
 
 **Build a talk the way good talks get built: the story first, then the pictures, then the slide template.**
 
@@ -14,7 +14,7 @@ When an agent builds a talk straight in a deck template, the first draft inherit
 | 2. Prototype | Claude builds clickable HTML slides inside your brand (colours, type, logo, backgrounds) but without your template's layouts: first 2 or 3 visual directions on a handful of slides, then your chosen direction on every slide, built section by section in parallel, plus proposals to tighten the storyline. You review it all in a browser gallery. | `prototype/` |
 | 3. Deck | Claude translates the approved prototype into your Slidev template: recurring pictures become reusable Vue components, the explanation goes into speaker notes, and each section must pass the template's build and validator. | the Slidev deck |
 
-See [the Outbox Pattern example](docs/example-outbox/) for a storyboard and three rounds of prototype directions from a real run.
+See [the Outbox Pattern example](example-outbox/) for a storyboard and three rounds of prototype directions from a real run.
 
 You approve each phase before the next one starts. Each phase writes its file, so you can stop after any gate and pick up later: `/sonorus` reads `STORYBOARD.md` and resumes where it left off.
 
@@ -24,7 +24,7 @@ Inside Claude Code:
 
 ```text
 /plugin marketplace add emaarco/hogwarts
-/plugin install sonorus@emaarco
+/plugin install felix-felicis@emaarco
 ```
 
 ## 📜 Usage
@@ -51,13 +51,13 @@ Claude never runs it on its own; you type it. Hand it whatever you have: notes, 
 
 ## 🎭 Companion
 
-Moving an existing deck onto the Miragon Slidev template instead? [Felix Felicis](../felix-felicis/)'s `slidev-toolkit-migration` does that slide by slide.
+Moving an existing deck onto the Miragon Slidev template instead? [`/slidev-toolkit-migration`](../../skills/slidev-toolkit-migration/SKILL.md) does that slide by slide.
 
 ## 🦉 Help and feedback
 
 - **Bugs and ideas:** [open a bug report](https://github.com/emaarco/hogwarts/issues/new?template=bug.yml) or [a feature request](https://github.com/emaarco/hogwarts/issues/new?template=feature.yml).
-- **Contributing:** contributions are welcome; see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+- **Contributing:** contributions are welcome; see [CONTRIBUTING.md](../../../../CONTRIBUTING.md).
 
 ## 📜 License
 
-[MIT](../../LICENSE)
+[MIT](../../../../LICENSE)

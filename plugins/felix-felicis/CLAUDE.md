@@ -29,6 +29,7 @@ New and not yet battle-tested on real repos — see [Skill Status](#skill-status
 - **translate-post** — Translates a blog post into a language you choose, then loops a fresh reviewer agent over it until it reads as if written in that language. Can also polish an existing translation.
 - **guardrails-setup** — Adds automated quality gates (architecture rules, raise-only coverage, shrink-only debt lists) sized to the repo, so AI agents can change code safely. Can also audit existing gates.
 - **dependency-graph** — Draws the folder-level import graph of a TS/JS or Java/Kotlin codebase (dependency-cruiser or import scan + Graphviz): the whole picture first, then folder cycles and upward leaks against a layer order, each traced to the importing files, in an HTML report with recommendations.
+- **sonorus** — Builds a talk in three gated phases: a persona-reviewed storyboard, a clickable HTML prototype of the whole deck, then the Slidev deck in the speaker's template. See [sonorus](#sonorus).
 - **slidev-toolkit-migration** — Migrates an existing Slidev deck onto the Miragon slidev-toolkit template, slide by slide, with each chapter built and verified before the next.
 - **dependency-update-shepherd** — Gets red or stale Renovate/Dependabot PRs/MRs mergeable without asking you: fixes the root-cause CI failure or holds the offending bump back. Merges only on request.
 - **close-external-prs** — Stops accepting external pull requests on a GitHub repo: restricts PR creation to collaborators, closes open external PRs with a comment pointing to issues, and notes the policy in CONTRIBUTING.md.
@@ -39,6 +40,22 @@ New and not yet battle-tested on real repos — see [Skill Status](#skill-status
 Beta skills that are still an idea being tried out — deliberately absent from `README.md`. See [Skill Status](#skill-status).
 
 - **claude-ci-setup** — Guided setup for running Claude unattended in GitHub Actions: checks the Claude GitHub App, a default-branch-restricted environment and the subscription token, then adds a workflow per use case (first: repairing red Dependabot PRs).
+
+## sonorus
+
+`/sonorus` → reads `status` in the workspace's `STORYBOARD.md` → loads the one phase reference it resumes → that phase ends on a gate, an `AskUserQuestion` approval that sets the next `status`.
+
+`STORYBOARD.md` is the single source of truth for content in every phase; the prototype and the deck follow it. The phase references are split by sequence on purpose: the agent reads only the phase it runs, so later phases do not pull it past the current gate.
+
+- `skills/sonorus/SKILL.md` — `/sonorus`, phase detection, gates, rules for every phase
+- `skills/sonorus/references/storyboard.md` — phase 1: brief, draft, persona review loop
+- `skills/sonorus/references/prototype.md` — phase 2: prototype folder, slide contract, directions, full deck, checks
+- `skills/sonorus/references/deck.md` — phase 3: template rules, picture-to-component mapping, section-by-section build
+- `skills/sonorus/assets/storyboard-template.md` — the `STORYBOARD.md` skeleton
+- `skills/sonorus/assets/steps.js`, `player.html`, `gallery.html` — copied unchanged into each `prototype/`: click states per slide, the keyboard player, the review gallery
+- `docs/sonorus/` — user guide; `docs/sonorus/example-outbox/` is a reference run of phases 1 and 2. When the assets change, copy them into its `prototype/` too.
+
+Rules: user-invocable only (`disable-model-invocation: true`); the assets are plain HTML and JavaScript, served with `python3 -m http.server` and screenshotted with Playwright through `npx`; template-agnostic, so phase 3 reads the template's own docs, authoring skill and validator and no template's layouts are copied in; no image generation or other external service for pictures, since talks may be internal.
 
 ## Skill Status
 

@@ -29,17 +29,6 @@
           "jsonpath": "$.version"
         }
       ]
-    },
-    "plugins/sonorus": {
-      "package-name": "sonorus",
-      "component": "sonorus",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": ".claude-plugin/plugin.json",
-          "jsonpath": "$.version"
-        }
-      ]
     }
   }
 }

@@ -128,6 +128,7 @@ For running many agents side by side.
 
 - **[translate-post](./skills/translate-post/SKILL.md)** `beta`: Translates a blog post, then loops a fresh reviewer agent over it until it reads as if written in the target language. Can also polish an existing translation.
 - **[medium-publish](./skills/medium-publish/SKILL.md)** `macOS`: Copies a Markdown blog post to the clipboard as rich text and opens Medium's editor so you paste it with ⌘V. Images become `[Bild N]` placeholders.
+- **[sonorus](./docs/sonorus/)** `beta`: Builds a talk in three gated phases: a storyboard reviewed by reader personas, clickable HTML prototypes of every slide, then the Slidev deck in your template. Resumes from the phase its files show. Usage: `/sonorus [FOLDER]`.
 - **[slidev-toolkit-migration](./skills/slidev-toolkit-migration/SKILL.md)** `beta`: Migrates an existing [Slidev](https://sli.dev) deck onto the [Miragon slidev-toolkit template](https://github.com/Miragon/slidev-deck-template), slide by slide, each chapter built and verified before the next.
 
 ### 🧹 Everyday Chores

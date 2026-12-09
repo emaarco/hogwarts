@@ -1,6 +1,6 @@
 {
   "name": "felix-felicis",
-  "description": "Liquid luck for running a repo — audits, branch protection, releases, dependency updates and everyday chores.",
+  "description": "Liquid luck for running a repo — audits, branch protection, releases, dependency updates, talks and everyday chores.",
   "version": "4.0.0",
   "author": {
     "name": "emaarco"
