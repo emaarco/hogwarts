@@ -4,7 +4,7 @@ The speaker's feedback on round 2: the pictures were bold but the slides did not
 
 ## Read
 
-- Slide contract, folder layout and checks: [`references/prototype.md`](../../../skills/sonorus/references/prototype.md) (sections "The prototype folder", "The slide contract", "Checks").
+- Slide contract, folder layout and checks: [`references/prototype.md`](../../../../skills/sonorus/references/prototype.md) (sections "The prototype folder", "The slide contract", "Checks").
 - Content: [`STORYBOARD.md`](../STORYBOARD.md). Build slides **0, 1, 3, 6, 7, 11**.
 - Brand: `/brand/brand.css` (palette, Geist, `.mesh`), logos in `/brand/logo/`, rules in the `corporate-design` skill of the `miragon-brand` plugin (Farben, Logo, Typografie, Dos/Don'ts) and its `assets/anti-slop-ui.md`.
 - Frame: `/brand/frame.css`, with working examples of all three frames in `brand/frame-demo/` (`cover.html`, `section.html`, `content.html`). Copy their markup exactly; do not restyle the frame (title, eyebrow, bar, progress, footer, logo). Link both stylesheets: `<link rel="stylesheet" href="/brand/brand.css"><link rel="stylesheet" href="/brand/frame.css">`.

@@ -13,7 +13,7 @@ A reference run of `/sonorus` phases 1 and 2 for a 15-minute knowledge-sharing t
 ## View it
 
 ```bash
-python3 -m http.server 4173 --directory plugins/sonorus/docs/example-outbox/prototype
+python3 -m http.server 4173 --directory plugins/felix-felicis/docs/sonorus/example-outbox/prototype
 ```
 
 Open `http://localhost:4173/` for the gallery. Each direction's "present" link plays it: arrow keys or click to advance, `f` for full screen.

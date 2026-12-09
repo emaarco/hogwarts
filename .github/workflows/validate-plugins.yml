@@ -62,18 +62,6 @@ jobs:
         run: |
           python3 -c "import json,sys; json.load(open('.claude-plugin/plugin.json'))" && echo "plugin.json: OK"
 
-  validate-sonorus:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: plugins/sonorus
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Validate JSON files
-        run: |
-          python3 -c "import json,sys; json.load(open('.claude-plugin/plugin.json'))" && echo "plugin.json: OK"
-
   validate-sorting-hat:
     runs-on: ubuntu-latest
     defaults:
