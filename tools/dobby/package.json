@@ -1,0 +1,29 @@
+{
+  "name": "@emaarco/dobby",
+  "version": "0.0.0",
+  "description": "Syncs the Orca bots its owner approved from ~/.orca/bots into tools/dobby/bots of emaarco/hogwarts.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emaarco/hogwarts.git",
+    "directory": "tools/dobby"
+  },
+  "bin": {
+    "dobby": "bin/dobby.mjs"
+  },
+  "files": [
+    "bin/dobby.mjs",
+    "lib/bot-approvals.mjs",
+    "lib/bot-export.mjs",
+    "bots",
+    "synced-bots.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test lib/*.test.mjs bin/*.test.mjs"
+  }
+}
