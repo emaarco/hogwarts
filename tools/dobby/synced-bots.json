@@ -1,0 +1,9 @@
+{
+  "bots": [
+    "ci-failures",
+    "dependency-updates",
+    "dobby",
+    "forki-nator",
+    "workspace-cleanup"
+  ]
+}

@@ -1,0 +1,8 @@
+# Memory
+
+One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-11 For the daily default-branch pull, owner welcomes follow-up questions when there are issues.
+- 2026-12-01 Weekly report runs Fridays 4 PM in Home Chat; project main folders are never cleanup candidates.
+- 2026-12-08 Skip daily-prophet 'Docs diagit linkedin post' in weekly reports (owner keeps it on purpose). · from: Automation Workspace cleanup: Workspaces ready to remove
+- 2026-12-08 Friday report also lists merged remote branches in code-owner repos (skill merged-branches); keep pr-assets branches. · from: Automation Workspace cleanup: Workspaces ready to remove
+- 2026-12-10 Daily 07:00 automation fast-forwards project main folders to their default branch (skill pull-defaults); reports only skips/fails. · from: Automation Workspace cleanup: Workspaces ready to remove; another agent

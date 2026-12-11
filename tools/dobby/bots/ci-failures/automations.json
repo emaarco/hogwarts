@@ -1,0 +1,28 @@
+[
+  {
+    "name": "CI failures: Flaky checks",
+    "prompt": "Read the last week of check runs in the repos my owner picked and update the list of flaky checks with the ci-failure-triage skill, worst first.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "new",
+    "resultsTo": "chat",
+    "rrule": "0 9 * * 1",
+    "timezone": "Europe/Berlin",
+    "enabled": false,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "Stündlicher CI-Check",
+    "prompt": "Hourly CI check. Run ./check-ci.sh in my home (refresh memory/codeowner-repos.txt once a day with gh search code emaarco --owner <org> --filename CODEOWNERS for Miragon, miragon-trainings, bpm-crafters). Each printed line is a new failure: '<repo> <runId> attempt=<n> ...'. Triage it with the ci-failure-triage skill (real, flaky or infrastructure, cause, link) and append '<runId> attempt=<n>' to memory/ci-reported.txt. Flaky or infrastructure with attempt=1: re-run once with gh run rerun <runId> --failed -R <repo>, note it in memory/flaky-checks.md, don't report yet. Flaky/infra with attempt>=2: report it. If a check appears in flaky-checks.md more than once, read the workflow and logs and add a short stabilisation suggestion as text. Real failures: explain only. Never open PRs, push, start workers or touch worktrees; no other GitHub changes. Report briefly in German; if nothing to report, reply exactly NO_REPLY.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 8-18 * * 1-5",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]
