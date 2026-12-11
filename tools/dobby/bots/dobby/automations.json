@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Bots-Repo syncen",
+    "prompt": "Bring the current bots into main of emaarco/dobby with the sync-bots skill (skills/sync-bots/SKILL.md), end to end. Report in German; nothing changed: NO_REPLY.",
+    "precheck": {
+      "command": "node /Users/marco/orca/dobby/bin/dobby.mjs precheck",
+      "timeoutSeconds": 120
+    },
+    "agent": "claude",
+    "runsIn": "new",
+    "resultsTo": "chat",
+    "rrule": "0 */3 * * *",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

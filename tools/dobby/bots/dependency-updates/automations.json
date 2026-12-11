@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Monthly dependency exceptions full scan",
+    "prompt": "Run the dependency-exceptions skill (skills/dependency-exceptions/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 8 1 * *",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "Morning dependency PR check",
+    "prompt": "Run the dependency-check skill (skills/dependency-check/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=30",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

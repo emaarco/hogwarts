@@ -11,7 +11,7 @@ hogwarts/
 ├── .claude-plugin/marketplace.json   # registers all plugins
 ├── .github/workflows/                # shared CI
 ├── plugins/<name>/                   # one self-contained Claude Code plugin each
-└── tools/<name>/                     # one self-contained npm package each (config sync or repo dev tooling), not in the marketplace
+└── tools/<name>/                     # one self-contained npm package each (config sync, bot sync or repo dev tooling), not in the marketplace
 ```
 
 Each plugin and tool has its own `CLAUDE.md` with its architecture and conventions.

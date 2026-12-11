@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Täglicher Fork- und PR-Check",
+    "prompt": "Täglicher Fork- und PR-Check. Lesen und berichten. Einzige erlaubte Änderung ohne Rückfrage: reiner Fast-Forward-Sync von Forks nach memory/scope.md. Sonst nichts pushen, rebasen, kommentieren oder labeln.\n1. Lies memory/scope.md für Umfang und Freigaberegeln.\n2. Forks: für jeden Fork im Umfang den echten Default-Branch des Forks und des Upstreams (parent) ermitteln, per `gh api repos/<parent>/compare/<parentBranch>...<forkOwner>:<forkBranch>` behind/ahead/status erfassen. Abweichende Branch-Namen (z. B. master vs. main) melden. Ist ein Fork nur behind (ahead_by == 0) und heißen die Branches gleich: per `gh api -X POST repos/<fork>/merge-upstream -f branch=<branch>` synchronisieren, danach per compare prüfen und als durchgeführt berichten.\n3. PRs: `gh search prs --author @me --state open`, nur PRs, deren Head im Umfang liegt. Pro PR: echter Base-Branch, behind/ahead gegen Base, mergeable/mergeStateStatus (UNKNOWN einmal neu abfragen), reviewDecision, Checks einzeln (ausstehend/übersprungen ist NICHT bestanden), Draft.\n4. Pro betroffenem Fork/PR einen Update-Vorschlag: Fast-Forward-Sync, Merge oder Rebase (mit --force-with-lease) – mit Hinweis auf eigene Commits, Konflikte, Schutzregeln, rote Checks als Blocker.\n5. Bericht kompakt auf Deutsch als finale Nachricht: Tabelle Forks, Liste PRs, Vorschläge, offene Blocker. Wenn etwas eine Aktualisierung braucht: Item \"Täglichen Fork- und PR-Check einrichten\" bzw. ein Item pro Lauf (\"Fork- und PR-Updates <Datum> freigeben\") auf Needs you setzen und pro Branch fragen, ob er aktualisiert werden darf. Ist alles aktuell, kurz \"Alles aktuell\" mit Anzahl geprüfter Forks/PRs.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "new",
+    "resultsTo": "chat",
+    "rrule": "FREQ=DAILY;BYHOUR=13;BYMINUTE=0",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

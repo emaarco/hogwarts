@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Default branches aktualisieren",
+    "prompt": "Run the pull-defaults skill (skills/pull-defaults/pull_defaults.sh). If there is no SKIP or FAIL, reply NO_REPLY. Otherwise, for each SKIP or FAIL that is new or changed since the last run, ask the owner what to do: add or reuse one item \"Default branches: folders that could not update\" and set it Needs you with one --ask per folder (plain German, with options such as switching back to the default branch, leaving it, or committing/discarding changes). Act only on the owner's answer. Then reply in German with one line of counts. Never merge, rebase, stash, switch branches or discard changes without the owner's answer.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "Workspace cleanup: Workspaces ready to remove",
+    "prompt": "Weekly report. 1) Workspaces: list my owner's workspaces that look done or abandoned, using the workspace-hygiene skill, with anything uncommitted or unpushed. Skip each project's main folder and anything MEMORY.md says to skip. 2) Branches: run the merged-branches skill and list the merged remote branches per repo. Remove or delete nothing until my owner picks; put the picks on an item.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 16 * * 5",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]
