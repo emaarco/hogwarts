@@ -1,9 +1,9 @@
 [
   {
     "name": "Bots-Repo syncen",
-    "prompt": "Bring the current bots into main of emaarco/dobby with the sync-bots skill (skills/sync-bots/SKILL.md), end to end. Report in German; nothing changed: NO_REPLY.",
+    "prompt": "Sync the approved Orca bots into tools/dobby of emaarco/hogwarts with the sync-bots skill (skills/sync-bots/SKILL.md): first ask about new bots, then one squash-merged PR. Report in German; nothing to report → NO_REPLY.",
     "precheck": {
-      "command": "node /Users/marco/orca/dobby/bin/dobby.mjs precheck",
+      "command": "node /Users/marco/orca/dobby-sync/tools/dobby/bin/dobby.mjs precheck",
       "timeoutSeconds": 120
     },
     "agent": "claude",
