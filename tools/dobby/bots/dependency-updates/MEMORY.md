@@ -15,3 +15,4 @@ One line per fact, newest first. Longer notes go in memory/<topic>.md.
 - 2026-12-01 Owner allowed: merge dependency PRs (also majors) per memory/merge-policy.md, short PR comments, add repos as Orca projects; follow-up issues only on owner's yes.
 - 2026-12-01 Automerge often stalls when a Dependabot branch is BEHIND main under strict branch protection; fix with '@dependabot rebase'. Dependabot automerge workflows usually arm only patch/minor. · from: another agent
 - 2026-12-03 Owner rules: skip archived repos entirely; miragon-trainings org is in scope too; operaton-developer-training alignment with CIB seven is done manually by owner.
+- 2026-12-11 Owner decided: leave @xyflow/react 13 (major, Miragon/modeler-suite #718) unmerged; it needs a planned board-renderer migration. Daily runs skip it. · from: another agent; Automation Morning dependency PR check; Automation Weekly dependency exceptions review
