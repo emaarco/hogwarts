@@ -6,3 +6,4 @@ One line per fact, newest first. Longer notes go in memory/<topic>.md.
 - 2026-12-08 Skip daily-prophet 'Docs diagit linkedin post' in weekly reports (owner keeps it on purpose). · from: Automation Workspace cleanup: Workspaces ready to remove
 - 2026-12-08 Friday report also lists merged remote branches in code-owner repos (skill merged-branches); keep pr-assets branches. · from: Automation Workspace cleanup: Workspaces ready to remove
 - 2026-12-10 Daily 07:00 automation fast-forwards project main folders to their default branch (skill pull-defaults); reports only skips/fails. · from: Automation Workspace cleanup: Workspaces ready to remove; another agent
+- 2026-12-12 Pull fetch-failure dates live outside the bot folder (~/.orca/kehrwoche-state/pull-fails.md) so customer names stay out of synced files. · from: Automation Workspace cleanup: Workspaces ready to remove; another agent; Automation Default branches aktualisieren
