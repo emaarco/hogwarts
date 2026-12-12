@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v4.0.0...felix-felicis-v4.1.0) (2026-12-12)
+
+
+### Features
+
+* **felix-felicis:** move sonorus into felix-felicis ([#175](https://github.com/emaarco/hogwarts/issues/175)) ([2051d8a](https://github.com/emaarco/hogwarts/commit/2051d8ab488e020e0ee73fd72a03148199f7bc3d))
+
 ## [4.0.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v3.4.0...felix-felicis-v4.0.0) (2026-11-03)
 
 
