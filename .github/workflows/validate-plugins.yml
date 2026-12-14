@@ -140,3 +140,17 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+  validate-accio-brew:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: tools/accio-brew
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install shellcheck
+        run: command -v shellcheck || brew install shellcheck
+
+      - name: Run tests
+        run: npm test

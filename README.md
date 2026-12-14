@@ -14,6 +14,7 @@ hogwarts is a spellbook for Claude Code: a plugin marketplace plus two scripts t
 - **🛡️ Protego Totalum, the camp shield (script).** [Protego Totalum](tools/protego-totalum/) turns on Claude Code's [sandbox](https://code.claude.com/docs/en/sandboxing) in strict mode and blocks Claude's file tools from `.env` files, keys and credentials.
 - **🌀 Imperio, the Imperius Curse (script).** [Imperio](tools/imperio/) installs style rules for Kotlin, TypeScript and `package.json` that Claude loads only when it touches matching files.
 - **🧦 Dobby, the free house-elf (script).** [Dobby](tools/dobby/) keeps the author's Orca bots as code: it mirrors only the approved bots from `~/.orca/bots` into the repo.
+- **🍺 Accio, the summoning charm (script).** [Accio Brew](tools/accio-brew/) records which Homebrew packages each of the author's Macs has and installs one target Brewfile on any of them; packages on a local exclude list never reach the repo.
 
 Together: **Protego guards, Revelio reveals, Imperio commands, Felix brings the luck.**
 
