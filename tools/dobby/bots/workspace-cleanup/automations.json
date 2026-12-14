@@ -1,12 +1,28 @@
 [
   {
     "name": "Default branches aktualisieren",
-    "prompt": "Run the pull-defaults skill (skills/pull-defaults/pull_defaults.sh). FAIL lines (fetch failed, usually no VPN): record the date per folder in ~/.orca/kehrwoche-state/pull-fails.md (outside the bot folder; never write folder or customer names under the bot folder) and clear a folder once it succeeds; report a FAIL only when the same folder failed 3 days in a row. For each SKIP (or a FAIL at 3 days) that is new or changed since the last run, ask the owner what to do: reuse item 66 \"Default branches: folders that could not update\" (reopen it) and set it Needs you with one --ask per folder (plain German, options such as switching back to the default branch, leaving it, or committing/discarding changes). Act only on the owner's answer. If nothing to report, reply NO_REPLY; else one German line of counts. Never merge, rebase, stash, switch branches or discard changes without the owner's answer.",
+    "prompt": "Run the pull-defaults skill (skills/pull-defaults/pull_defaults.sh). FAIL lines (fetch failed, usually no VPN): add today's date per folder to ~/.orca/kehrwoche-state/pull-fails.md (outside the bot folder; never write folder or customer names under the bot folder) and remove a folder once it succeeds; a separate automation retries them during the day. Do not ask about FAILs; only when the same folder has failed 7 days in a row, ask the owner once on item 66 \"Default branches: folders that could not update\" (reopen it, set Needs you). For each SKIP that is new or changed since the last run, ask the owner on item 66 with one --ask per folder (plain German, options such as switching back to the default branch, leaving it, or committing/discarding changes). Act only on the owner's answer. If nothing to report, reply NO_REPLY; else one German line of counts. Never merge, rebase, stash, switch branches or discard changes without the owner's answer.",
     "precheck": null,
     "agent": "claude",
     "runsIn": "chat",
     "resultsTo": "chat",
     "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "VPN-Ordner nachziehen",
+    "prompt": "Retry the folders listed in ~/.orca/kehrwoche-state/pull-fails.md (fetch failed, usually no VPN). For each: git fetch --prune origin; if it works, fast-forward its default branch exactly as skills/pull-defaults/pull_defaults.sh does (only when on the default branch, clean, ff-only) and remove the folder from the file. If fetch still fails, change nothing. Never ask the owner and never report; always end with NO_REPLY.",
+    "precheck": {
+      "command": "grep -q \"^- \" ~/.orca/kehrwoche-state/pull-fails.md",
+      "timeoutSeconds": 60
+    },
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "none",
+    "rrule": "0 10,13,16,19 * * 1-5",
     "timezone": "Europe/Berlin",
     "enabled": true,
     "missedRunPolicy": "run_once_within_grace",
