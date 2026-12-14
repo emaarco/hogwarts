@@ -1,0 +1,26 @@
+{
+  "name": "@emaarco/accio-brew",
+  "version": "0.0.0",
+  "description": "Records the Homebrew packages of each of its owner's Macs in tools/accio-brew/brewfiles of emaarco/hogwarts and installs one target Brewfile on any of them.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emaarco/hogwarts.git",
+    "directory": "tools/accio-brew"
+  },
+  "bin": {
+    "accio-brew": "bin/accio-brew"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "brewfiles"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "test": "tests/run.sh"
+  }
+}
