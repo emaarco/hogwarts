@@ -17,3 +17,5 @@
 - 2026-12-11 process-engine-recipes build (main, 48706483080): Maven Central HTTP 429 during configuration. Re-run.
 - 2026-12-11 process-engine-blueprints CI (emaarco/outbox-01/-02 branches, 48757236753, 48751939881, 48750208662): Maven Central HTTP 429 in Gradle and Maven Bruno e2e jobs. Re-run.
 - 2026-12-11 process-engine-blueprints CI (emaarco/chore-process-engine-api, 48782766845): Maven 3.10.2 wrapper download from Maven Central failed 3x. Re-run.
+- 2026-12-14 bpmn-to-code Mutation Testing 49059524542: Gradle classpath could not resolve (Repo 429/infra) -> rerun
+- 2026-12-14 process-engine-blueprints Nightly 49060547448: kotlin jpa plugin 2.5.0 not resolvable (429/infra) -> rerun
