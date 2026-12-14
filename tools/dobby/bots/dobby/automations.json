@@ -1,9 +1,9 @@
 [
   {
     "name": "Bots-Repo syncen",
-    "prompt": "Sync the approved Orca bots into tools/dobby of emaarco/hogwarts with the sync-bots skill (skills/sync-bots/SKILL.md): first ask about new bots, then one squash-merged PR. Report in German; nothing to report → NO_REPLY.",
+    "prompt": "Sync the approved Orca bots into tools/dobby and this Mac's Brewfile into tools/accio-brew/brewfiles/hosts of emaarco/hogwarts with the sync-bots skill (skills/sync-bots/SKILL.md): first ask about new bots, then one squash-merged PR. Report in German; nothing to report → NO_REPLY.",
     "precheck": {
-      "command": "node /Users/marco/orca/dobby-sync/tools/dobby/bin/dobby.mjs precheck",
+      "command": "S=/Users/marco/orca/dobby-sync; node $S/tools/dobby/bin/dobby.mjs precheck; r=$?; $S/tools/accio-brew/bin/accio-brew dump $S >/dev/null 2>&1 && [ -n \"$(git -C $S status --porcelain -- tools/accio-brew/brewfiles/hosts)\" ] && exit 0; exit $r",
       "timeoutSeconds": 120
     },
     "agent": "claude",
