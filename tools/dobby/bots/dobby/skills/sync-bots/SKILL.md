@@ -34,17 +34,17 @@ gh pr list -R emaarco/hogwarts --state open --search "head:dobby/sync-" --json n
 ## 3. Export and review
 
 ```bash
-node tools/dobby/bin/dobby.mjs export && git status --porcelain
+node tools/dobby/bin/dobby.mjs export && tools/accio-brew/bin/accio-brew dump ~/orca/dobby-sync && git status --porcelain
 ```
 
 - Empty → `git switch main`, delete the new branch, stop (NO_REPLY unless step 1 asked something).
 - Read the whole `git diff` and every new file. Stop without committing and report when a line looks like a secret (token, key, password, auth header, URL with credentials), names a customer (name, host, ticket key), names a colleague's handle, or a whole bot folder disappears. Ask the bot that owns the text to reword it rather than editing the export.
-- Only `tools/dobby/bots/` and `tools/dobby/synced-bots.json` may change. Anything else in the diff → stop and report.
+- Only `tools/dobby/bots/`, `tools/dobby/synced-bots.json` and `tools/accio-brew/brewfiles/hosts/` may change. A Brewfile package that names a customer or employer-internal tool goes on the local exclude list `~/.config/accio-brew/exclude` (one name per line), then dump again. Anything else in the diff → stop and report.
 
 ## 4. Commit, push, pull request
 
 - One Conventional Commit with type `chore` and scope `dobby`, e.g. `chore(dobby): sync ci-failures flaky-check notes`; several bots → `chore(dobby): sync bots`.
-- `git add tools/dobby && git commit -m "<message>" && git push -u origin HEAD`
+- `git add tools/dobby tools/accio-brew/brewfiles/hosts && git commit -m "<message>" && git push -u origin HEAD`
 - No open PR yet: `gh pr create -R emaarco/hogwarts --base main --title "<commit subject>" --body "<one line per changed bot: what changed>"`
 
 ## 5. Squash-merge
