@@ -66,9 +66,11 @@ Every round of agents works from a brief, `briefs/round-N.md`: the speaker's fee
 
 ## 1. Directions on representative slides
 
+For what a finished round looks like, see [`assets/example-outbox/`](../assets/example-outbox/): three rounds of directions from a real run and the brief of round 3. It predates some rules in this file (its README lists them); where they differ, this file wins.
+
 1. Pick **4 to 6 representative slides** from `STORYBOARD.md` that cover the deck's range: the opening, a section break, a concept explanation, a comparison or number, a process or architecture picture, and the closing.
 2. Launch **2 or 3 agents in parallel**, one per direction. Give each the slide contract, the round's brief, the paths of `STORYBOARD.md`, `prototype/brand/` and the brand's rules, the representative slide numbers, and a distinct starting concept that you set so the directions differ in kind, not in colour (for example calm line diagrams with one moving element, the notation the audience works in, an isometric scene). Each agent writes its `direction.md`, its slides and its `slides.json` into `directions/<letter>-<name>/`, and returns the folder path plus one line on its concept.
-3. Copy the assets, write `gallery.json`, start the server and check every slide (see **Checks**).
+3. Copy the three assets, write `gallery.json`, start the server and check every slide (see **Checks**).
 4. Ask the speaker to review the gallery in their browser, then ask with `AskUserQuestion`: which direction, a mix (which parts of which), or another round with new concepts. Iterate on the directions the speaker names until they pick one. Note the choice and the reasons at the top of the chosen `direction.md`.
 
 ## 2. The chosen direction on every slide
