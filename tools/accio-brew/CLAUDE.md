@@ -2,7 +2,7 @@
 
 ## What this is
 
-Not a Claude Code plugin, not registered in the marketplace and not published (`private`). A bash CLI, `accio-brew`, that runs from a checkout of hogwarts on macOS: it records this Mac's Homebrew packages in `brewfiles/hosts/<host-id>/`, proposes them for the target `brewfiles/Brewfile` and installs that target. No dependencies beyond macOS, Homebrew, git and, for `propose`, `gh`. CI runs its tests in the `validate-accio-brew` job on macOS.
+Not a Claude Code plugin, not registered in the marketplace and not published (`private`). A bash CLI, `accio-brew`, that runs from a checkout of hogwarts on macOS: it records this Mac's Homebrew packages in `brewfiles/hosts/<host-id>/`, proposes them for the target `brewfiles/Brewfile` and installs that target. No dependencies beyond macOS, Homebrew, git and, for `propose`, `gh`. CI runs its tests in the `validate-accio-brew` job on Ubuntu, because macOS runners are often not available; bash 3.2 is only checked when you run `npm test` on a Mac.
 
 ## Architecture
 
