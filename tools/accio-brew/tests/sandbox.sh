@@ -16,10 +16,20 @@ use_isolated_git_config() {
   git config --global commit.gpgsign false
 }
 
+link_system_tools_without_optional_ones() {
+  local tool
+  for tool in /usr/bin/* /bin/* /usr/sbin/* /sbin/*; do
+    case ${tool##*/} in
+      gh | gum) ;;
+      *) [ -e "$SYSTEM_TOOLS/${tool##*/}" ] || ln -s "$tool" "$SYSTEM_TOOLS/" ;;
+    esac
+  done
+}
+
 setup_sandbox() {
   SANDBOX=$(mktemp -d)
   trap 'rm -rf "$SANDBOX"' EXIT
-  export PATH=$TOOL_ROOT/tests/fakes:/usr/bin:/bin:/usr/sbin:/sbin
+  export PATH=$TOOL_ROOT/tests/fakes:$SYSTEM_TOOLS
   export FAKE_INSTALLED=$SANDBOX/installed
   export FAKE_DEPENDENCIES=$SANDBOX/dependencies
   export FAKE_REQUESTED=$SANDBOX/requested

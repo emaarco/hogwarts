@@ -24,6 +24,10 @@ run_test() {
   rm -f "$output"
 }
 
+SYSTEM_TOOLS=$(mktemp -d)
+trap 'rm -rf "$SYSTEM_TOOLS"' EXIT
+link_system_tools_without_optional_ones
+
 failures=0
 for test_name in $(declare -F | awk '{print $3}' | grep '^test_'); do
   case $test_name in
