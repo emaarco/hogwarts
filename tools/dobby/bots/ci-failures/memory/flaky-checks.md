@@ -19,3 +19,5 @@
 - 2026-12-11 process-engine-blueprints CI (emaarco/chore-process-engine-api, 48782766845): Maven 3.10.2 wrapper download from Maven Central failed 3x. Re-run.
 - 2026-12-14 bpmn-to-code Mutation Testing 49059524542: Gradle classpath could not resolve (Repo 429/infra) -> rerun
 - 2026-12-14 process-engine-blueprints Nightly 49060547448: kotlin jpa plugin 2.5.0 not resolvable (429/infra) -> rerun
+- 2026-12-15 process-engine-blueprints Nightly 49453466027: Maven Central HTTP 429 (surefire plugin), infra; re-run --failed. (Nightly also flaky 2026-12-14.)
+- 2026-12-15 hogwarts Validate Plugins 49352320156: macOS arm64 runner not acquired (capacity), infra; later runs green, no re-run.
