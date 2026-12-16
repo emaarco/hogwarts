@@ -21,3 +21,5 @@
 - 2026-12-14 process-engine-blueprints Nightly 49060547448: kotlin jpa plugin 2.5.0 not resolvable (429/infra) -> rerun
 - 2026-12-15 process-engine-blueprints Nightly 49453466027: Maven Central HTTP 429 (surefire plugin), infra; re-run --failed. (Nightly also flaky 2026-12-14.)
 - 2026-12-15 hogwarts Validate Plugins 49352320156: macOS arm64 runner not acquired (capacity), infra; later runs green, no re-run.
+- 2026-12-16 process-engine-recipes build 49709605771: Maven/Gradle downloads failed (wget apache-maven zip, gradle classpath), infra; re-run --failed.
+- 2026-12-16 hogwarts Validate Plugins 49574252696: test_init_on_github_fails_without_gh failed once, later runs green; flaky, no re-run.
