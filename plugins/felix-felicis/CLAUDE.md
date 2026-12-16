@@ -33,6 +33,7 @@ New and not yet battle-tested on real repos — see [Skill Status](#skill-status
 - **slidev-toolkit-migration** — Migrates an existing Slidev deck onto the Miragon slidev-toolkit template, slide by slide, with each chapter built and verified before the next.
 - **dependency-update-shepherd** — Gets red or stale Renovate/Dependabot PRs/MRs mergeable without asking you: fixes the root-cause CI failure or holds the offending bump back. Merges only on request.
 - **close-external-prs** — Stops accepting external pull requests on a GitHub repo: restricts PR creation to collaborators, closes open external PRs with a comment pointing to issues, and notes the policy in CONTRIBUTING.md.
+- **clipboard** — Copies text to the macOS clipboard as one clipboard-history entry per item, a 1 s pause apart so a polling manager like Maccy records each one, then reports the order and which entry is on top.
 - **clockify** — Reads and books Clockify time entries and timers via its REST API, previewing every write for your confirmation. Needs the `CLOCKIFY_*` env vars; times are Europe/Berlin.
 
 ### Unlisted Skills
