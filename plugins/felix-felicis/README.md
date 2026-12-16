@@ -17,7 +17,7 @@ Inside Claude Code:
 /plugin install felix-felicis@emaarco
 ```
 
-That's it. Every skill below is now a slash command. Most of them only run when you cast them; `bpmn-export` and `svg-to-png` Claude also reaches for on its own when a task matches.
+That's it. Every skill below is now a slash command. Most of them only run when you cast them; a few small ones Claude also reaches for on its own when a task matches.
 
 Not sure where to start? Run [`/maturity-analysis`](./skills/maturity-analysis/SKILL.md) on a repo. It tells you what's missing, and most of what it finds maps to one of the skills below.
 
@@ -136,6 +136,7 @@ For running many agents side by side.
 General workflow tools, not code-specific.
 
 - **[clockify](./skills/clockify/SKILL.md)** `beta`: Reads and books [Clockify](https://clockify.me) time entries and timers via its REST API, previewing every write for your confirmation. Needs the `CLOCKIFY_*` env vars (the setup assumes `~/.zshrc` and the macOS Keychain) and `jq`; output is partly German and times are Europe/Berlin.
+- **[clipboard](./skills/clipboard/SKILL.md)** `beta` `macOS`: Copies text to the clipboard as one entry per item, so a clipboard history like [Maccy](https://maccy.app) lists each prompt or snippet on its own. Reports the order and which entry is on top.
 - **[bpmn-export](./skills/bpmn-export/SKILL.md)**: Exports a BPMN file to an image (SVG, PNG, or PDF) using `npx bpmn-to-image`.
 - **[svg-to-png](./skills/svg-to-png/SKILL.md)** `beta`: Renders an SVG to a PNG locally with the [`resvg`](https://github.com/linebender/resvg) CLI, with optional scaling, DPI, background, or crop.
 
