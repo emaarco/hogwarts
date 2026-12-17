@@ -1,6 +1,7 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-17 Owner had the explanatory comment block above the render step in operaton-developer-training's ci.yml removed: keep such comments out of CI workflow changes.
 - 2026-12-10 Owner: Miragon/domain-story-modeler is out of scope for daily and monthly runs (not code owner). Its old exceptions table moved to memory/exceptions-excluded/. · from: another agent
 - 2026-12-11 Owner's main goal with exceptions (overrides, resolutions, pins): get rid of them, by updating the parent or otherwise; tighten only as a last resort.
 - 2026-12-11 Owner wants dependency updates and exception removal coupled: after updates, daily workers check whether an exception in the same repo became unnecessary; daily run also checks noted exit conditions.

@@ -23,3 +23,4 @@
 - 2026-12-15 hogwarts Validate Plugins 49352320156: macOS arm64 runner not acquired (capacity), infra; later runs green, no re-run.
 - 2026-12-16 process-engine-recipes build 49709605771: Maven/Gradle downloads failed (wget apache-maven zip, gradle classpath), infra; re-run --failed.
 - 2026-12-16 hogwarts Validate Plugins 49574252696: test_init_on_github_fails_without_gh failed once, later runs green; flaky, no re-run.
+- 2026-12-17 process-engine-blueprints Nightly 49965414774: Maven Central HTTP 429 in PIT jobs (cibseven-embedded, zeebe-native, Kotlin/Gradle), infra; re-run --failed.
