@@ -39,6 +39,7 @@ flowchart LR
   n_gpgmepp["gpgmepp"]
   n_graphite2["graphite2"]
   n_harfbuzz["harfbuzz"]
+  n_hashicorp_tap_vault["hashicorp/tap/vault"]:::requested
   n_helm["helm"]:::requested
   n_icu4c_79["icu4c@79"]
   n_jdk_mission_control["jdk-mission-control"]:::requested
