@@ -1,4 +1,5 @@
 tap "anomalyco/tap"
+tap "hashicorp/tap"
 tap "homebrew/core"
 tap "miragon/tap", trusted: true
 tap "oven-sh/bun"
@@ -26,6 +27,7 @@ brew "volta"
 brew "worktrunk"
 brew "yq"
 brew "anomalyco/tap/opencode", trusted: true
+brew "hashicorp/tap/vault", trusted: true
 brew "miragon/tap/pulse-cli"
 brew "oven-sh/bun/bun", trusted: true
 cask "1password"

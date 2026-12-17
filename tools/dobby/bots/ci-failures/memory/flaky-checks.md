@@ -25,3 +25,4 @@
 - 2026-12-16 hogwarts Validate Plugins 49574252696: test_init_on_github_fails_without_gh failed once, later runs green; flaky, no re-run.
 - 2026-12-17 process-engine-blueprints Nightly 49965414774: Maven Central HTTP 429 in PIT jobs (cibseven-embedded, zeebe-native, Kotlin/Gradle), infra; re-run --failed.
 - 2026-12-17 process-engine-blueprints Nightly 50020032991 (emaarco/ci-gradle-cache-key): Maven Central HTTP 429 in PIT cibseven-embedded; "before" run of the cache key test (item 98), already reported, deliberately not re-run.
+- 2026-12-17 process-engine-blueprints Nightly 50029378654 (emaarco/test-gradle-cache-key, deleted): Maven Central HTTP 429 in PIT operaton-remote; option C of the cache key test (item 98), already reported, deliberately not re-run.
