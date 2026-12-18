@@ -28,3 +28,7 @@
 - 2026-12-17 process-engine-blueprints Nightly 50029378654 (emaarco/test-gradle-cache-key, deleted): Maven Central HTTP 429 in PIT operaton-remote; option C of the cache key test (item 98), already reported, deliberately not re-run.
 - 2026-12-18 process-engine-recipes build 50177503463 (main): wget of apache-maven-3.10.2-bin.zip from Maven Central failed in recipe cibseven/agentic-orchestration, infra; not re-run because the next build on the same commit (50216867588) passed.
   Suggestion 2026-12-18: build.yaml runs setup-java without cache, so every recipe job downloads the Maven wrapper zip and all dependencies from Maven Central. Add cache: maven to setup-java (also caches ~/.m2/wrapper), optionally MAVEN_ARGS retry settings.
+- 2026-12-18 bpmn-cli release-please 50246684284 (main, v0.11.0): homebrew/update-tap gave up after 10 x 30 s waiting for the npm tarball (404); 0.11.0 is on npm now. Timing race, re-run --failed.
+- 2026-12-18 developer-trainings Release 50246960219 (main): release-please failed with "other side closed" (network), infra; not re-run, the next four Release runs passed.
+- 2026-12-18 process-engine-recipes build 50262614718 (cibseven/user-task-forms): 429 from Gradle Plugin Portal; re-run --failed.
+  Stabilisation: Maven cache (PR #341) does not help Gradle recipes; add gradle/actions/setup-gradle (or setup-java cache: gradle) to the Gradle recipe jobs so plugin downloads come from cache.
