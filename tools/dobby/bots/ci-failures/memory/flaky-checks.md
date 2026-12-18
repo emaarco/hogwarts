@@ -26,3 +26,5 @@
 - 2026-12-17 process-engine-blueprints Nightly 49965414774: Maven Central HTTP 429 in PIT jobs (cibseven-embedded, zeebe-native, Kotlin/Gradle), infra; re-run --failed.
 - 2026-12-17 process-engine-blueprints Nightly 50020032991 (emaarco/ci-gradle-cache-key): Maven Central HTTP 429 in PIT cibseven-embedded; "before" run of the cache key test (item 98), already reported, deliberately not re-run.
 - 2026-12-17 process-engine-blueprints Nightly 50029378654 (emaarco/test-gradle-cache-key, deleted): Maven Central HTTP 429 in PIT operaton-remote; option C of the cache key test (item 98), already reported, deliberately not re-run.
+- 2026-12-18 process-engine-recipes build 50177503463 (main): wget of apache-maven-3.10.2-bin.zip from Maven Central failed in recipe cibseven/agentic-orchestration, infra; not re-run because the next build on the same commit (50216867588) passed.
+  Suggestion 2026-12-18: build.yaml runs setup-java without cache, so every recipe job downloads the Maven wrapper zip and all dependencies from Maven Central. Add cache: maven to setup-java (also caches ~/.m2/wrapper), optionally MAVEN_ARGS retry settings.
