@@ -1,0 +1,72 @@
+/* Direction B · Cockpit: a calm instrument console, every goal a gauge at zero. */
+:root {
+  --konsole: var(--schwarz);
+  --instrument: #3A3A3A;
+  --weiss-leise: rgba(255, 255, 255, 0.74);
+  --grau-text: color-mix(in srgb, var(--schwarz) 66%, var(--weiss));
+}
+.mono { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.01em; }
+
+/* the dark console all instruments sit on */
+.console { position: absolute; background: var(--konsole); color: var(--weiss); border-radius: 36px;
+  box-shadow: 0 30px 60px rgba(29, 29, 29, 0.22), inset 0 0 0 2px rgba(255, 255, 255, 0.06); }
+
+/* ---- 02 Leitidee: three dials ---------------------------------------------- */
+.console.panel { inset: 0 0 auto 0; height: 540px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 1fr); padding: 56px 40px 0; }
+.instrument { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.instrument + .instrument { border-left: 2px solid rgba(255, 255, 255, 0.10); }
+.dial { width: 360px; height: 216px; }
+.instrument > div { display: flex; flex-direction: column; align-items: center; }
+.instrument h2 { margin: 34px 0 0; font-size: 40px; font-weight: 800; letter-spacing: -0.01em; }
+.instrument p { margin: 12px 0 0; max-width: 400px; font-size: 30px; line-height: 1.3; color: var(--weiss-leise); }
+
+/* ---- 03 Werkzeuge: focus list and two ring gauges -------------------------- */
+.focus { position: absolute; left: 0; top: 16px; width: 640px; margin: 0; padding: 0; list-style: none; }
+.focus li { display: grid; grid-template-columns: 84px 1fr; column-gap: 30px; margin-bottom: 52px; }
+.focus .icon { width: 84px; height: 84px; border-radius: 22px; background: var(--blau); color: var(--weiss);
+  display: flex; align-items: center; justify-content: center; }
+.focus .icon svg { width: 42px; height: 42px; }
+.focus h2 { margin: 4px 0 0; font-size: 38px; line-height: 1.15; }
+.focus p { margin: 8px 0 0; font-size: 31px; line-height: 1.3; color: var(--grau-text); }
+
+.console.goals { right: 0; top: 0; width: 900px; padding: 40px 48px 48px; }
+.console.goals h2 { margin: 0; font-size: 34px; font-weight: 700; color: var(--weiss); }
+.console.goals h2::before { content: ''; display: inline-block; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gruen); margin-right: 18px; vertical-align: 4px; box-shadow: 0 0 14px var(--gruen); }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; }
+.gauge { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.gauge .ring { position: relative; width: 290px; height: 290px; }
+.gauge .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge .ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 140px; font-weight: 800; letter-spacing: -0.03em; }
+.gauge p { margin: 24px 0 0; max-width: 360px; font-size: 31px; line-height: 1.3; color: var(--weiss-leise); }
+
+/* ---- 06 Zuständigkeiten: monitor, crew, decisions --------------------------- */
+.monitor, .screen { box-sizing: border-box; }
+.monitor { position: absolute; left: 0; top: 0; width: 940px; height: 560px; padding: 54px 22px 22px;
+  background: var(--konsole); border-radius: 32px; box-shadow: 0 36px 70px rgba(29, 29, 29, 0.28); }
+.monitor .lights { position: absolute; top: 20px; left: 30px; display: flex; gap: 12px; }
+.monitor .lights i { width: 16px; height: 16px; border-radius: 50%; background: #555; }
+.monitor .lights i:first-child { background: var(--gruen); }
+.screen { height: 100%; border-radius: 16px; padding: 34px 30px;
+  background: radial-gradient(circle, #DAD8DD 2px, transparent 2.5px) 0 0 / 26px 26px, var(--grau);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.screen .column { display: flex; flex-direction: column; gap: 16px; }
+.screen .column::before { content: ''; height: 18px; width: 70%; border-radius: 9px; background: #D3D1D6; margin-bottom: 4px; }
+.screen .note { height: 74px; border-radius: 8px; background: var(--weiss); box-shadow: 0 2px 4px rgba(29, 29, 29, 0.08); }
+.screen .note.blue { background: color-mix(in srgb, var(--blau) 24%, var(--weiss)); }
+.screen .note.green { background: color-mix(in srgb, var(--gruen) 40%, var(--weiss)); }
+.open-board { position: absolute; left: 600px; top: 500px; display: inline-flex; align-items: center; gap: 18px;
+  padding: 24px 44px; border: 0; border-radius: 999px; background: var(--blau); color: var(--weiss);
+  font: 800 40px/1 var(--font); box-shadow: 0 18px 40px rgba(51, 93, 229, 0.5); }
+.open-board svg { width: 38px; height: 38px; }
+
+.crew-side { position: absolute; left: 1030px; right: 0; top: 0; }
+.crew { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin: 0 0 54px; padding: 0; list-style: none; }
+.crew li { display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 700; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none;
+  background: var(--konsole); color: var(--weiss); font-size: 42px; font-weight: 800; box-shadow: 0 0 0 5px var(--gruen); }
+.decisions { margin: 0; padding: 0; list-style: none; }
+.decisions li { position: relative; padding-left: 44px; margin-bottom: 30px; font-size: 32px; line-height: 1.3; }
+.decisions li::before { content: ''; position: absolute; left: 0; top: 13px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gruen); box-shadow: 0 0 0 5px color-mix(in srgb, var(--gruen) 30%, transparent); }

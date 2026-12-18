@@ -1,0 +1,70 @@
+/* Direction A · Seekarte: the quarter as a voyage on a calm sea chart. */
+:root {
+  --see: color-mix(in srgb, var(--blau) 9%, var(--grau));
+  --see-tief: color-mix(in srgb, var(--blau) 28%, var(--grau));
+  --grau-text: color-mix(in srgb, var(--schwarz) 66%, var(--weiss));
+}
+
+/* soft waves along the slide's bottom edge, behind the footer */
+.waves { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; z-index: 0; }
+.frame-inner, .frame-foot { z-index: 1; }
+
+.mono { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.01em; }
+
+/* ---- 02 Leitidee: the chart ---------------------------------------------- */
+.chart { position: absolute; inset: 0 0 24px 0; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.buoy-label { position: absolute; width: 400px; transform: translateX(-50%); text-align: center; }
+.buoy-label h2 { margin: 0; font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+.buoy-label p { margin: 10px 0 0; font-size: 30px; line-height: 1.3; color: var(--grau-text); }
+.buoy-label.unknown p { color: var(--schwarz); }
+
+/* ---- 03 Werkzeuge: focus list and goal card -------------------------------- */
+.focus { position: absolute; left: 0; top: 10px; width: 700px; margin: 0; padding: 0; list-style: none; }
+.focus li { display: grid; grid-template-columns: 92px 1fr; column-gap: 32px; align-items: start; margin-bottom: 54px; }
+.focus .icon { width: 92px; height: 92px; border-radius: 50%; border: 3px dashed var(--see-tief); background: var(--weiss);
+  display: flex; align-items: center; justify-content: center; color: var(--blau); }
+.focus .icon svg { width: 42px; height: 42px; }
+.focus h2 { margin: 8px 0 0; font-size: 40px; line-height: 1.15; }
+.focus p { margin: 8px 0 0; font-size: 32px; line-height: 1.3; color: var(--grau-text); }
+
+.goal-card { position: absolute; right: 0; top: 0; width: 790px; padding: 40px 48px 20px; background: var(--weiss);
+  border-radius: 32px; box-shadow: 0 24px 60px rgba(29, 29, 29, 0.10), 0 2px 6px rgba(29, 29, 29, 0.06); }
+.goal-card header { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
+.goal-card header svg { width: 76px; height: 76px; flex: none; }
+.goal-card header h2 { margin: 0; font-size: 36px; font-weight: 800; color: var(--blau-link); }
+.measure { display: grid; grid-template-columns: 130px 1fr; column-gap: 28px; align-items: center; padding: 26px 0; }
+.measure + .measure { border-top: 2px solid color-mix(in srgb, var(--schwarz) 10%, var(--weiss)); }
+.measure .number { font-size: 136px; line-height: 0.9; font-weight: 800; color: var(--blau); text-align: center; letter-spacing: -0.03em; }
+.measure p { margin: 0 0 18px; font-size: 34px; line-height: 1.25; font-weight: 600; }
+.boxes { display: flex; gap: 14px; }
+.boxes i { width: 52px; height: 52px; border-radius: 12px; border: 4px solid var(--see-tief); }
+
+/* ---- 06 Zuständigkeiten: board preview, crew, decisions ------------------ */
+.board { position: absolute; left: 0; top: 24px; width: 900px; height: 520px; transform: rotate(-1.2deg);
+  background: #EEEDF0; border-radius: 28px;
+  box-shadow: 0 40px 80px rgba(29, 29, 29, 0.20), 0 8px 20px rgba(29, 29, 29, 0.10);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding: 54px 46px 40px; }
+.board .pin { position: absolute; top: -14px; width: 30px; height: 30px; border-radius: 50%; background: var(--blau); border: 6px solid var(--weiss); box-shadow: 0 2px 6px rgba(29, 29, 29, 0.3); }
+.board .column { border-left: 3px dashed #D6D4DA; padding-left: 18px; display: flex; flex-direction: column; gap: 18px; }
+.board .column::before { content: ''; height: 18px; width: 60%; border-radius: 9px; background: #D3D1D6; margin-bottom: 4px; }
+.board .note { height: 76px; border-radius: 8px; background: var(--weiss); box-shadow: 0 2px 4px rgba(29, 29, 29, 0.08); }
+.board .note.blue { background: color-mix(in srgb, var(--blau) 26%, var(--weiss)); }
+.board .note.green { background: color-mix(in srgb, var(--gruen) 45%, var(--weiss)); }
+.open-board { position: absolute; left: 560px; top: 486px; display: inline-flex; align-items: center; gap: 18px;
+  padding: 24px 46px; border: 0; border-radius: 999px; background: var(--blau); color: var(--weiss);
+  font: 800 40px/1 var(--font); box-shadow: 0 20px 44px rgba(51, 93, 229, 0.45); }
+.open-board svg { width: 40px; height: 40px; }
+
+.crew-side { position: absolute; left: 1010px; right: 0; top: 0; }
+.side-label { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; font-size: 30px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--blau-link); }
+.side-label svg { width: 36px; height: 36px; }
+.crew { display: flex; gap: 26px; margin: 0 0 56px; padding: 0; list-style: none; }
+.crew li { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; }
+.avatar { width: 108px; height: 108px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--blau); color: var(--weiss); font-size: 46px; font-weight: 800; border: 6px solid var(--weiss);
+  box-shadow: 0 6px 16px rgba(29, 29, 29, 0.16); }
+.decisions { margin: 0; padding: 0; list-style: none; }
+.decisions li { border-left: 8px solid var(--gruen); padding: 4px 0 4px 26px; margin-bottom: 30px; font-size: 32px; line-height: 1.3; }
+.decisions strong { display: block; font-size: 34px; }

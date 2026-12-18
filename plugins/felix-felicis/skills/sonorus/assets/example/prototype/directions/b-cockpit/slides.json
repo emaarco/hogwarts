@@ -1,0 +1,8 @@
+{
+  "title": "Unser Kurs fürs nächste Quartal",
+  "slides": [
+    { "file": "slides/02-leitidee.html", "section": "Auftakt", "storyboard": 2 },
+    { "file": "slides/03-werkzeuge.html", "section": "Ziele", "storyboard": 3 },
+    { "file": "slides/06-zustaendigkeiten.html", "section": "Zuständigkeiten", "storyboard": 6 }
+  ]
+}

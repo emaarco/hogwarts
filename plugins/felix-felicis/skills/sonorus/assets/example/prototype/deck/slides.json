@@ -1,0 +1,9 @@
+{"title":"Unser Kurs fürs nächste Quartal","slides":[
+  {"file":"slides/01-cover.html","section":"Auftakt","storyboard":1},
+  {"file":"slides/02-leitidee.html","section":"Auftakt","storyboard":2},
+  {"file":"slides/03-werkzeuge.html","section":"Ziele","storyboard":3},
+  {"file":"slides/04-wissen.html","section":"Ziele","storyboard":4},
+  {"file":"slides/05-erkunden.html","section":"Ziele","storyboard":5},
+  {"file":"slides/06-zustaendigkeiten.html","section":"Zuständigkeiten","storyboard":6},
+  {"file":"slides/07-schluss.html","section":"Zuständigkeiten","storyboard":7}
+]}
