@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.0.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v4.1.0...felix-felicis-v5.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **felix-felicis:** remove unused skills and move close-external-prs to miragon/skills ([#203](https://github.com/emaarco/hogwarts/issues/203))
+
+### Features
+
+* **felix-felicis:** compact sonorus and replace its example with a neutral goals talk ([#201](https://github.com/emaarco/hogwarts/issues/201)) ([00b8163](https://github.com/emaarco/hogwarts/commit/00b81633d48c17a843df208fa675ea2e03caec65))
+* **felix-felicis:** remove unused skills and move close-external-prs to miragon/skills ([#203](https://github.com/emaarco/hogwarts/issues/203)) ([68d3d40](https://github.com/emaarco/hogwarts/commit/68d3d40494a7a372d7061ffe48e46d19b9afade3))
+
 ## [4.1.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v4.0.0...felix-felicis-v4.1.0) (2026-12-16)
 
 
