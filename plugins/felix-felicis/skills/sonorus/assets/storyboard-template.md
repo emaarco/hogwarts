@@ -12,7 +12,15 @@ brand: <corporate design or deck template the slides fit, or none>
 
 ## Story arc
 
-<Three to five sentences: where the talk starts, how it builds, where it lands.>
+<Three to five sentences: where the talk starts, how it builds, where it lands; for a change it asks for, the cost of today, then each step from A to B.>
+
+**Core idea**: <one sentence in the speaker's words; every picture shows it>
+
+**The continuous picture**: <the scene or metaphor in one sentence, built part by part on its first slide>
+
+| Part of the picture | Stands for |
+|---|---|
+| <shape, colour or object> | <the concept> |
 
 ## Sections
 
@@ -27,7 +35,7 @@ brand: <corporate design or deck template the slides fit, or none>
 - **Claim**: <the slide's point, one sentence of at most twelve words>
 - **Section**: <section>
 - **Purpose**: <what this slide does for the arc>
-- **Picture**: <what the audience sees, described as a scene>
+- **Picture**: <what the audience sees, as a scene built from the legend's parts, and what changed since the previous slide>
 - **On the slide**: <the few words that appear>
 - **Clicks**: <at most two states, or none>
 - **Speaker notes**: <the explanation the speaker gives>

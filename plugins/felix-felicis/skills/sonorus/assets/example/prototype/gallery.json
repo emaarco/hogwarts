@@ -1,0 +1,9 @@
+{
+  "title": "Unser Kurs fürs nächste Quartal",
+  "decks": [
+    { "title": "Runde 2 · Deck in A", "path": "deck/", "note": "Die gewählte Richtung auf allen 7 Folien, mit dem Feedback aus Runde 1." },
+    { "title": "Runde 1 · A Seekarte", "path": "directions/a-seekarte/", "note": "Route, Bojen, unbekanntes Wasser. Gewählt." },
+    { "title": "Runde 1 · B Cockpit", "path": "directions/b-cockpit/", "note": "Ruhiges Dashboard, jedes Ziel ein Messinstrument." },
+    { "title": "Runde 1 · C Strichliste", "path": "directions/c-strichliste/", "note": "Plakat mit riesigen Zahlen und leeren Kästchen." }
+  ]
+}

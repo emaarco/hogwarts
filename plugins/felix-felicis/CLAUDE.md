@@ -54,7 +54,7 @@ Beta skills that are still an idea being tried out — deliberately absent from 
 - `skills/sonorus/references/deck.md` — phase 3: template rules, picture-to-component mapping, section-by-section build
 - `skills/sonorus/assets/storyboard-template.md` — the `STORYBOARD.md` skeleton
 - `skills/sonorus/assets/steps.js`, `player.html`, `gallery.html` — copied unchanged into each `prototype/`: click states per slide, the keyboard player, the review gallery
-- `skills/sonorus/assets/example-outbox/` — a reference run of phases 1 and 2, linked from `prototype.md` and `README.md`. When `steps.js`, `player.html` or `gallery.html` change, copy them into its `prototype/` too (`gallery.html` as `index.html`).
+- `skills/sonorus/assets/example/` — a reference run of phases 1 and 2 with invented content (the repo is public), linked from `prototype.md` and `README.md`. When `steps.js`, `player.html` or `gallery.html` change, copy them into its `prototype/` too (`gallery.html` as `index.html`).
 
 Rules: user-invocable only (`disable-model-invocation: true`); the assets are plain HTML and JavaScript, served with `python3 -m http.server` and screenshotted with Playwright through `npx`; template-agnostic, so phase 3 reads the template's own docs, authoring skill and validator and no template's layouts are copied in; no image generation or other external service for pictures, since talks may be internal.
 

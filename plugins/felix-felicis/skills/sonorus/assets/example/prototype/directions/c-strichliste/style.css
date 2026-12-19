@@ -1,0 +1,54 @@
+/* Direction C · Strichliste: a typographic poster, huge numbers with a tally of empty boxes. */
+:root {
+  --grau-text: color-mix(in srgb, var(--schwarz) 66%, var(--weiss));
+  --kaestchen: color-mix(in srgb, var(--schwarz) 30%, var(--grau));
+}
+.mono { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.01em; }
+.numeral { display: block; font-weight: 900; line-height: 0.78; letter-spacing: -0.05em; color: var(--blau); }
+.numeral.outline { color: transparent; -webkit-text-stroke: 7px var(--blau); }
+.poster-label { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blau-link); }
+
+/* ---- 02 Leitidee: three numerals, weighted by size -------------------------- */
+.weights { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr 1fr; column-gap: 60px; align-items: end; padding-bottom: 40px; }
+.weights .numeral { margin-bottom: 44px; }
+.weights h2 { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+.weights p { margin: 12px 0 0; font-size: 32px; line-height: 1.3; color: var(--grau-text); }
+
+/* ---- 03 Werkzeuge: focus row on top, tallies below -------------------------- */
+.focus { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 60px; margin: 0 0 56px; padding: 0; list-style: none; }
+.focus h2 { display: flex; align-items: center; gap: 16px; margin: 0; font-size: 36px; }
+.focus h2 svg { width: 44px; height: 44px; flex: none; color: var(--blau); }
+.focus p { margin: 8px 0 0 60px; font-size: 30px; color: var(--grau-text); }
+.tallies { display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; margin-top: 40px; }
+.tally { display: grid; grid-template-columns: auto 1fr; column-gap: 36px; align-items: start; }
+.tally .numeral { font-size: 350px; }
+.tally p { margin: 20px 0 30px; font-size: 36px; line-height: 1.22; font-weight: 700; }
+.boxes { display: flex; gap: 14px; }
+.boxes i { width: 62px; height: 62px; border-radius: 10px; border: 5px solid var(--kaestchen); box-sizing: border-box; }
+
+/* ---- 06 Zuständigkeiten: board with the crew pinned on top ------------------ */
+.board { position: absolute; left: 0; top: 80px; width: 880px; height: 470px; box-sizing: border-box; transform: rotate(-2deg);
+  background: var(--weiss); border-radius: 20px; padding: 96px 36px 36px;
+  box-shadow: 0 34px 70px rgba(29, 29, 29, 0.18); display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.board .column { display: flex; flex-direction: column; gap: 16px; border-left: 3px dashed #DDDBE0; padding-left: 16px; }
+.board .note { height: 64px; border-radius: 6px; background: #EFEEF1; }
+.board .note.blue { background: color-mix(in srgb, var(--blau) 30%, var(--weiss)); }
+.board .note.green { background: color-mix(in srgb, var(--gruen) 50%, var(--weiss)); }
+.crew { position: absolute; left: 60px; top: 0; width: 800px; display: grid; grid-template-columns: repeat(4, 1fr);
+  margin: 0; padding: 0; list-style: none; transform: rotate(-2deg); }
+.crew li { display: flex; flex-direction: column; align-items: center; }
+.avatar { width: 112px; height: 112px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--blau); color: var(--weiss); font-size: 50px; font-weight: 900; border: 7px solid var(--weiss);
+  box-shadow: 0 8px 20px rgba(29, 29, 29, 0.18); }
+.crew span:last-child { margin-top: -14px; padding: 4px 18px; border-radius: 999px; background: var(--weiss);
+  font-size: 30px; font-weight: 800; box-shadow: 0 4px 10px rgba(29, 29, 29, 0.12); }
+.open-board { position: absolute; left: 520px; top: 500px; display: inline-flex; align-items: center; gap: 30px;
+  padding: 30px 46px; border: 0; border-radius: 22px; background: var(--blau); color: var(--weiss);
+  font: 800 44px/1 var(--font); box-shadow: 0 20px 44px rgba(51, 93, 229, 0.45); }
+.open-board svg { width: 44px; height: 44px; }
+
+.stamps { position: absolute; left: 1080px; right: 0; top: 70px; }
+.stamp { display: block; width: fit-content; margin: 26px 0 44px; padding: 22px 32px; border: 5px solid var(--blau); border-radius: 16px;
+  color: var(--blau-link); font-size: 34px; line-height: 1.25; font-weight: 700; font-style: italic; transform: rotate(-2.5deg); }
+.stamp + .stamp { transform: rotate(1.5deg); margin-left: 30px; }
+.stamp .mono { font-style: normal; }

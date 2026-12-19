@@ -1,0 +1,131 @@
+/* Direction A · Seekarte, shared by all seven slides. Frame and tokens come from /brand/. */
+:root {
+  --wasser-1: color-mix(in srgb, var(--blau) 9%, var(--grau));
+  --wasser-2: color-mix(in srgb, var(--blau) 18%, var(--grau));
+  --wasser-3: color-mix(in srgb, var(--blau) 32%, var(--grau));
+  --wasser-4: color-mix(in srgb, var(--blau) 44%, var(--grau));
+  --kontur: color-mix(in srgb, var(--blau) 30%, var(--weiss));
+  --leise: color-mix(in srgb, var(--schwarz) 66%, var(--weiss));
+  --linie: rgba(29, 29, 29, 0.12);
+}
+* { box-sizing: border-box; }
+.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.repo { font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.02em; }
+
+/* ---- The sea scene: boat, dashed route, buoys (slides 1, 2, 7) -------------- */
+.sea { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 0; }
+.sea .back { fill: var(--wasser-1); }
+.sea .horizon { stroke: var(--wasser-2); stroke-width: 4; }
+.sea .mid { fill: var(--wasser-2); }
+.sea .front { fill: var(--wasser-3); }
+.sea .deep { fill: var(--wasser-4); }
+.sea .route { fill: none; stroke: var(--blau); stroke-width: 5; stroke-dasharray: 16 14; }
+.sea .route-unknown { fill: none; stroke: var(--blau); stroke-width: 5; stroke-dasharray: 3 14; stroke-linecap: round; opacity: 0.6; }
+.sea .unknown { fill: url(#dots); }
+.sea .leader { fill: none; stroke: var(--blau); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.7; }
+.sea .question { font: 800 52px var(--font); fill: var(--blau); opacity: 0.45; }
+.deckhouse { fill: var(--weiss); stroke: var(--linie); stroke-width: 2; stroke-linejoin: round; }
+.glass, .hull { fill: var(--schwarz); }
+.stripe { fill: none; stroke: var(--blau); stroke-width: 6; stroke-linecap: round; }
+.porthole { stroke: var(--kontur); stroke-width: 7; stroke-linecap: round; }
+.mast { fill: none; stroke: var(--schwarz); stroke-width: 6; stroke-linecap: round; }
+.flag { fill: var(--gruen); }
+.buoy-shadow { fill: color-mix(in srgb, var(--blau) 35%, transparent); }
+.buoy-body { fill: var(--weiss); stroke: var(--schwarz); stroke-width: 2.5; stroke-linejoin: round; }
+.buoy-band { fill: var(--blau); }
+.buoy-mast { stroke: var(--schwarz); stroke-width: 3; stroke-linecap: round; }
+.buoy-ball { fill: var(--schwarz); }
+
+/* ---- Cover and closing on the light sea --------------------------------------- */
+body.sea-cover { background: var(--grau); color: var(--schwarz); }
+.sea-cover .frame-inner { justify-content: flex-start; padding-top: 150px; }
+.sea-cover .frame-inner::before {
+  content: ''; display: block; width: 141px; height: 13px; border-radius: 999px;
+  background: var(--gradient-brand); margin-bottom: 40px;
+}
+.sea-cover .frame-eyebrow { color: var(--blau); }
+.sea-cover .frame-title { color: var(--schwarz); text-shadow: none; max-width: 1400px; }
+.sea-cover .frame-lead { color: color-mix(in srgb, var(--schwarz) 74%, var(--weiss)); }
+.sea-cover .frame-logo { left: auto; right: 125px; top: 150px; bottom: auto; height: 50px; }
+.crew-on-board { position: absolute; z-index: 3; display: flex; gap: 12px; }
+
+/* ---- Slide 2: the three goals at their buoys ---------------------------------- */
+.waypoint { position: absolute; top: 440px; z-index: 2; width: 420px; transform: translateX(-50%); text-align: center; }
+.waypoint-name { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+.waypoint-line { margin: 8px 0 0; font-size: 30px; line-height: 1.3; color: var(--schwarz); }
+
+/* ---- Slides 3–5: focus points left, goal card right -------------------------- */
+.goal-layout { display: grid; grid-template-columns: 720px 1fr; column-gap: 80px; height: 100%; align-items: start; }
+.part-label { display: flex; align-items: center; gap: 14px; margin: 0 0 30px; font-size: 28px; font-weight: 700; color: var(--blau); }
+.part-label .icon { width: 36px; height: 36px; }
+.focus { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; }
+.focus li { display: grid; grid-template-columns: 76px 1fr; column-gap: 28px; align-items: center; }
+.focus-mark {
+  width: 76px; height: 76px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--weiss); border: 3px dashed var(--kontur); color: var(--blau);
+}
+.focus-mark .icon { width: 36px; height: 36px; }
+.focus-name { margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; }
+.focus-detail { margin: 4px 0 0; font-size: 30px; line-height: 1.3; color: var(--leise); }
+
+.unknown-water {
+  position: relative; padding: 40px 36px; border-radius: 40px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blau) 30%, transparent) 2.4px, transparent 2.8px) 0 0 / 22px 22px, var(--wasser-1);
+}
+.unknown-water .focus { position: relative; gap: 56px; }
+.unknown-water .focus::before {
+  content: ''; position: absolute; left: 36px; top: 40px; bottom: 40px; border-left: 4px dotted var(--blau); opacity: 0.5;
+}
+.unknown-water .focus-mark { position: relative; border: 4px solid var(--blau); box-shadow: 0 0 0 10px color-mix(in srgb, var(--blau) 12%, transparent); font-size: 40px; font-weight: 800; }
+.unknown-water .focus-name { font-size: 34px; }
+
+.goal-card { background: var(--weiss); border-radius: 16px; padding: 36px 44px 16px; box-shadow: 0 24px 56px rgba(29, 29, 29, 0.09), 0 2px 6px rgba(29, 29, 29, 0.06); }
+.goal-card h2 { display: flex; align-items: center; gap: 16px; margin: 0 0 4px; font-size: 36px; font-weight: 800; color: var(--blau); }
+.goal-card h2 .icon { width: 42px; height: 42px; }
+.goal { display: grid; grid-template-columns: 200px 1fr; column-gap: 28px; padding: 30px 0; border-top: 2px solid var(--linie); }
+.goal:first-of-type { border-top: 0; }
+.goal-number { margin: 0; font-size: 110px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--blau); }
+.boxes { display: flex; gap: 8px; margin-top: 18px; }
+.boxes i { width: 32px; height: 32px; border: 3px solid var(--kontur); border-radius: 8px; background: var(--weiss); }
+.goal-text { margin: 6px 0 0; font-size: 32px; line-height: 1.3; font-weight: 600; }
+.goal-note { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 28px; color: var(--leise); }
+.goal-note .icon { width: 30px; height: 30px; color: var(--blau); }
+
+/* The goal's own buoy in a low swell under the frame (slides 3–5). */
+.swell { position: absolute; left: 0; bottom: 0; width: 1920px; height: 150px; z-index: 0; }
+.swell .mid { fill: var(--wasser-1); }
+.swell .front { fill: var(--wasser-2); }
+
+/* ---- Slide 6: board preview, crew, decisions ---------------------------------- */
+.owner-layout { display: grid; grid-template-columns: 1000px 1fr; column-gap: 90px; height: 100%; }
+.board-wrap { position: relative; align-self: start; padding: 8px 0 0 10px; }
+.board {
+  height: 490px; border-radius: 20px; background: var(--weiss); padding: 36px 32px; transform: rotate(-1.2deg);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  box-shadow: 0 40px 80px rgba(29, 29, 29, 0.18), 0 8px 20px rgba(29, 29, 29, 0.10);
+}
+.board-column { display: flex; flex-direction: column; gap: 18px; padding: 0 18px; border-left: 3px dashed var(--linie); }
+.board-column:first-child { border-left: 0; }
+.board-column b { display: block; height: 22px; width: 62%; border-radius: 999px; background: #E4E2E2; margin-bottom: 8px; }
+.note { position: relative; height: 92px; border-radius: 10px; background: var(--grau); box-shadow: 0 3px 8px rgba(29, 29, 29, 0.08); }
+.note.blau { background: color-mix(in srgb, var(--blau) 22%, var(--weiss)); }
+.note.gruen { background: color-mix(in srgb, var(--gruen) 45%, var(--weiss)); }
+.note::after { content: ''; position: absolute; right: 12px; bottom: 12px; width: 26px; height: 26px; border-radius: 999px; background: var(--blau); border: 3px solid var(--weiss); }
+.board-button {
+  position: absolute; right: -36px; bottom: -44px; z-index: 2; display: flex; align-items: center; gap: 16px;
+  padding: 26px 46px; border-radius: 999px; background: var(--blau); color: var(--weiss); text-decoration: none;
+  font-size: 38px; font-weight: 800; box-shadow: 0 20px 44px color-mix(in srgb, var(--blau) 45%, transparent);
+}
+.board-button .icon { width: 40px; height: 40px; stroke-width: 2.5; }
+.crew { display: flex; gap: 28px; margin-bottom: 64px; }
+.crew figure { margin: 0; text-align: center; }
+.crew figcaption { margin-top: 12px; font-size: 30px; font-weight: 700; }
+.avatar {
+  display: grid; place-items: center; width: 96px; height: 96px; border-radius: 999px; background: var(--blau);
+  color: var(--weiss); font-size: 40px; font-weight: 800; border: 4px solid var(--weiss);
+  box-shadow: 0 8px 20px rgba(29, 29, 29, 0.16);
+}
+.avatar.klein { width: 68px; height: 68px; font-size: 30px; }
+.decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 30px; }
+.decisions li { padding-left: 24px; border-left: 6px solid var(--gruen); font-size: 30px; line-height: 1.3; }
+.decisions strong { display: block; font-size: 34px; }
