@@ -15,7 +15,7 @@
     {
       "name": "felix-felicis",
       "source": "./plugins/felix-felicis",
-      "description": "Liquid luck for running a repo — audits, branch protection, releases, dependency updates, talks and everyday chores."
+      "description": "Liquid luck for running a repo — audits, releases, dependency updates, talks and everyday chores."
     }
   ]
 }

@@ -84,7 +84,7 @@ Adjacent concerns are owned by sibling skills — point at them instead of re-im
 
 | Concern | Sibling skill |
 |---|---|
-| Required checks, CODEOWNERS-backed review on guardrail paths, no force-push | `branch-ruleset-setup` (enforces the Phase 2b exception mechanism) |
+| Required checks, CODEOWNERS-backed review on guardrail paths, no force-push | a ruleset on the default branch (enforces the Phase 2b exception mechanism) |
 | Unpinned GitHub Actions | `miragon-implementation:pin-github-actions` |
 | Floating npm versions / missing lockfile | `miragon-implementation:pin-node-dependencies` |
 | Release automation & versioning | `release-please-setup` |

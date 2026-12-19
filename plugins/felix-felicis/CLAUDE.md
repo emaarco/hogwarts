@@ -14,25 +14,21 @@ Skills live in `skills/<skill-name>/SKILL.md`. CI checks them with [`tools/sorti
 - **medium-publish** — Copies a Markdown blog post to the clipboard as rich text and opens Medium's editor so you paste it with ⌘V (macOS). Images become placeholders.
 - **bpmn-export** — Exports a BPMN file to an image (SVG, PNG, or PDF) using `npx bpmn-to-image`.
 - **portless-dev-setup** — Sets up portless for stable, worktree-aware `.localhost` dev URLs on the JS/TS frontend dev server and wires it into Conductor.
-- **conductor-setup** — Writes a repo's `.conductor/settings.toml`: a setup script, a menu of selectable run targets instead of one auto-starting script, and an archive script for cleanup.
 
 ### Beta Skills
 
 New and not yet battle-tested on real repos — see [Skill Status](#skill-status).
 
 - **optimize-github-actions** — Finds wasted CI runs in GitHub Actions — duplicate PR runs, matrix job explosion, missing concurrency — and fixes trigger scoping without breaking required status checks.
-- **branch-ruleset-setup** — Creates or updates a GitHub ruleset protecting the default branch: no deletion or force-push, linear history, signed commits, PR-only changes, and a required CI check.
 - **release-please-setup** — Sets up release-please as a single or per-module release, audits an existing setup, or switches release forms without breaking tag and changelog history.
 - **secure-publish-setup** — Sets up tokenless npm publishing via OIDC trusted publishing: no `NPM_TOKEN` secret, automatic provenance attestations, and a publish step that is safe to re-run.
 - **release-audit** — Audits release and supply-chain readiness against a gold-standard reference and returns a prioritized action plan, with fixes delegated to the matching setup skills.
 - **svg-to-png** — Renders an SVG to a PNG locally with the `resvg` CLI, with optional scaling, DPI, background, or crop. Other raster formats go through a PNG intermediate.
-- **translate-post** — Translates a blog post into a language you choose, then loops a fresh reviewer agent over it until it reads as if written in that language. Can also polish an existing translation.
 - **guardrails-setup** — Adds automated quality gates (architecture rules, raise-only coverage, shrink-only debt lists) sized to the repo, so AI agents can change code safely. Can also audit existing gates.
 - **dependency-graph** — Draws the folder-level import graph of a TS/JS or Java/Kotlin codebase (dependency-cruiser or import scan + Graphviz): the whole picture first, then folder cycles and upward leaks against a layer order, each traced to the importing files, in an HTML report with recommendations.
 - **sonorus** — Builds a talk in three gated phases: a persona-reviewed storyboard, a clickable HTML prototype of the whole deck, then the Slidev deck in the speaker's template. See [sonorus](#sonorus).
 - **slidev-toolkit-migration** — Migrates an existing Slidev deck onto the Miragon slidev-toolkit template, slide by slide, with each chapter built and verified before the next.
 - **dependency-update-shepherd** — Gets red or stale Renovate/Dependabot PRs/MRs mergeable without asking you: fixes the root-cause CI failure or holds the offending bump back. Merges only on request.
-- **close-external-prs** — Stops accepting external pull requests on a GitHub repo: restricts PR creation to collaborators, closes open external PRs with a comment pointing to issues, and notes the policy in CONTRIBUTING.md.
 - **clipboard** — Copies text to the macOS clipboard as one clipboard-history entry per item, a 1 s pause apart so a polling manager like Maccy records each one, then reports the order and which entry is on top.
 - **clockify** — Reads and books Clockify time entries and timers via its REST API, previewing every write for your confirmation. Needs the `CLOCKIFY_*` env vars; times are Europe/Berlin.
 
