@@ -41,7 +41,7 @@ One step at a time. Run the check; act only if it fails; re-run the check before
 | 2 | Environment restricted to the default branch | `gh api "repos/$REPO/environments/$ENV/deployment-branch-policies" --jq '.branch_policies[].name'` | Create it (commands below) |
 | 3 | Token stored as an **environment** secret | `gh secret list --env "$ENV" --repo "$REPO" --json name --jq '.[].name'` | Print the commands for the user, wait, re-check |
 | 4 | No pay-per-token credential in reach | `gh secret list --repo "$REPO" --json name --jq '.[].name'` and `gh api "repos/$REPO/actions/organization-secrets" --jq '.secrets[].name'` | Warn and ask how to proceed |
-| 5 | Default branch closed to direct commits | `gh api "repos/$REPO/rules/branches/$DEFAULT_BRANCH" --jq '.[].type'` contains `pull_request`, and the bypass check below is empty | Report as a finding; delegate to **`branch-ruleset-setup`** |
+| 5 | Default branch closed to direct commits | `gh api "repos/$REPO/rules/branches/$DEFAULT_BRANCH" --jq '.[].type'` contains `pull_request`, and the bypass check below is empty | Report as a finding; the user adds a ruleset that requires pull requests |
 
 **Step 1.** The check needs org-owner rights and fails on user-owned repos; on a 403/404 ask the user instead of guessing. `repository_selection: selected` does not prove this repo is included — ask then too. Why it matters: pushes made with `GITHUB_TOKEN` do not start CI, so a repair pushed without the app is never verified.
 

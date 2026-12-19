@@ -10,7 +10,7 @@ hogwarts is a spellbook for Claude Code: a plugin marketplace plus two scripts t
 ## 📖 The spellbook
 
 - **🔍 Revelio, the revealing charm (plugin).** [Revelio](plugins/revelio/) lists your agent's failed tool calls, rejections and API errors in a repo and suggests a fix per recurring pattern.
-- **🍀 Felix Felicis, liquid luck (plugin).** [Felix Felicis](plugins/felix-felicis/) audits a repo with `/maturity-analysis`, sets up branch protection, releases and CI on GitHub, gets failing dependency update PRs green on GitHub and GitLab, and builds a talk with [`/sonorus`](plugins/felix-felicis/skills/sonorus/SKILL.md): storyboard, clickable prototype, then the Slidev deck.
+- **🍀 Felix Felicis, liquid luck (plugin).** [Felix Felicis](plugins/felix-felicis/) audits a repo with `/maturity-analysis`, sets up releases and CI on GitHub, gets failing dependency update PRs green on GitHub and GitLab, and builds a talk with [`/sonorus`](plugins/felix-felicis/skills/sonorus/SKILL.md): storyboard, clickable prototype, then the Slidev deck.
 - **🛡️ Protego Totalum, the camp shield (script).** [Protego Totalum](tools/protego-totalum/) turns on Claude Code's [sandbox](https://code.claude.com/docs/en/sandboxing) in strict mode and blocks Claude's file tools from `.env` files, keys and credentials.
 - **🌀 Imperio, the Imperius Curse (script).** [Imperio](tools/imperio/) installs style rules for Kotlin, TypeScript and `package.json` that Claude loads only when it touches matching files.
 - **🧦 Dobby, the free house-elf (script).** [Dobby](tools/dobby/) keeps the author's Orca bots as code: it mirrors only the approved bots from `~/.orca/bots` into the repo.

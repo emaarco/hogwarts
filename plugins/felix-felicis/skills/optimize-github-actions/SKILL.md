@@ -11,7 +11,7 @@ Audits a repository's GitHub Actions workflows for **wasted CI runs and job expl
 
 Run this when asked to "optimize CI", "why does every check run twice?", "too many jobs on my PR", "reduce CI minutes", or as a follow-up when a PR's check list looks inflated.
 
-Scope: **run efficiency** (which runs happen, how many jobs, what gets cancelled). For SHA-pinning see the sibling skill **`miragon-implementation:pin-github-actions`**; for release automation see **`release-audit`**; for ruleset edits delegate to **`branch-ruleset-setup`**.
+Scope: **run efficiency** (which runs happen, how many jobs, what gets cancelled). For SHA-pinning see the sibling skill **`miragon-implementation:pin-github-actions`**; for release automation see **`release-audit`**.
 
 ## Why the core anti-pattern is invisible to concurrency
 
@@ -184,7 +184,7 @@ If this is an audit-only request, **stop here** and offer the fix as a follow-up
 2. Apply trigger scoping (R1) and concurrency blocks (R2) via Edit — smallest diff that fixes the finding; do not reformat surrounding YAML; never rename jobs (required-check contexts match on names).
 3. R7 conversions are **sequenced**, because the ruleset must be repointed — in this order, so no intermediate state re-creates the pending-forever trap:
    - **(a) One workflow PR**: add the rollup job **and** remove the workflow-level `paths:` filter **and** add the change-detection job-level `if:`s, together. This PR merges under the old ruleset: the old individual contexts are still produced (path-skipped jobs report `skipped`, which satisfies required checks).
-   - **(b) One ruleset edit** after (a) is merged: replace the old individual required contexts with the single `ci` rollup context — delegate to the sibling **`branch-ruleset-setup`** skill or hand it to the user (admin rights).
+   - **(b) One ruleset edit** after (a) is merged: replace the old individual required contexts with the single `ci` rollup context — hand it to the user (admin rights).
    - Never do the ruleset repoint *before* the workflow change lands: a ruleset requiring `ci` while the workflow still carries the `paths:` filter blocks every PR outside those paths — potentially including the fix PR itself.
 4. Only then remove guards made redundant (R5).
 5. Validate statically:

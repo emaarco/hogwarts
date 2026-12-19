@@ -69,7 +69,7 @@ Point each finding at the sibling skill that implements it instead of re-explain
 | Unpinned GitHub Actions | `miragon-implementation:pin-github-actions` |
 | Floating npm versions / missing lockfile | `miragon-implementation:pin-node-dependencies` |
 | Missing/weak Dependabot config | `miragon-github:dependabot-setup` |
-| No branch protection / rulesets | `branch-ruleset-setup` |
+| No branch protection / rulesets | none: recommend a ruleset on the default branch |
 | Missing CODEOWNERS / community files | `miragon-github:contributor-setup` |
 
 Keep prose tight — tables and snippets over paragraphs.

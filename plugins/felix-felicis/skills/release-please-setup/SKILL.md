@@ -99,7 +99,7 @@ Seed `.release-please-manifest.json` with the versions currently in the manifest
 
 ## Phase 4 — Release workflow with a GitHub App token
 
-**The most-overlooked gotcha:** PRs and commits made with the default `GITHUB_TOKEN` [do not trigger further workflow runs](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication#using-the-github_token-in-a-workflow) — the Release PR would sit with no CI, unmergeable behind any required check. release-please must authenticate with a **GitHub App token**, never `GITHUB_TOKEN` (a PAT works but is a long-lived personal credential — the app is best practice). Bonus: app commits are signed by GitHub, so they pass a `required_signatures` ruleset (see **`branch-ruleset-setup`**).
+**The most-overlooked gotcha:** PRs and commits made with the default `GITHUB_TOKEN` [do not trigger further workflow runs](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication#using-the-github_token-in-a-workflow) — the Release PR would sit with no CI, unmergeable behind any required check. release-please must authenticate with a **GitHub App token**, never `GITHUB_TOKEN` (a PAT works but is a long-lived personal credential — the app is best practice). Bonus: app commits are signed by GitHub, so they pass a `required_signatures` ruleset.
 
 One-time app setup (walk the user through it):
 

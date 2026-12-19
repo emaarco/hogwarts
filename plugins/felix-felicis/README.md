@@ -4,7 +4,7 @@
 
 **Get a repo into a state where agents — and humans — can ship safely, without doing the chores by hand.**
 
-These are the skills I use for that: an audit of what's missing, a protected default branch, releases that cut themselves, dependency updates that get green without me. Plus a handful of everyday chores I got tired of.
+These are the skills I use for that: an audit of what's missing, releases that cut themselves, dependency updates that get green without me. Plus a handful of everyday chores I got tired of.
 
 Each skill is small and does one thing. Most of them audit first, show you the evidence, and only then change anything; the ones that push or open PRs on their own say so below. None of them need a build step or a hook: they are plain `SKILL.md` files driving tools like `gh`, `glab`, `npx` and `jq`, and the few that need more (`resvg`, Graphviz) say so or install it on first run.
 
@@ -59,7 +59,6 @@ Every one of these started as a problem I hit more than twice. Skills marked *(M
 **The Fix** is standards a machine can enforce:
 
 - [`/guardrails-setup`](./skills/guardrails-setup/SKILL.md) — for gates in the codebase
-- [`/branch-ruleset-setup`](./skills/branch-ruleset-setup/SKILL.md) — for the default branch
 - [`/optimize-github-actions`](./skills/optimize-github-actions/SKILL.md) — to keep CI fast enough to keep the gates
 
 ### #4: Releasing Is A Ritual
@@ -78,11 +77,10 @@ Every one of these started as a problem I hit more than twice. Skills marked *(M
 **The Fix** is a stable URL per worktree:
 
 - [`/portless-dev-setup`](./skills/portless-dev-setup/SKILL.md) — for the dev server URLs
-- [`/conductor-setup`](./skills/conductor-setup/SKILL.md) — for the workspace scripts
 
 ### Summary
 
-Pin it, protect it, automate it — then an agent can do real work in the repo without supervision. That's the luck.
+Pin it, gate it, automate it — then an agent can do real work in the repo without supervision. That's the luck.
 
 ## 📖 Reference
 
@@ -95,8 +93,6 @@ Find out where a repo stands, then keep it there.
 - **[maturity-analysis](./skills/maturity-analysis/SKILL.md)**: Project overview, key files, a maturity assessment across six dimensions, and a prioritized issue list.
 - **[guardrails-setup](./skills/guardrails-setup/SKILL.md)** `beta` `GitHub`: Automated quality gates (architecture rules, raise-only coverage, shrink-only debt lists) sized to the repo. Can also audit existing gates.
 - **[dependency-graph](./skills/dependency-graph/SKILL.md)** `beta`: Draws the folder-level import graph of a TS/JS or Java/Kotlin codebase: the whole picture first, then folder cycles and upward leaks against a layer order, each traced to the importing files, in a visual HTML report with recommendation cards. Offers the matching rules to enforce the layering.
-- **[close-external-prs](./skills/close-external-prs/SKILL.md)** `beta` `GitHub`: Stops accepting external pull requests: restricts PR creation to collaborators, closes open external PRs with a comment pointing to issues, and notes the policy in CONTRIBUTING.md.
-- **[branch-ruleset-setup](./skills/branch-ruleset-setup/SKILL.md)** `beta` `GitHub`: A GitHub ruleset protecting the default branch: no deletion or force-push, linear history, signed commits, PR-only changes, and a required CI check.
 
 ### 🔒 Supply Chain & Releases
 
@@ -118,7 +114,6 @@ Less noise, fewer red PRs.
 For running many agents side by side.
 
 - **[portless-dev-setup](./skills/portless-dev-setup/SKILL.md)**: Sets up [portless](https://portless.sh) for stable, worktree-aware `.localhost` dev URLs on the JS/TS frontend dev server and wires it into [Conductor](https://conductor.build).
-- **[conductor-setup](./skills/conductor-setup/SKILL.md)**: Writes a repo's `.conductor/settings.toml`: a setup script, a menu of selectable run targets instead of one auto-starting script, and an archive script for cleanup.
 
 ### 🎫 Tickets & Pull Requests
 
@@ -126,7 +121,6 @@ For running many agents side by side.
 
 ### ✍️ Writing & Slides
 
-- **[translate-post](./skills/translate-post/SKILL.md)** `beta`: Translates a blog post, then loops a fresh reviewer agent over it until it reads as if written in the target language. Can also polish an existing translation.
 - **[medium-publish](./skills/medium-publish/SKILL.md)** `macOS`: Copies a Markdown blog post to the clipboard as rich text and opens Medium's editor so you paste it with ⌘V. Images become `[Bild N]` placeholders.
 - **[sonorus](./skills/sonorus/SKILL.md)** `beta`: Builds a talk in three gated phases: a storyboard reviewed by reader personas, clickable HTML prototypes of every slide, then the Slidev deck in your template. Resumes from the phase its files show. Needs Node and Python 3; runs several agents in parallel, so a long talk costs more tokens. See [the example](./skills/sonorus/assets/example/), a short goals talk. Usage: `/sonorus [FOLDER]`.
 - **[slidev-toolkit-migration](./skills/slidev-toolkit-migration/SKILL.md)** `beta`: Migrates an existing [Slidev](https://sli.dev) deck onto the [Miragon slidev-toolkit template](https://github.com/Miragon/slidev-deck-template), slide by slide, each chapter built and verified before the next.
