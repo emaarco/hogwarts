@@ -35,3 +35,4 @@
 - 2026-12-21 blueprints Nightly 50435967326 (19.12., Bruno zeebe-process-engine-api "our application has left the inbox" 1/49) and 50574263630 (20.12., wget apache-maven-3.10.2 failed): not re-run, Nightly 21.12. green.
 - 2026-12-21 blueprints CI 50533072847 (emaarco branch, Playwright cibseven: Gradle could not resolve kotlin jpa plugin 2.5.0): not re-run, next CI on branch green.
   Stabilisation: apache-maven-3.10.2 wrapper download failed twice (recipes, blueprints java-maven starter). In blueprints, cache ~/.m2/wrapper (and setup-java cache: maven) for java-maven starters, as done in recipes PR #341.
+- 2026-12-21 emaarco/quarkusaurus OpenWiki Pages 50820695743: deploy-pages "Fetching artifact metadata failed" (GitHub API); re-run --failed.
