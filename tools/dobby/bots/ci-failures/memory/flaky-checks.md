@@ -36,3 +36,4 @@
 - 2026-12-21 blueprints CI 50533072847 (emaarco branch, Playwright cibseven: Gradle could not resolve kotlin jpa plugin 2.5.0): not re-run, next CI on branch green.
   Stabilisation: apache-maven-3.10.2 wrapper download failed twice (recipes, blueprints java-maven starter). In blueprints, cache ~/.m2/wrapper (and setup-java cache: maven) for java-maven starters, as done in recipes PR #341.
 - 2026-12-21 emaarco/quarkusaurus OpenWiki Pages 50820695743: deploy-pages "Fetching artifact metadata failed" (GitHub API); re-run --failed.
+- 2026-12-22 blueprints Nightly 50960725293 (Bruno cibseven-process-engine-api Java/Maven): Maven Central GET failures; re-run --failed. Same maven-cache suggestion as above applies (Bruno Java/Maven job too).
