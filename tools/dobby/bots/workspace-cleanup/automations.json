@@ -1,12 +1,25 @@
 [
   {
     "name": "Default branches aktualisieren",
-    "prompt": "Run the pull-defaults skill (skills/pull-defaults/pull_defaults.sh). FAIL lines (fetch failed, usually no VPN): add today's date per folder to ~/.orca/kehrwoche-state/pull-fails.md (outside the bot folder; never write folder or customer names under the bot folder) and remove a folder once it succeeds; a separate automation retries them during the day. Do not ask about FAILs; only when the same folder has failed 7 days in a row, ask the owner once on item 66 \"Default branches: folders that could not update\" (reopen it, set Needs you). For each SKIP that is new or changed since the last run, ask the owner on item 66 with one --ask per folder (plain German, options such as switching back to the default branch, leaving it, or committing/discarding changes). Act only on the owner's answer. If nothing to report, reply NO_REPLY; else one German line of counts. Never merge, rebase, stash, switch branches or discard changes without the owner's answer.",
+    "prompt": "Run the pull-defaults skill (skills/pull-defaults/pull_defaults.sh). FAIL lines (fetch failed, usually no VPN): add today's date per folder to ~/.orca/kehrwoche-state/pull-fails.md (outside the bot folder; never write folder or customer names under the bot folder) and remove a folder once it succeeds; a separate automation retries them during the day. Do not ask about FAILs; only when the same folder has failed 7 days in a row, ask the owner once on item 66 \"Default branches: folders that could not update\" (reopen it, set Needs you). SKIP \"on <branch>, not <default>\": the owner allowed switching back, so if the folder has no uncommitted tracked changes, run git switch <default> and merge --ff-only origin/<default> without asking (the feature branch stays local); count it as switched. For every other SKIP (dirty, diverged) that is new or changed since the last run, ask the owner on item 66 with one --ask per folder (plain German, no customer names, options such as leaving it, or committing/discarding changes). Act only on the owner's answer. If nothing to report, reply NO_REPLY; else one German line of counts. Never merge, rebase, stash or discard changes without the owner's answer.",
     "precheck": null,
     "agent": "claude",
     "runsIn": "chat",
     "resultsTo": "chat",
     "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "Speicherplatz-Report",
+    "prompt": "Weekly disk report. Run the disk-cleanup skill (skills/disk-cleanup/disk_cleanup.sh); it deletes nothing. Always post the report in German as the skill describes: free space, the PROPOSE lines sorted by size with each exact command in a code block, then the INFO lines. Ask my owner which proposals to run. Run only the commands my owner names, exactly as shown, then post the new free space. Never delete anything on your own, never anything without a PROPOSE line, never project folders, git repos, Ollama models or the podman machine.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 9 * * 1",
     "timezone": "Europe/Berlin",
     "enabled": true,
     "missedRunPolicy": "run_once_within_grace",
