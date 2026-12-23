@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Protego</title>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <path id="leftfoot-shape" d="M42,102 C34,106 33,116 40,118 L56,118 L58,104Z"/>
+    <clipPath id="leftfoot-clip"><use href="#leftfoot-shape"/></clipPath>
+    <path id="rightfoot-shape" d="M86,102 C94,106 95,116 88,118 L72,118 L70,104Z"/>
+    <clipPath id="rightfoot-clip"><use href="#rightfoot-shape"/></clipPath>
+    <path id="leftarm-shape" d="M30,66 C20,66 13,74 14,82 C21,87 31,83 37,78Z"/>
+    <clipPath id="leftarm-clip"><use href="#leftarm-shape"/></clipPath>
+    <path id="rightarm-shape" d="M96,64 C102,53 111,50 116,56 C117,66 107,77 95,78Z"/>
+    <clipPath id="rightarm-clip"><use href="#rightarm-shape"/></clipPath>
+    <path id="shield-shape" d="M64,16 C75,25 90,28 101,26 Q105,26 105,31 C107,66 98,95 64,113 C30,95 21,66 23,31 Q23,26 27,26 C38,28 53,25 64,16Z"/>
+    <clipPath id="shield-clip"><use href="#shield-shape"/></clipPath>
+    <path id="front-shape" d="M64,25 C74,32 86,35 97,34 C98,66 90,89 64,104 C38,89 30,66 31,34 C42,35 54,32 64,25Z"/>
+    <clipPath id="front-clip"><use href="#front-shape"/></clipPath>
+  </defs>
+  <rect width="128" height="128" fill="#f8e3b6"/>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="64" cy="66" r="57" fill="#d6f1ff" opacity=".75"/>
+    <circle cx="64" cy="66" r="57" fill="none" stroke="#7cc4ec" stroke-width="2.6"/>
+    <path d="M18,46 Q26,27 42,19 M14,58 L13,62" fill="none" stroke="#fff" stroke-width="4"/>
+    <g id="leftfoot">
+      <use href="#leftfoot-shape" transform="translate(.8 1.2)" fill="#23407a" stroke="#23407a"/>
+      <use href="#leftfoot-shape" fill="#6f9fe6"/>
+      <g clip-path="url(#leftfoot-clip)">
+        <use href="#leftfoot-shape" transform="translate(-2 -3)" fill="none" stroke="#466fba" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#leftfoot-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#leftfoot-shape" fill="none" stroke="#23407a"/>
+    </g>
+    <g id="rightfoot">
+      <use href="#rightfoot-shape" transform="translate(.8 1.2)" fill="#23407a" stroke="#23407a"/>
+      <use href="#rightfoot-shape" fill="#6f9fe6"/>
+      <g clip-path="url(#rightfoot-clip)">
+        <use href="#rightfoot-shape" transform="translate(-2 -3)" fill="none" stroke="#466fba" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#rightfoot-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#rightfoot-shape" fill="none" stroke="#23407a"/>
+    </g>
+    <g id="leftarm">
+      <use href="#leftarm-shape" transform="translate(.8 1.2)" fill="#23407a" stroke="#23407a"/>
+      <use href="#leftarm-shape" fill="#6f9fe6"/>
+      <g clip-path="url(#leftarm-clip)">
+        <use href="#leftarm-shape" transform="translate(-2 -3)" fill="none" stroke="#466fba" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#leftarm-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#leftarm-shape" fill="none" stroke="#23407a"/>
+    </g>
+    <g id="rightarm">
+      <use href="#rightarm-shape" transform="translate(.8 1.2)" fill="#23407a" stroke="#23407a"/>
+      <use href="#rightarm-shape" fill="#6f9fe6"/>
+      <g clip-path="url(#rightarm-clip)">
+        <use href="#rightarm-shape" transform="translate(-2 -3)" fill="none" stroke="#466fba" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#rightarm-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#rightarm-shape" fill="none" stroke="#23407a"/>
+    </g>
+    <g id="shield">
+      <use href="#shield-shape" transform="translate(.8 1.2)" fill="#23407a" stroke="#23407a"/>
+      <use href="#shield-shape" fill="#dbe5f3"/>
+      <g clip-path="url(#shield-clip)">
+        <use href="#shield-shape" transform="translate(-2 -3)" fill="none" stroke="#a2b4d2" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#shield-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#shield-shape" fill="none" stroke="#23407a"/>
+    </g>
+    <g id="front">
+      <use href="#front-shape" transform="translate(.8 1.2)" fill="#23407a" stroke="#23407a"/>
+      <use href="#front-shape" fill="#7fb0f2"/>
+      <g clip-path="url(#front-clip)">
+        <use href="#front-shape" transform="translate(-2 -3)" fill="none" stroke="#4a78c9" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#front-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M64,54 C57,43 37,45 38,62 C40,78 52,87 64,90 C76,87 88,78 90,62 C91,45 71,43 64,54Z" fill="#fff1d8" stroke="#23407a" stroke-width="2.4"/>
+      </g>
+      <use href="#front-shape" fill="none" stroke="#23407a"/>
+    </g>
+    <path d="M64,32 l2.6,5.2 5.7,.8 -4.1,4 1,5.7 -5.2,-2.7 -5.2,2.7 1,-5.7 -4.1,-4 5.7,-.8Z" fill="#f6cd5f" stroke="#23407a" stroke-width="1.8"/>
+    <g fill="#f0907c" opacity="0.45" filter="url(#blush)"><ellipse cx="46" cy="72" rx="5" ry="3"/><ellipse cx="82" cy="72" rx="5" ry="3"/></g>
+    <ellipse cx="51" cy="62" rx="5.4" ry="6.8" fill="#1b2f5c"/>
+    <circle cx="52.6" cy="59.1" r="1.8" fill="#fff"/>
+    <ellipse cx="77" cy="62" rx="5.4" ry="6.8" fill="#1b2f5c"/>
+    <circle cx="78.6" cy="59.1" r="1.8" fill="#fff"/>
+    <path d="M59.5,71 Q64,72.6 68.5,70.4 Q68,76 64,76 Q60,76 59.5,71Z" fill="#1b2f5c"/>
+  </g>
+</svg>

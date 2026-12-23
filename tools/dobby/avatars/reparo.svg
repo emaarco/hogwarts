@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Reparo</title>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <path id="spout-shape" d="M92,92 C104,88 104,66 108,55 C111,49 122,49 125,54 C119,64 122,98 94,110Z"/>
+    <clipPath id="spout-clip"><use href="#spout-shape"/></clipPath>
+    <path id="pot-shape" d="M64,38 C92,38 105,58 105,80 C105,100 94,116 84,119 L44,119 C34,116 23,100 23,80 C23,58 36,38 64,38Z"/>
+    <clipPath id="pot-clip"><use href="#pot-shape"/></clipPath>
+    <path id="lid-shape" d="M36,44 C36,31 48,24 64,24 C80,24 92,31 92,44 Q64,52 36,44Z"/>
+    <clipPath id="lid-clip"><use href="#lid-shape"/></clipPath>
+  </defs>
+  <rect width="128" height="128" fill="#fadfe6"/>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34,60 C12,52 5,70 11,84 C16,96 28,100 38,96" fill="none" stroke="#17494f" stroke-width="14"/>
+    <path d="M34,60 C12,52 5,70 11,84 C16,96 28,100 38,96" fill="none" stroke="#5fb9b7" stroke-width="8"/>
+    <g id="spout">
+      <use href="#spout-shape" transform="translate(.8 1.2)" fill="#17494f" stroke="#17494f"/>
+      <use href="#spout-shape" fill="#6fc7c3"/>
+      <g clip-path="url(#spout-clip)">
+        <use href="#spout-shape" transform="translate(-2 -3)" fill="none" stroke="#3c918f" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#spout-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#spout-shape" fill="none" stroke="#17494f"/>
+    </g>
+    <g id="pot">
+      <use href="#pot-shape" transform="translate(.8 1.2)" fill="#17494f" stroke="#17494f"/>
+      <use href="#pot-shape" fill="#7fd0cb"/>
+      <g clip-path="url(#pot-clip)">
+        <use href="#pot-shape" transform="translate(-2 -3)" fill="none" stroke="#429a98" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#pot-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M64,64 C56,52 34,55 34,74 C34,95 49,104 64,104 C79,104 94,95 94,74 C94,55 72,52 64,64Z" fill="#fff1d8" stroke="#17494f" stroke-width="2.4"/>
+        <path d="M88,36 L82,47 L89,53 L95,61 L109,62 M95,61 L97,72 M20,92 L31,95 L36,105 L46,109 L45,122 M36,105 L29,112" fill="none" stroke="#b27a1e" stroke-width="4.6"/>
+        <path d="M88,36 L82,47 L89,53 L95,61 L109,62 M95,61 L97,72 M20,92 L31,95 L36,105 L46,109 L45,122 M36,105 L29,112" fill="none" stroke="#ffd766" stroke-width="2.6"/>
+      </g>
+      <use href="#pot-shape" fill="none" stroke="#17494f"/>
+    </g>
+    <g id="lid">
+      <use href="#lid-shape" transform="translate(.8 1.2)" fill="#17494f" stroke="#17494f"/>
+      <use href="#lid-shape" fill="#6fc7c3"/>
+      <g clip-path="url(#lid-clip)">
+        <use href="#lid-shape" transform="translate(-2 -3)" fill="none" stroke="#3c918f" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#lid-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#lid-shape" fill="none" stroke="#17494f"/>
+    </g>
+    <circle cx="64" cy="18" r="7" fill="#ffd766" stroke="#17494f"/>
+    <circle cx="62" cy="16" r="2" fill="#fff" opacity=".8"/>
+    <g transform="rotate(-24 46 51)">
+      <rect x="35" y="49" width="20" height="9" rx="4.5" fill="#f7c9a0" stroke="#8d5a3b" stroke-width="2"/>
+      <path d="M42,50 L42,57 M48,50 L48,57" stroke="#8d5a3b" stroke-width="1.4"/>
+    </g>
+    <g fill="#f0907c" opacity="0.45" filter="url(#blush)"><ellipse cx="43" cy="85" rx="5" ry="3"/><ellipse cx="85" cy="85" rx="5" ry="3"/></g>
+    <ellipse cx="49" cy="75" rx="5.4" ry="6.8" fill="#123a40"/>
+    <circle cx="50.6" cy="72.1" r="1.8" fill="#fff"/>
+    <ellipse cx="79" cy="75" rx="5.4" ry="6.8" fill="#123a40"/>
+    <circle cx="80.6" cy="72.1" r="1.8" fill="#fff"/>
+    <path d="M59.5,82 Q64,83.6 68.5,81.4 Q68,87 64,87 Q60,87 59.5,82Z" fill="#123a40"/>
+    <path d="M118,28 Q119,36 127,37 Q119,38 118,46 Q117,38 109,37 Q117,36 118,28Z" fill="#fff"/>
+  </g>
+</svg>

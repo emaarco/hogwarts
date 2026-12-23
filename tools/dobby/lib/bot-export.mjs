@@ -26,30 +26,49 @@ export class BotExport {
       .sort();
   }
 
-  // Returns the exported slugs. Removes every repo bot folder that is not approved.
+  // Returns the exported slugs. Removes every repo bot folder that is not approved or no longer named after its bot.
   run(approvedSlugs) {
     const approved = new Set(approvedSlugs);
-    this.#removeUnapprovedBotFolders(approved);
     const slugsToExport = this.localBotSlugs().filter((slug) => approved.has(slug));
+    const repoFolders = this.#repoFoldersBySlug(slugsToExport);
+    this.#removeStaleBotFolders(approved, repoFolders);
     if (slugsToExport.length === 0) return [];
     const automations = this.#listAutomations();
-    for (const slug of slugsToExport) this.#exportBot(slug, automations);
+    for (const slug of slugsToExport) this.#exportBot(slug, repoFolders.get(slug), automations);
     return slugsToExport;
   }
 
-  #removeUnapprovedBotFolders(approved) {
+  #repoFoldersBySlug(slugs) {
+    const repoFolders = new Map();
+    const slugsByRepoFolder = new Map();
+    for (const slug of slugs) {
+      const repoFolder = repoFolderFor(readJson(path.join(this.#orcaBotsDir, slug, 'bot.json')).name);
+      if (slugsByRepoFolder.has(repoFolder)) {
+        throw new Error(`${slugsByRepoFolder.get(repoFolder)} and ${slug} would both export to bots/${repoFolder}; rename one in Orca`);
+      }
+      slugsByRepoFolder.set(repoFolder, slug);
+      repoFolders.set(slug, repoFolder);
+    }
+    return repoFolders;
+  }
+
+  // An approved bot missing on this computer keeps its folder: only its recorded slug still tells whose folder it is.
+  #removeStaleBotFolders(approved, repoFolders) {
     if (!fs.existsSync(this.#repoBotsDir)) return;
-    for (const slug of fs.readdirSync(this.#repoBotsDir)) {
-      if (!approved.has(slug)) fs.rmSync(path.join(this.#repoBotsDir, slug), { recursive: true, force: true });
+    for (const repoFolder of fs.readdirSync(this.#repoBotsDir)) {
+      const repoBotDir = path.join(this.#repoBotsDir, repoFolder);
+      const slug = exportedSlug(repoBotDir);
+      const isCurrent = approved.has(slug) && (repoFolders.get(slug) ?? repoFolder) === repoFolder;
+      if (!isCurrent) fs.rmSync(repoBotDir, { recursive: true, force: true });
     }
   }
 
-  #exportBot(slug, automations) {
+  #exportBot(slug, repoFolder, automations) {
     const orcaBotDir = path.join(this.#orcaBotsDir, slug);
-    const repoBotDir = path.join(this.#repoBotsDir, slug);
+    const repoBotDir = path.join(this.#repoBotsDir, repoFolder);
     fs.rmSync(repoBotDir, { recursive: true, force: true });
     fs.mkdirSync(repoBotDir, { recursive: true });
-    const identity = exportBotIdentity(orcaBotDir, repoBotDir);
+    const identity = exportBotIdentity(slug, orcaBotDir, repoBotDir);
     exportTopLevelFiles(orcaBotDir, repoBotDir);
     exportSkills(orcaBotDir, repoBotDir);
     exportMemoryNotes(orcaBotDir, repoBotDir);
@@ -57,10 +76,25 @@ export class BotExport {
   }
 }
 
-function exportBotIdentity(orcaBotDir, repoBotDir) {
-  const identity = JSON.parse(fs.readFileSync(path.join(orcaBotDir, 'bot.json'), 'utf8'));
+function repoFolderFor(botName) {
+  const repoFolder = botName
+    .toLowerCase()
+    .replaceAll('&', 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  if (!repoFolder) throw new Error(`bot name gives no folder name: ${botName}`);
+  return repoFolder;
+}
+
+function exportedSlug(repoBotDir) {
+  const identityFile = path.join(repoBotDir, 'bot.json');
+  return fs.existsSync(identityFile) ? readJson(identityFile).slug : undefined;
+}
+
+function exportBotIdentity(slug, orcaBotDir, repoBotDir) {
+  const identity = readJson(path.join(orcaBotDir, 'bot.json'));
   const { name, agent, avatar } = identity;
-  writeJson(path.join(repoBotDir, 'bot.json'), { name, agent, avatar });
+  writeJson(path.join(repoBotDir, 'bot.json'), { slug, name, agent, avatar });
   return identity;
 }
 
@@ -106,6 +140,10 @@ function exportAutomations(botAutomations, repoBotDir) {
     }))
     .sort((first, second) => first.name.localeCompare(second.name));
   writeJson(path.join(repoBotDir, 'automations.json'), portableAutomations);
+}
+
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
 function writeJson(file, value) {

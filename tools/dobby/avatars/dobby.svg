@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Dobby</title>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <path id="leftear-shape" d="M38,44 C26,28 12,22 1,25 C2,48 14,68 38,70Z"/>
+    <clipPath id="leftear-clip"><use href="#leftear-shape"/></clipPath>
+    <path id="rightear-shape" d="M90,44 C102,28 116,22 127,25 C126,48 114,68 90,70Z"/>
+    <clipPath id="rightear-clip"><use href="#rightear-shape"/></clipPath>
+    <path id="case-shape" d="M26,136 C27,112 40,92 64,92 C88,92 98,112 99,136Z"/>
+    <clipPath id="case-clip"><use href="#case-shape"/></clipPath>
+    <path id="head-shape" d="M64,22 C90,22 102,38 100,58 C99,74 88,82 80,91 C74,98 54,98 48,91 C40,82 29,74 28,58 C26,38 38,22 64,22Z"/>
+    <clipPath id="head-clip"><use href="#head-shape"/></clipPath>
+    <path id="sock-shape" d="M97,72 L115,72 L115,94 C124,97 127,102 124,108 C121,113 108,112 102,108 C96,104 97,98 97,94Z"/>
+    <clipPath id="sock-clip"><use href="#sock-shape"/></clipPath>
+    <path id="hand-shape" d="M78,136 C80,118 88,103 99,98 C106,95 111,103 105,108 C99,113 96,122 95,136Z"/>
+    <clipPath id="hand-clip"><use href="#hand-shape"/></clipPath>
+  </defs>
+  <rect width="128" height="128" fill="#cbe9dc"/>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g id="leftear">
+      <use href="#leftear-shape" transform="translate(.8 1.2)" fill="#7a4a4c" stroke="#7a4a4c"/>
+      <use href="#leftear-shape" fill="#efb7a4"/>
+      <g clip-path="url(#leftear-clip)">
+        <use href="#leftear-shape" transform="translate(-2 -3)" fill="none" stroke="#cf8a7d" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#leftear-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M36,50 C26,38 16,32 8,32 C11,46 20,60 36,63Z" fill="#dc8f86"/>
+      </g>
+      <use href="#leftear-shape" fill="none" stroke="#7a4a4c"/>
+    </g>
+    <g id="rightear">
+      <use href="#rightear-shape" transform="translate(.8 1.2)" fill="#7a4a4c" stroke="#7a4a4c"/>
+      <use href="#rightear-shape" fill="#efb7a4"/>
+      <g clip-path="url(#rightear-clip)">
+        <use href="#rightear-shape" transform="translate(-2 -3)" fill="none" stroke="#cf8a7d" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#rightear-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M92,50 C102,38 112,32 120,32 C117,46 108,60 92,63Z" fill="#dc8f86"/>
+      </g>
+      <use href="#rightear-shape" fill="none" stroke="#7a4a4c"/>
+    </g>
+    <g id="case">
+      <use href="#case-shape" transform="translate(.8 1.2)" fill="#8a7352" stroke="#8a7352"/>
+      <use href="#case-shape" fill="#fbf0d6"/>
+      <g clip-path="url(#case-clip)">
+        <use href="#case-shape" transform="translate(-2 -3)" fill="none" stroke="#d8c39a" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#case-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M42,98 Q50,116 46,134 M84,102 Q76,116 80,134" fill="none" stroke="#c9b182" stroke-width="2.4"/>
+      </g>
+      <use href="#case-shape" fill="none" stroke="#8a7352"/>
+    </g>
+    <g id="head">
+      <use href="#head-shape" transform="translate(.8 1.2)" fill="#7a4a4c" stroke="#7a4a4c"/>
+      <use href="#head-shape" fill="#f7cdb9"/>
+      <g clip-path="url(#head-clip)">
+        <use href="#head-shape" transform="translate(-2 -3)" fill="none" stroke="#dc9f92" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#head-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#head-shape" fill="none" stroke="#7a4a4c"/>
+    </g>
+    <ellipse cx="48" cy="57" rx="9" ry="10.5" fill="#2e5a3c"/>
+    <circle cx="50.7" cy="52.6" r="3.0" fill="#fff"/>
+    <ellipse cx="80" cy="57" rx="9" ry="10.5" fill="#2e5a3c"/>
+    <circle cx="82.7" cy="52.6" r="3.0" fill="#fff"/>
+    <path d="M61,64 C60,70 58,74 64,75 C70,74 68,70 67,64" fill="#eba896" stroke="#7a4a4c" stroke-width="2.2"/>
+    <path d="M56,80 Q64,87 73,79" fill="none" stroke="#7a4a4c" stroke-width="2.6"/>
+    <path d="M38,41 Q44,36 51,39 M77,39 Q84,36 90,41" fill="none" stroke="#7a4a4c" stroke-width="2.4"/>
+    <g fill="#e2746c" opacity="0.45" filter="url(#blush)"><ellipse cx="42" cy="73" rx="5" ry="3"/><ellipse cx="86" cy="73" rx="5" ry="3"/></g>
+    <g id="sock">
+      <use href="#sock-shape" transform="translate(.8 1.2)" fill="#6b2730" stroke="#6b2730"/>
+      <use href="#sock-shape" fill="#e0605c"/>
+      <g clip-path="url(#sock-clip)">
+        <use href="#sock-shape" transform="translate(-2 -3)" fill="none" stroke="#a83c45" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#sock-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M94,83 L118,83 M94,92 L118,92" stroke="#ffd87a" stroke-width="4"/><path d="M94,72 L118,72" stroke="#fff1d8" stroke-width="9"/>
+      </g>
+      <use href="#sock-shape" fill="none" stroke="#6b2730"/>
+    </g>
+    <g id="hand">
+      <use href="#hand-shape" transform="translate(.8 1.2)" fill="#7a4a4c" stroke="#7a4a4c"/>
+      <use href="#hand-shape" fill="#f4c2ae"/>
+      <g clip-path="url(#hand-clip)">
+        <use href="#hand-shape" transform="translate(-2 -3)" fill="none" stroke="#d6958a" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#hand-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#hand-shape" fill="none" stroke="#7a4a4c"/>
+    </g>
+  </g>
+</svg>
