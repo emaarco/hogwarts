@@ -19,8 +19,8 @@ jobs:
           fi
           jq --version
 
-      - name: Validate marketplace JSON
-        run: jq empty .claude-plugin/marketplace.json
+      - name: Validate the marketplace and every plugin
+        uses: Miragon/actions/validate-plugins@55d8928074c014e92dc1446023b7e00a6da3e7e5 # v1.1.0
 
       - name: Check marketplace plugin sources resolve
         run: |
