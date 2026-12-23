@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Filch</title>
   <defs>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
     <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
     <path id="bristles-shape" d="M101,46 L117,47 C120,34 124,20 125,8 L96,6 C96,20 98,34 101,46Z"/>
     <clipPath id="bristles-clip"><use href="#bristles-shape"/></clipPath>
-    <path id="coat-shape" d="M10,136 C12,112 28,100 54,100 C80,100 96,112 98,136Z"/>
+    <path id="coat-shape" d="M12,127 C14,110 28,100 54,100 C80,100 94,110 96,127 C97,140 90,142 54,142 C18,142 11,140 12,127Z"/>
     <clipPath id="coat-clip"><use href="#coat-shape"/></clipPath>
     <path id="raccoon-shape" d="M14,70 C14,62 16,55 20,49 C10,38 12,22 24,22 C32,22 37,27 40,33 C49,30 59,30 68,33 C71,27 76,22 84,22 C96,22 98,38 88,49 C92,55 94,62 94,70 C98,76 98,84 94,87 C86,102 72,107 54,107 C36,107 22,102 14,87 C10,84 10,76 14,70Z"/>
     <clipPath id="raccoon-clip"><use href="#raccoon-shape"/></clipPath>
-    <path id="paw-shape" d="M86,124 C88,114 96,109 105,110 C114,111 115,122 107,124 C101,126 97,130 95,136 L84,136Z"/>
+    <path id="paw-shape" d="M81,122 C86,113 96,109 105,110 C114,111 115,122 107,124 C101,126 97,129 93,133 C87,138 77,130 81,122Z"/>
     <clipPath id="paw-clip"><use href="#paw-shape"/></clipPath>
   </defs>
   <rect width="128" height="128" fill="#dcebc4"/>
-  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M105,136 L109,46" stroke="#4d2f1c" stroke-width="9"/>
-    <path d="M105,136 L109,46" stroke="#b98251" stroke-width="4"/>
+  <g transform="translate(14.19 7.90) scale(0.729)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#b3a294" stroke="#40352f"><ellipse cx="39" cy="142" rx="11" ry="6"/><ellipse cx="69" cy="142" rx="11" ry="6"/></g>
+    <path d="M104.7,143 L109,46" stroke="#4d2f1c" stroke-width="9"/>
+    <path d="M104.7,143 L109,46" stroke="#b98251" stroke-width="4"/>
     <g id="bristles">
       <use href="#bristles-shape" transform="translate(.8 1.2)" fill="#6d4a17" stroke="#6d4a17"/>
       <use href="#bristles-shape" fill="#ecc365"/>
