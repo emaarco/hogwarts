@@ -12,7 +12,7 @@ For every plugin registered in `.claude-plugin/marketplace.json`:
 
 | Check | What it covers |
 |---|---|
-| `claude plugin validate` | The marketplace manifest, every `plugin.json`, and the skills, agents and commands of each plugin, as Claude Code itself checks them. |
+| `claude plugin validate --strict` | The marketplace manifest, every `plugin.json`, and the skills, agents and commands of each plugin, as Claude Code itself checks them. Warnings fail too. |
 | Skill rules | The house rules of this repo, stricter than the Agent Skills spec (see below). |
 
 ## 📜 Rules

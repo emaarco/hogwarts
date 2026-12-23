@@ -1,4 +1,11 @@
+---
+paths:
+  - "plugins/revelio/**"
+---
+
 # Revelio — Contributor Notes
+
+Paths in this file are relative to `plugins/revelio/` unless they are links.
 
 ## What this is
 

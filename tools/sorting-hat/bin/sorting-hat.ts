@@ -34,7 +34,7 @@ if (violations.length > 0) {
 }
 
 if (failedDirectories.length > 0) {
-  console.error(`✗ claude plugin validate failed for ${failedDirectories.join(', ')}`);
+  console.error(`✗ claude plugin validate --strict failed for ${failedDirectories.join(', ')}`);
 }
 
 if (violations.length > 0 || failedDirectories.length > 0) process.exitCode = 1;
