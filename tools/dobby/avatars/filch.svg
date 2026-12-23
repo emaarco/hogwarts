@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Filch</title>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <path id="bristles-shape" d="M101,46 L117,47 C120,34 124,20 125,8 L96,6 C96,20 98,34 101,46Z"/>
+    <clipPath id="bristles-clip"><use href="#bristles-shape"/></clipPath>
+    <path id="coat-shape" d="M10,136 C12,112 28,100 54,100 C80,100 96,112 98,136Z"/>
+    <clipPath id="coat-clip"><use href="#coat-shape"/></clipPath>
+    <path id="raccoon-shape" d="M14,70 C14,62 16,55 20,49 C10,38 12,22 24,22 C32,22 37,27 40,33 C49,30 59,30 68,33 C71,27 76,22 84,22 C96,22 98,38 88,49 C92,55 94,62 94,70 C98,76 98,84 94,87 C86,102 72,107 54,107 C36,107 22,102 14,87 C10,84 10,76 14,70Z"/>
+    <clipPath id="raccoon-clip"><use href="#raccoon-shape"/></clipPath>
+    <path id="paw-shape" d="M86,124 C88,114 96,109 105,110 C114,111 115,122 107,124 C101,126 97,130 95,136 L84,136Z"/>
+    <clipPath id="paw-clip"><use href="#paw-shape"/></clipPath>
+  </defs>
+  <rect width="128" height="128" fill="#dcebc4"/>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M105,136 L109,46" stroke="#4d2f1c" stroke-width="9"/>
+    <path d="M105,136 L109,46" stroke="#b98251" stroke-width="4"/>
+    <g id="bristles">
+      <use href="#bristles-shape" transform="translate(.8 1.2)" fill="#6d4a17" stroke="#6d4a17"/>
+      <use href="#bristles-shape" fill="#ecc365"/>
+      <g clip-path="url(#bristles-clip)">
+        <use href="#bristles-shape" transform="translate(-2 -3)" fill="none" stroke="#c08f35" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#bristles-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M103,8 L106,38 M110,8 L110,38 M118,8 L114,38" stroke="#a87626" stroke-width="2"/><path d="M96,40 L122,41" stroke="#b5483f" stroke-width="5"/>
+      </g>
+      <use href="#bristles-shape" fill="none" stroke="#6d4a17"/>
+    </g>
+    <g id="coat">
+      <use href="#coat-shape" transform="translate(.8 1.2)" fill="#352b44" stroke="#352b44"/>
+      <use href="#coat-shape" fill="#7a6a8c"/>
+      <g clip-path="url(#coat-clip)">
+        <use href="#coat-shape" transform="translate(-2 -3)" fill="none" stroke="#554769" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#coat-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#coat-shape" fill="none" stroke="#352b44"/>
+    </g>
+    <g id="raccoon">
+      <use href="#raccoon-shape" transform="translate(.8 1.2)" fill="#40352f" stroke="#40352f"/>
+      <use href="#raccoon-shape" fill="#b3a294"/>
+      <g clip-path="url(#raccoon-clip)">
+        <use href="#raccoon-shape" transform="translate(-2 -3)" fill="none" stroke="#83726a" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#raccoon-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M19,30 Q24,25 30,33 L24,42 Q18,38 19,30Z M89,30 Q84,25 78,33 L84,42 Q90,38 89,30Z" fill="#6d5c54"/>
+        <path d="M54,57 C46,44 20,48 10,76 C14,98 34,104 54,104 C74,104 94,98 98,76 C88,48 62,44 54,57Z" fill="#fff1d8" stroke="#40352f" stroke-width="2.4"/>
+        <path d="M50,64 C44,54 28,57 16,74 C16,82 24,86 32,85 C42,84 50,76 50,64Z M58,64 C64,54 80,57 92,74 C92,82 84,86 76,85 C66,84 58,76 58,64Z" fill="#73625a"/>
+        <path d="M54,28 L54,48 M46,32 L48,44 M62,32 L60,44" stroke="#73625a" stroke-width="3.6"/>
+      </g>
+      <use href="#raccoon-shape" fill="none" stroke="#40352f"/>
+    </g>
+    <circle cx="37" cy="71" r="8.6" fill="#fff6e3"/>
+    <circle cx="71" cy="71" r="8.6" fill="#fff6e3"/>
+    <ellipse cx="38" cy="71.5" rx="5.4" ry="6.8" fill="#2b2320"/>
+    <circle cx="39.6" cy="68.6" r="1.8" fill="#fff"/>
+    <ellipse cx="70" cy="71.5" rx="5.4" ry="6.8" fill="#2b2320"/>
+    <circle cx="71.6" cy="68.6" r="1.8" fill="#fff"/>
+    <path d="M26,60 L45,66 M82,60 L63,66" fill="none" stroke="#40352f" stroke-width="4.4"/>
+    <path d="M48,81 Q54,77 60,81 Q59,87 54,88 Q49,87 48,81Z" fill="#40352f"/>
+    <path d="M46,97 Q54,91 62,97" fill="none" stroke="#40352f" stroke-width="2.6"/>
+    <path d="M22,103 Q54,120 86,103 L89,112 Q54,130 19,112Z" fill="#b5483f" stroke="#5a1f20" stroke-width="2.8"/>
+    <g id="paw">
+      <use href="#paw-shape" transform="translate(.8 1.2)" fill="#40352f" stroke="#40352f"/>
+      <use href="#paw-shape" fill="#b3a294"/>
+      <g clip-path="url(#paw-clip)">
+        <use href="#paw-shape" transform="translate(-2 -3)" fill="none" stroke="#83726a" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#paw-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#paw-shape" fill="none" stroke="#40352f"/>
+    </g>
+  </g>
+</svg>

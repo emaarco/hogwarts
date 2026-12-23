@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Moody</title>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <path id="toad-shape" d="M12,136 C10,114 14,100 23,91 C13,80 15,62 25,53 C22,35 38,25 51,34 C59,31 69,31 77,34 C91,23 109,34 106,52 C117,62 118,80 108,91 C117,100 120,116 117,136Z"/>
+    <clipPath id="toad-clip"><use href="#toad-shape"/></clipPath>
+    <path id="coat-shape" d="M8,136 C8,116 18,104 32,101 L64,118 L97,101 C111,104 121,116 121,136Z"/>
+    <clipPath id="coat-clip"><use href="#coat-shape"/></clipPath>
+  </defs>
+  <rect width="128" height="128" fill="#cfe3ee"/>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g id="toad">
+      <use href="#toad-shape" transform="translate(.8 1.2)" fill="#4a4a2c" stroke="#4a4a2c"/>
+      <use href="#toad-shape" fill="#a9a76a"/>
+      <g clip-path="url(#toad-clip)">
+        <use href="#toad-shape" transform="translate(-2 -3)" fill="none" stroke="#77763f" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#toad-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        <path d="M10,82 C28,64 46,62 65,64 C84,62 102,64 120,80 C116,100 96,106 65,106 C34,106 14,100 10,82Z" fill="#fff1d8" stroke="#4a4a2c" stroke-width="2.4"/>
+        <path d="M-4,8 L88,50 L132,64" fill="none" stroke="#4a4a2c" stroke-width="9.5"/>
+        <path d="M-4,8 L88,50 L132,64" fill="none" stroke="#8a5a3a" stroke-width="5.5"/>
+        <g fill="#8b8a50"><circle cx="66" cy="55" r="2.4"/><circle cx="59" cy="59" r="1.7"/><circle cx="20" cy="66" r="2.2"/></g>
+      </g>
+      <use href="#toad-shape" fill="none" stroke="#4a4a2c"/>
+    </g>
+    <g id="coat">
+      <use href="#coat-shape" transform="translate(.8 1.2)" fill="#432c22" stroke="#432c22"/>
+      <use href="#coat-shape" fill="#8d6248"/>
+      <g clip-path="url(#coat-clip)">
+        <use href="#coat-shape" transform="translate(-2 -3)" fill="none" stroke="#5f3e2d" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+        <use href="#coat-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+      </g>
+      <use href="#coat-shape" fill="none" stroke="#432c22"/>
+    </g>
+    <path d="M32,99 L64,118 L50,128 L24,108Z" fill="#a87a5b" stroke="#432c22" stroke-width="2.4"/>
+    <path d="M97,99 L64,118 L78,128 L105,108Z" fill="#a87a5b" stroke="#432c22" stroke-width="2.4"/>
+    <circle cx="88" cy="50" r="16" fill="#e0b04f" stroke="#4a4a2c"/>
+    <circle cx="88" cy="50" r="11.5" fill="#fff" stroke="#4a4a2c" stroke-width="2"/>
+    <circle cx="89.5" cy="50" r="7.6" fill="#3d9be0"/>
+    <circle cx="90" cy="50" r="3.9" fill="#14304d"/>
+    <circle cx="92" cy="47" r="1.8" fill="#fff"/>
+    <ellipse cx="40" cy="51" rx="5.4" ry="6.8" fill="#33331c"/>
+    <circle cx="41.6" cy="48.1" r="1.8" fill="#fff"/>
+    <path d="M31,41 L47,45" fill="none" stroke="#4a4a2c" stroke-width="3.4"/>
+    <path d="M46,84 Q62,92 84,80" fill="none" stroke="#4a4a2c" stroke-width="2.8"/>
+    <path d="M28,72 L38,86 M29,81 L35,76" fill="none" stroke="#b9776a" stroke-width="2.2"/>
+  </g>
+</svg>

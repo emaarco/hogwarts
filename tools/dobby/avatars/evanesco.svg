@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Evanesco</title>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <path id="leftarm-shape" d="M32,76 C20,76 10,84 9,93 C16,99 28,96 36,90Z"/>
+    <clipPath id="leftarm-clip"><use href="#leftarm-shape"/></clipPath>
+    <path id="rightarm-shape" d="M96,70 C106,64 117,64 122,72 C118,82 106,88 94,88Z"/>
+    <clipPath id="rightarm-clip"><use href="#rightarm-shape"/></clipPath>
+    <path id="ghost-shape" d="M58,24 C55,14 63,5 73,8 C81,11 78,19 72,18 C73,21 74,23 75,25 C93,29 101,46 101,66 L102,122 Q94,132 86,122 Q75,132 64,122 Q53,132 42,122 Q34,132 26,122 L27,66 C27,44 38,27 58,24Z"/>
+    <clipPath id="ghost-clip"><use href="#ghost-shape"/></clipPath>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".62" stop-color="#fff"/>
+      <stop offset=".9" stop-color="#000"/>
+    </linearGradient>
+    <mask id="vanish" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="128" height="128" fill="#d3efe6"/>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g mask="url(#vanish)">
+      <g id="leftarm">
+        <use href="#leftarm-shape" transform="translate(.8 1.2)" fill="#5c4787" stroke="#5c4787"/>
+        <use href="#leftarm-shape" fill="#c3aee8"/>
+        <g clip-path="url(#leftarm-clip)">
+          <use href="#leftarm-shape" transform="translate(-2 -3)" fill="none" stroke="#9179c4" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+          <use href="#leftarm-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        </g>
+        <use href="#leftarm-shape" fill="none" stroke="#5c4787"/>
+      </g>
+      <g id="rightarm">
+        <use href="#rightarm-shape" transform="translate(.8 1.2)" fill="#5c4787" stroke="#5c4787"/>
+        <use href="#rightarm-shape" fill="#c3aee8"/>
+        <g clip-path="url(#rightarm-clip)">
+          <use href="#rightarm-shape" transform="translate(-2 -3)" fill="none" stroke="#9179c4" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+          <use href="#rightarm-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+        </g>
+        <use href="#rightarm-shape" fill="none" stroke="#5c4787"/>
+      </g>
+      <g id="ghost">
+        <use href="#ghost-shape" transform="translate(.8 1.2)" fill="#5c4787" stroke="#5c4787"/>
+        <use href="#ghost-shape" fill="#cdb9ef"/>
+        <g clip-path="url(#ghost-clip)">
+          <use href="#ghost-shape" transform="translate(-2 -3)" fill="none" stroke="#9b83cd" stroke-width="12" opacity=".55" filter="url(#soft)"/>
+          <use href="#ghost-shape" transform="translate(3 4)" fill="none" stroke="#fff" stroke-width="5" opacity="0.3" filter="url(#soft)"/>
+          <path d="M64,53 C56,41 35,44 35,63 C35,81 49,89 64,89 C79,89 93,81 93,63 C93,44 72,41 64,53Z" fill="#fff1d8" stroke="#5c4787" stroke-width="2.4"/>
+        </g>
+        <use href="#ghost-shape" fill="none" stroke="#5c4787"/>
+      </g>
+    </g>
+    <g fill="#e78fb5" opacity="0.45" filter="url(#blush)"><ellipse cx="43" cy="73" rx="5" ry="3"/><ellipse cx="85" cy="73" rx="5" ry="3"/></g>
+    <ellipse cx="49" cy="62" rx="5.4" ry="6.8" fill="#3c2c60"/>
+    <circle cx="50.6" cy="59.1" r="1.8" fill="#fff"/>
+    <ellipse cx="79" cy="62" rx="5.4" ry="6.8" fill="#3c2c60"/>
+    <circle cx="80.6" cy="59.1" r="1.8" fill="#fff"/>
+    <ellipse cx="64" cy="73" rx="3.6" ry="4.2" fill="#3c2c60"/>
+    <g fill="#cdb9ef" stroke="#5c4787" stroke-width="2"><circle cx="38" cy="108" r="4.5"/><circle cx="58" cy="114" r="3.4"/><circle cx="82" cy="107" r="4"/><circle cx="96" cy="117" r="2.6"/><circle cx="26" cy="119" r="2.4"/><circle cx="72" cy="121" r="2.2"/></g>
+    <g fill="#fff"><path d="M108,34 Q109,42 117,43 Q109,44 108,52 Q107,44 99,43 Q107,42 108,34Z"/><path d="M17,48 Q18,54 24,55 Q18,56 17,62 Q16,56 10,55 Q16,54 17,48Z"/><path d="M110,96 Q111,101 116,102 Q111,103 110,108 Q109,103 104,102 Q109,101 110,96Z"/></g>
+  </g>
+</svg>
