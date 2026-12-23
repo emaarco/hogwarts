@@ -24,4 +24,4 @@ description: Tell a flaky check from a real failure or broken infrastructure, an
 
 ## Report
 
-One line per check: name, kind (real, flaky, infrastructure), the cause or the evidence, and the next step. Start a fix only after your owner agrees.
+One line per check: name, kind (real, flaky, infrastructure), the cause or the evidence, and the next step. Every real failure needs a proposed fix. Small fixes go straight into a PR, big ones need a yes for an issue: see SOUL.md.

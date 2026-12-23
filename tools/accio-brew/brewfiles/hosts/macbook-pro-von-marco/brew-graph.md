@@ -144,7 +144,6 @@ flowchart LR
   n_cairo --> n_fontconfig
   n_cairo --> n_freetype
   n_cairo --> n_gettext
-  n_cairo --> n_glib
   n_cairo --> n_libpng
   n_cairo --> n_libx11
   n_cairo --> n_libxcb
@@ -173,7 +172,6 @@ flowchart LR
   n_gettext --> n_json_c
   n_gettext --> n_libunistring
   n_glib --> n_gettext
-  n_glib --> n_pcre2
   n_gnupg --> n_gettext
   n_gnupg --> n_gnutls
   n_gnupg --> n_libassuan
@@ -198,7 +196,6 @@ flowchart LR
   n_gpgmepp --> n_gpgme
   n_harfbuzz --> n_cairo
   n_harfbuzz --> n_freetype
-  n_harfbuzz --> n_glib
   n_harfbuzz --> n_graphite2
   n_harfbuzz --> n_icu4c_79
   n_harfbuzz --> n_libpng
@@ -249,7 +246,6 @@ flowchart LR
   n_poppler --> n_fontconfig
   n_poppler --> n_freetype
   n_poppler --> n_gettext
-  n_poppler --> n_glib
   n_poppler --> n_gpgme
   n_poppler --> n_gpgmepp
   n_poppler --> n_harfbuzz
@@ -270,7 +266,6 @@ flowchart LR
   n_python_3_14 --> n_sqlite
   n_python_3_14 --> n_xz
   n_python_3_14 --> n_zstd
-  n_ripgrep --> n_pcre2
   n_sdl2_compat --> n_sdl3
   n_shellcheck --> n_gmp
   n_sqlite --> n_readline
