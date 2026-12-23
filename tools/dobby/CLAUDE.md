@@ -2,14 +2,15 @@
 
 ## What this is
 
-Not a Claude Code plugin, not registered in the marketplace and not published (`private`). An npm package with one CLI, `dobby`, that mirrors the owner's approved Orca bots from `~/.orca/bots/<slug>/` into `bots/<slug>/`. Node, no dependencies. CI runs its tests in the `validate-dobby` job.
+Not a Claude Code plugin, not registered in the marketplace and not published (`private`). An npm package with one CLI, `dobby`, that mirrors the owner's approved Orca bots from `~/.orca/bots/<slug>/` into `bots/<name>/`. Node, no dependencies. CI runs its tests in the `validate-dobby` job.
 
 ## Architecture
 
 `bin/dobby.mjs <command> → BotApprovals (lib/bot-approvals.mjs) decides which bots may leave the computer → BotExport (lib/bot-export.mjs) mirrors them`
 
 - Approved slugs live in `synced-bots.json` (committed, sorted). Declined slugs live only in `~/.config/dobby/declined-bots.json`. Pending = local bots on neither list.
-- `export` mirrors approved bots and deletes every `bots/<slug>` folder whose slug is not approved. An approved bot missing on this computer keeps its folder.
+- A bot's slug is its folder in `~/.orca/bots`; Orca never changes it, so both lists and every command use it. The repo folder is named after the bot's current name ("Salt & Pepper" → `salt-and-pepper`), and its `bot.json` records the slug.
+- `export` mirrors approved bots and deletes every `bots/<name>` folder whose recorded slug is not approved or whose bot has a new name. An approved bot missing on this computer keeps its folder. Two bots with the same folder name stop the export.
 - `precheck` exports, then exits 0 when `git status` shows changes under `bots/` or a bot is pending; otherwise 1. It prints nothing.
 - Automations come from `orca automations list --json`, matched to a bot by its id in `bot.json`.
 
@@ -19,7 +20,8 @@ Not a Claude Code plugin, not registered in the marketplace and not published (`
 - `lib/bot-approvals.mjs` — `BotApprovals`, the approved and declined lists
 - `lib/bot-export.mjs` — `BotExport`, what to copy from a bot and what to leave out
 - `synced-bots.json` — the approved slugs
-- `bots/<slug>/` — exported bots; generated, never edit by hand
+- `bots/<name>/` — exported bots; generated, never edit by hand
+- `avatars/<name>.svg`, `.png` — one picture per bot, see `avatars/README.md`; `export` never touches this folder
 - `**/*.test.mjs` — co-located tests
 
 ## Overrides

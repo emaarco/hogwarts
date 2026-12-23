@@ -2,7 +2,7 @@
 
 > *Dobby is free* — and so is every bot its owner lets go.
 
-**The author's Orca bots as code: one folder per bot in [`bots/`](./bots), versioned in one place.**
+**The author's Orca bots as code: one folder per bot in [`bots/`](./bots), named after the bot and versioned in one place. Their pictures are in [`avatars/`](./avatars).**
 
 Not a plugin: a small script that mirrors the Orca bots of this computer into `bots/`, but only the ones the owner approved. This repo is public, so every other bot stays on the computer.
 
@@ -10,7 +10,7 @@ Not a plugin: a small script that mirrors the Orca bots of this computer into `b
 
 | File | What it is |
 |---|---|
-| `bot.json` | Name, agent and avatar (without Orca's machine-local id) |
+| `bot.json` | Slug, name, agent and avatar (without Orca's machine-local id) |
 | `SOUL.md` | Who the bot is, how it works, what it may never do |
 | `MEMORY.md`, `memory/*.md` | Decisions and rules the owner gave it |
 | `skills/` | The bot's own skills |
@@ -39,6 +39,8 @@ node tools/dobby/bin/dobby.mjs decline <slug>   # add to the local declined file
 node tools/dobby/bin/dobby.mjs export           # mirror the approved bots into tools/dobby/bots/
 node tools/dobby/bin/dobby.mjs precheck         # export, then exit 0 only if bots/ changed or a bot is pending
 ```
+
+`<slug>` is the bot's folder in `~/.orca/bots`, which stays the same when the bot is renamed. In the repo, the folder follows the bot's current name.
 
 Review the diff of `bots/` before committing it. `precheck` is meant for an Orca automation's `--precheck`, so the run wakes only when there is work.
 

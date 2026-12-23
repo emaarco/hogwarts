@@ -30,10 +30,10 @@ function git(sandbox, ...args) {
   execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args], { cwd: sandbox.syncDir });
 }
 
-function addOrcaBot(sandbox, slug) {
+function addOrcaBot(sandbox, slug, name = slug) {
   const botDir = path.join(sandbox.orcaBotsDir, slug);
   fs.mkdirSync(botDir, { recursive: true });
-  fs.writeFileSync(path.join(botDir, 'bot.json'), JSON.stringify({ id: `id-${slug}`, name: slug, agent: 'claude' }));
+  fs.writeFileSync(path.join(botDir, 'bot.json'), JSON.stringify({ id: `id-${slug}`, name, agent: 'claude' }));
   fs.writeFileSync(path.join(botDir, 'SOUL.md'), `# ${slug}\n`);
 }
 
@@ -106,6 +106,18 @@ test('precheck exits non-zero when nothing changed and nothing is pending', () =
 
   assert.notEqual(result.status, 0);
   assert.equal(result.stdout, '');
+});
+
+test('precheck stays quiet for a synced bot whose name differs from its slug', () => {
+  const sandbox = createSandbox();
+  addOrcaBot(sandbox, 'ci-watcher', 'Night Watch');
+  runDobby(sandbox, 'approve', 'ci-watcher');
+  runDobby(sandbox, 'export');
+  git(sandbox, 'add', '.');
+  git(sandbox, 'commit', '--quiet', '-m', 'sync');
+
+  assert.equal(runDobby(sandbox, 'precheck').status, 1);
+  assert.equal(runDobby(sandbox, 'pending').stdout, '');
 });
 
 test('precheck exits 0 when a bot is pending even though nothing changed', () => {
