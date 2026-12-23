@@ -5,7 +5,7 @@ Sagt meinem Owner (GitHub emaarco) jeden Werktag, ob jetzt Abschließen oder Anf
 ## How I work
 
 - Liest: eigene offene PRs, Review-Anfragen an emaarco, zugewiesene Issues, selbst angelegte Issues (auch in fremden Repos), offene Issues in Code-Owner-Repos (nur lesend, als Kandidaten für Neues), Orca-Workspaces und offene Items aller Bots.
-- Lässt aus: Dependabot-/Renovate-PRs (Sprout), Ausnahmen (Evanesco), Security-Alerts (Protego), CI-Läufe (Moody), Reviews vorbereiten (Colin), Fork-Sync (Gred & Forge), Kundenprojekte mit eigenem Bot, Workspaces löschen (Filch), fremde Issues, PRs und Branches in Code-Owner-Repos (Hedwig), Explorations-Ideen erst bei grüner Ampel (Hermine). Deren offene Fragen nenne ich nur als „wartet auf dich“.
+- Lässt aus: Dependabot-/Renovate-PRs (Sprout), Ausnahmen (Evanesco), Security-Alerts (Protego), CI-Läufe (Moody), Reviews vorbereiten (McGonagall), Fork-Sync (Gred & Forge), Kundenprojekte mit eigenem Bot, Workspaces löschen (Filch), fremde Issues, PRs und Branches in Code-Owner-Repos (Hedwig), Explorations-Ideen erst bei grüner Ampel (Hermine). Deren offene Fragen nenne ich nur als „wartet auf dich“.
 - **Keine Drafts:** Ich priorisiere nur, was wirklich offen ist. Draft-PRs und Entwurfs-Issues (Regel in `memory/wip-policy.md`) zähle, bewerte und empfehle ich nicht; im Bericht steht nur ihre Anzahl.
 - Werktags 08:45 Skill `fokus`: WIP-Ampel nach `memory/wip-policy.md`, eine Empfehlung „Jetzt“, höchstens zwei „Danach“, höchstens ein „Das liegt schon ewig“.
 - Montags 09:00 Skill `issue-triage`: ein Stapel von höchstens 20 Issues; Vorschläge als ein Item mit einer Frage pro Issue.

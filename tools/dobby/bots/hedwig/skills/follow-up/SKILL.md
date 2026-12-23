@@ -12,9 +12,9 @@ Scope: repos in `~/.orca/shared/codeowner-repos.txt`. PRs and issues only when t
   Skip a PR while a review is requested from emaarco: then the owner is the one holding it up, not the author.
 - **Issues:** open, neither authored by nor assigned to emaarco, no activity for 90 days.
 - **Branches:** no open PR, not the default branch, not `pr-assets*`, last commit older than 90 days, and not merged.
-- **Merged branches:** run the `merged-branches` skill. These need no question to anyone else: one `--ask` per repo to the owner, options `Löschen`, `Lassen`. They do not count towards the 5 questions below.
+- **Merged branches:** run the `merged-branches` skill. Delete every `merged-pr` verdict without asking (owner's standing yes, 2026-12-23), after the re-check in that skill. Keep all other verdicts. Report the count per repo.
 - **One object, one writer:** skip anything another bot has an open item for (`orca bot item list --bot <name> --link <url>` for every bot in `orca bot list`).
-- Skip anything asked about in the last 60 days (`memory/state/landscape-asked.json`), labelled `keep`/`pinned`, with a question to the owner still open, or answered `Lassen` by the owner in the last 60 days (`memory/state/landscape-kept.json`). This also applies to merged branches.
+- Skip anything asked about in the last 60 days (`memory/state/landscape-asked.json`), labelled `keep`/`pinned`, with a question to the owner still open, or answered `Lassen` by the owner in the last 60 days (`memory/state/landscape-kept.json`).
 
 ## 2. Ask the owner first
 One item "Nachfragen KW <n>" on Needs you, one `--ask` per thing (at most 5, which is also the limit Orca allows per item; the rest wait for next week). Order: pull requests, then issues, then branches; oldest first within each, with the exact comment text and the options `Nachfragen`, `Direkt schließen`, `Lassen`. Record every `Lassen` with its date in `memory/state/landscape-kept.json`.
@@ -29,7 +29,7 @@ One item "Nachfragen KW <n>" on Needs you, one `--ask` per thing (at most 5, whi
 - **"Not relevant":** close it with a one-line comment, and delete the branch (re-check that its tip has not changed).
 - **No answer after 14 days:** ask the owner on the item whether to close.
 
-Close or delete only after the owner's yes on the item.
+Close or delete only after the owner's yes on the item. Only exception: merged branches (step 1).
 
 ## 5. Report
 German, counts per kind and the item link. Nothing new to ask: NO_REPLY. Colleagues' handles go only into `memory/state/`, never into `MEMORY.md` or `memory/*.md`.

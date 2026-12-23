@@ -8,4 +8,4 @@ Run: `python3 -I skills/merged-branches/merged_branches.py /Users/marco/.orca/sh
 
 Verdicts: `merged-pr` = safe to delete (tip equals merged PR head). Keep `pushed-after-merge` (commits not in main), `error` on `pr-assets*` branches (hold PR-body screenshots), and `contained` branches of other people.
 
-Delete only after the owner approves; before each delete, re-check tip == PR head, then `gh api -X DELETE repos/<repo>/git/refs/heads/<url-encoded branch>`.
+Delete `merged-pr` branches without asking (owner's standing yes, 2026-12-23), never `pr-assets*`. Before each delete, re-check tip == PR head and that no open PR uses the branch, then `gh api -X DELETE repos/<repo>/git/refs/heads/<url-encoded branch>`.

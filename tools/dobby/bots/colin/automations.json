@@ -1,7 +1,7 @@
 [
   {
     "name": "Reviews vorbereiten",
-    "prompt": "Run the review-evidence skill (skills/review-evidence/SKILL.md) end to end.",
+    "prompt": "Run the review-evidence skill (skills/review-evidence/SKILL.md) end to end, then the follow-up-tickets skill (skills/follow-up-tickets/SKILL.md). One report for both; NO_REPLY only if both found nothing.",
     "precheck": null,
     "agent": "claude",
     "runsIn": "chat",

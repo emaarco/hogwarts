@@ -10,7 +10,7 @@ Read only, except your own items and memory.
 ## 1. Collect
 First drop every draft as defined in `memory/wip-policy.md` (draft PRs, draft issues); keep only their number for the report.
 - Own open PRs: `gh search prs --author @me --state open --limit 200 --json url,isDraft,createdAt,updatedAt`. For each: `gh pr view <url> --json baseRefName,reviewDecision,mergeStateStatus,mergeable,statusCheckRollup,isDraft,updatedAt,additions,deletions`. `UNKNOWN` mergeability: ask once more. Pending or skipped checks are not passed.
-- Review requests: `gh search prs --review-requested @me --state open --json url,author,createdAt,isDraft`; drop drafts and authors `app/dependabot`, `app/renovate`, `dependabot[bot]`, `renovate[bot]` and every other login ending in `[bot]` (release PRs). Mark reviews Colin has already prepared.
+- Review requests: `gh search prs --review-requested @me --state open --json url,author,createdAt,isDraft`; drop drafts and authors `app/dependabot`, `app/renovate`, `dependabot[bot]`, `renovate[bot]` and every other login ending in `[bot]` (release PRs). Mark reviews McGonagall has already prepared.
 - Assigned issues: `gh search issues --assignee @me --state open --json url,title,createdAt,updatedAt,labels`.
 - Only when the light is green: open issues in the repos of `~/.orca/shared/codeowner-repos.txt` (`gh search issues --repo <r> --state open`), read only, as candidates for something new. Skip issues assigned to someone else. Writing on other people's issues belongs to Hedwig.
 - Open items of every bot: `orca bot list`, then `orca bot item list --bot <name> --json` per bot; keep Needs-you items with their age.
