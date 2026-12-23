@@ -1,4 +1,11 @@
+---
+paths:
+  - "plugins/felix-felicis/**"
+---
+
 # felix-felicis
+
+Paths in this file are relative to `plugins/felix-felicis/` unless they are links.
 
 Claude Code plugin for everyday automation tasks.
 

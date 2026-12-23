@@ -27,6 +27,6 @@
     "typescript": "7.0.2"
   },
   "allowScripts": {
-    "@anthropic-ai/claude-code@2.1.305": true
+    "@anthropic-ai/claude-code@2.1.332": true
   }
 }
