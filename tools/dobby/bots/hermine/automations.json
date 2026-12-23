@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Radar",
+    "prompt": "Run the radar skill (skills/radar/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 14 * * 5",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "Repo-Abgleich",
+    "prompt": "Run the repo-fit skill (skills/repo-fit/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 15 * * 5",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

@@ -1,9 +1,16 @@
 {
   "bots": [
     "ci-failures",
+    "colin",
     "dependency-updates",
     "dobby",
+    "evanesco",
     "forki-nator",
+    "hedwig",
+    "hermine",
+    "lumos",
+    "protego",
+    "reparo",
     "workspace-cleanup"
   ]
 }
