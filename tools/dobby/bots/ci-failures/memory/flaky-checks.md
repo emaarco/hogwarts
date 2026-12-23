@@ -37,3 +37,4 @@
   Stabilisation: apache-maven-3.10.2 wrapper download failed twice (recipes, blueprints java-maven starter). In blueprints, cache ~/.m2/wrapper (and setup-java cache: maven) for java-maven starters, as done in recipes PR #341.
 - 2026-12-21 emaarco/quarkusaurus OpenWiki Pages 50820695743: deploy-pages "Fetching artifact metadata failed" (GitHub API); re-run --failed.
 - 2026-12-22 blueprints Nightly 50960725293 (Bruno cibseven-process-engine-api Java/Maven): Maven Central GET failures; re-run --failed. Same maven-cache suggestion as above applies (Bruno Java/Maven job too).
+- 2026-12-23 blueprints Nightly 51235137414 (frontend-react Playwright zeebe-native): Maven Central GET sarif4k-jvm failed (infra); re-run --failed. Third Maven-Central blip in Nightly since 21.12; PR #324 caches Maven only, not the Gradle deps of frontend-react — suggestion: setup-gradle cache for the Gradle examples too.
