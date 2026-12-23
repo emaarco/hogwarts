@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Reparo</title>
   <defs>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
     <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
@@ -11,7 +10,7 @@
     <clipPath id="lid-clip"><use href="#lid-shape"/></clipPath>
   </defs>
   <rect width="128" height="128" fill="#fadfe6"/>
-  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(9.31 8.57) scale(0.845)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
     <path d="M34,60 C12,52 5,70 11,84 C16,96 28,100 38,96" fill="none" stroke="#17494f" stroke-width="14"/>
     <path d="M34,60 C12,52 5,70 11,84 C16,96 28,100 38,96" fill="none" stroke="#5fb9b7" stroke-width="8"/>
     <g id="spout">

@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Hedwig</title>
   <defs>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
     <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
@@ -7,11 +6,12 @@
     <clipPath id="leftwing-clip"><use href="#leftwing-shape"/></clipPath>
     <path id="rightwing-shape" d="M102,66 C118,78 122,104 114,126 C102,124 92,108 92,90Z"/>
     <clipPath id="rightwing-clip"><use href="#rightwing-shape"/></clipPath>
-    <path id="owl-shape" d="M64,15 C92,15 106,35 105,60 C112,84 110,112 104,136 L24,136 C18,112 16,84 23,60 C22,35 36,15 64,15Z"/>
+    <path id="owl-shape" d="M64,15 C92,15 106,35 105,60 C112,84 112,106 104,121 C97,133 82,138 64,138 C46,138 31,133 24,121 C16,106 16,84 23,60 C22,35 36,15 64,15Z"/>
     <clipPath id="owl-clip"><use href="#owl-shape"/></clipPath>
   </defs>
   <rect width="128" height="128" fill="#b3dbf4"/>
-  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(12.30 0.36) scale(0.803)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#f5b93f" stroke="#8a6637"><ellipse cx="49" cy="138" rx="10" ry="5.5"/><ellipse cx="79" cy="138" rx="10" ry="5.5"/></g>
     <g id="leftwing">
       <use href="#leftwing-shape" transform="translate(.8 1.2)" fill="#66708c" stroke="#66708c"/>
       <use href="#leftwing-shape" fill="#eef1f8"/>

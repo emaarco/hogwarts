@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <title>Lumos</title>
   <defs>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
     <filter id="blush" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="1.2"/></filter>
-    <path id="wand-shape" d="M57,94 L71,94 L74,136 L54,136Z"/>
+    <path id="wand-shape" d="M58,94 L70,94 L72,136 Q72,142 64,142 Q56,142 56,136Z"/>
     <clipPath id="wand-clip"><use href="#wand-shape"/></clipPath>
     <path id="leftarm-shape" d="M34,76 C24,74 16,79 17,86 C22,92 32,90 38,86Z"/>
     <clipPath id="leftarm-clip"><use href="#leftarm-shape"/></clipPath>
@@ -14,8 +13,8 @@
     <filter id="halo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
   </defs>
   <rect width="128" height="128" fill="#a9b9ec"/>
-  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <circle cx="64" cy="66" r="54" fill="#fff4b8" opacity=".75" filter="url(#halo)"/>
+  <g transform="translate(15.11 6.23) scale(0.764)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="64" cy="66" r="46" fill="#fff4b8" opacity=".75" filter="url(#halo)"/>
     <g fill="none" stroke="#fffbe2" stroke-width="4"><path d="M15,66 L7,66 M121,66 L113,66 M26,32 L20,26 M102,32 L108,26 M27,98 L21,104 M101,98 L107,104"/></g>
     <g id="wand">
       <use href="#wand-shape" transform="translate(.8 1.2)" fill="#452a1e" stroke="#452a1e"/>
