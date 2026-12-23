@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Ausnahmen: Exit-Bedingungen",
+    "prompt": "Run the exception-exits skill (skills/exception-exits/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 9 * * *",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "Ausnahmen: Vollscan",
+    "prompt": "Run the dependency-exceptions skill (skills/dependency-exceptions/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 8 1 * *",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

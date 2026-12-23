@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Security-Report",
+    "prompt": "Run the security-report skill (skills/security-report/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 8 * * *",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

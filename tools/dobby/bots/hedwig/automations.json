@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Nachfragen",
+    "prompt": "Run the follow-up skill (skills/follow-up/SKILL.md) end to end.",
+    "precheck": null,
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 10 * * 2",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

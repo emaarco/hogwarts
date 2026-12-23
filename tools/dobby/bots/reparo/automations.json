@@ -1,0 +1,18 @@
+[
+  {
+    "name": "PR-Queue",
+    "prompt": "Run the pr-queue skill (skills/pr-queue/SKILL.md) end to end.",
+    "precheck": {
+      "command": "orca bot item list --bot Reparo --json | grep -q '\"number\"'",
+      "timeoutSeconds": 60
+    },
+    "agent": "claude",
+    "runsIn": "chat",
+    "resultsTo": "chat",
+    "rrule": "0 13 * * 1-5",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  }
+]

@@ -3,7 +3,7 @@
 # Output: PERSISTENT <repo> <workflow> fails=<n> branches=<a,b> last_green=<date|never> <url>
 # Dedupe: memory/persistent-reported.txt holds "<repo>|<workflow>"; a workflow going green again is removed.
 cd "${0:A:h}/memory"; touch persistent-reported.txt
-repos="$(cat codeowner-repos.txt) $(gh repo list emaarco -L 200 --no-archived --json nameWithOwner -q '.[].nameWithOwner')"
+repos="$(cat ~/.orca/shared/codeowner-repos.txt) $(gh repo list emaarco -L 200 --no-archived --json nameWithOwner -q '.[].nameWithOwner')"
 for r in ${=repos}; do
   gh run list -R $r -L 100 --status completed --json workflowName,conclusion,headBranch,createdAt,url \
     -q "group_by(.workflowName)[]|map(select(.conclusion!=\"skipped\" and .conclusion!=\"cancelled\"))|select(length>0)|sort_by(.createdAt)|reverse|
