@@ -20,7 +20,7 @@ jobs:
           jq --version
 
       - name: Validate the marketplace and every plugin
-        uses: Miragon/actions/validate-plugins@55d8928074c014e92dc1446023b7e00a6da3e7e5 # v1.1.0
+        uses: Miragon/actions/validate-plugins@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
 
       - name: Check marketplace plugin sources resolve
         run: |
@@ -29,6 +29,14 @@ jobs:
             test -f "$src/.claude-plugin/plugin.json" || (echo "$src missing plugin.json" && exit 1)
             echo "$src: source OK"
           done
+
+      - name: Validate every skill of the plugins
+        uses: Miragon/actions/validate-skills@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
+        if: ${{ !cancelled() }}
+        with:
+          paths: plugins
+          rules: |
+            reference-length: error
 
   validate-revelio:
     runs-on: ubuntu-latest
@@ -61,28 +69,6 @@ jobs:
       - name: Validate JSON files
         run: |
           python3 -c "import json,sys; json.load(open('.claude-plugin/plugin.json'))" && echo "plugin.json: OK"
-
-  validate-sorting-hat:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: tools/sorting-hat
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests
-        run: npm test
-
-      - name: Validate every plugin and its skills
-        run: npm run validate
 
   validate-imperio:
     runs-on: ubuntu-latest
