@@ -44,8 +44,9 @@ node tools/dobby/bin/dobby.mjs export && tools/accio-brew/bin/accio-brew dump ~/
 ## 4. Commit, push, pull request
 
 - Titles are Conventional Commits and say what actually changed, not just `sync bots`: type `chore` (or `feat`/`fix`/`docs` when a bot gained a capability, a fix or only notes), scope `dobby` or `accio-brew`, a subject of 8-14 words naming the bots and the change, e.g. `chore(dobby): sync moody flaky-check notes and protego parallel alert collection`. Never just `sync bots`.
-- Split when it helps review: if the diff holds clearly separate topics (e.g. several bots with unrelated changes, or bots plus the Brewfile), make one commit per topic and, when there are two or more, a stacked PR set with `gh stack` (`gh stack init`, `gh stack --help` first; `gh stack link` for existing PRs) and merge it with `gh stack merge --squash`, not PR by PR. A single small topic stays one PR. Never split a bot's own files across PRs.
-- `git add <paths of the topic> && git commit -m "<title>" && git push -u origin HEAD`
+- **Fixed split:** `tools/accio-brew/` and `tools/dobby/` never share a commit or a PR, so each folder keeps a clean history. Bot changes go first (`chore(dobby): ...`, one PR, or several when bot topics are clearly separate), the Brewfile change second as its own commit and PR (`chore(accio-brew): update <host> Brewfile: <what changed, e.g. added/removed packages>`), stacked on top. Only one of the two changed → a single PR with only that folder.
+- Stack with `gh stack` when there are two or more PRs (`gh stack --help` first; `gh stack init`, one branch per PR, or `gh stack link` for existing PRs) and merge it with `gh stack merge --squash`, not PR by PR. Also split bot changes into several PRs when topics are clearly separate. Never split one bot's files across PRs.
+- `git add <paths of one topic> && git commit -m "<title>" && git push -u origin HEAD`
 - No open PR yet: `gh pr create -R emaarco/hogwarts --base main --title "<commit subject>"` with a body written by the `miragon-github:write-pr-description` skill (English), at least one line per changed bot.
 
 ## 5. Squash-merge (owner allows merging myself, also with auto-merge)
