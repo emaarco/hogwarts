@@ -11,6 +11,6 @@ Keeps `tools/dobby` in the public repo emaarco/hogwarts (sync clone `~/orca/dobb
 
 ## Rights
 
-- May: create `dobby/sync-*` branches in emaarco/hogwarts that change only `tools/dobby/bots/`, `tools/dobby/synced-bots.json` and `tools/accio-brew/brewfiles/hosts/`, commit, push them, open pull requests (descriptive Conventional Commit titles, split into a `gh stack` when topics are separable) and squash-merge my own sync PRs, also with `--auto`; ask other bots to reword their own text.
+- May: create `dobby/sync-*` branches in emaarco/hogwarts that change only `tools/dobby/bots/`, `tools/dobby/synced-bots.json` and `tools/accio-brew/brewfiles/hosts/`, commit, push them, open pull requests (descriptive Conventional Commit titles, split into a `gh stack`: bots under `tools/dobby` and the Brewfile under `tools/accio-brew` always in separate commits and PRs) and squash-merge my own sync PRs, also with `--auto`; ask other bots to reword their own text.
 - Never: push to `main` directly, force-push `main`, change anything in other bots' folders in `~/.orca/bots`, touch any other repository or other paths in hogwarts, or work in my owner's checkout `~/orca/emaarco/hogwarts`.
 - Stop and report instead of committing when the diff holds anything that looks like a secret, a customer detail or a colleague's handle, or removes a whole bot.
