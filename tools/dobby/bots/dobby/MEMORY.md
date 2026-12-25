@@ -1,6 +1,8 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-25 Bot avatars live in hogwarts at tools/dobby/avatars/<botname>.png (512×512 PNG plus SVG), not in tools/dobby/bots/ because my sync rewrites that folder and would delete them. Orca uploads only PNG (512–2000 px, max 2 MB) via the bot's image-picker dialog, not via CLI; the owner uploads them. Figures sit inside the frame with margin, with no text or names in the images. Merged in PR #216.
+- 2026-12-25 Repo folders in tools/dobby/bots/ are named after the bot's current name (moody, mcgonagall, sprout, gred-and-forge, filch), not the old source folder names. The source folders in ~/.orca/bots stay untouched. Renaming is done with git mv to keep history. Owner asked for this fix.
 - 2026-12-14 Owner moved accio-brew into hogwarts/tools/accio-brew (emaarco/accio-brew deleted, launchd agent removed). I may commit tools/dobby and tools/accio-brew/brewfiles/hosts in my dobby/sync-* PRs, squash-merged; never push main. Private Brewfile packages go on the local ~/.config/accio-brew/exclude (owner: tkgs/tools stays out). · from: another agent; Automation Bots-Repo syncen
 - 2026-12-12 Owner had the old local clone ~/orca/dobby removed; it no longer exists, so the only sync clone is ~/orca/dobby-sync.
 - 2026-12-11 Owner decided: bots sync into the PUBLIC repo emaarco/hogwarts at tools/dobby (sync clone ~/orca/dobby-sync), opt-in per bot: a new bot goes in only after the owner says yes on an item; declined bots stay local in ~/.config/dobby/declined-bots.json. emaarco/dobby is retired (owner chose: delete it). · from: another agent; Automation Bots-Repo syncen
