@@ -7,7 +7,7 @@ This repository is a Claude Code **marketplace** that hosts multiple plugins, pl
 - `.claude-plugin/marketplace.json` — registers every plugin in `plugins/`
 - `plugins/<name>/` — one self-contained plugin per folder, each with its own `.claude-plugin/plugin.json`, `hooks/` and `skills/`; everything in it ships to users
 - `.claude/rules/<name>.md` — contributor notes of one plugin, loaded by Claude Code when it works on files in `plugins/<name>/`
-- `tools/<name>/` — one self-contained npm package per folder with a CLI, syncing config into `~/.claude`, syncing the Orca bots into this repo (`dobby`), recording each Mac's Homebrew packages (`accio-brew`) or dev tooling for this repo (e.g. `sorting-hat` validates every plugin and its skills); not registered in the marketplace
+- `tools/<name>/` — one self-contained npm package per folder with a CLI, syncing config into `~/.claude`, syncing the Orca bots into this repo (`dobby`) or recording each Mac's Homebrew packages (`accio-brew`); not registered in the marketplace
 - `.github/workflows/validate-plugins.yml` — single CI pipeline that validates the marketplace, each plugin and each tool
 
 When working on a specific plugin, read its `.claude/rules/<name>.md`, for a tool its `AGENTS.md`, for context (architecture, conventions, scope boundaries).

@@ -32,10 +32,6 @@ The architecture and conventions of a plugin are in `.claude/rules/<name>.md`, t
 
 ## 🎩 Validation
 
-The [Sorting Hat](tools/sorting-hat/) runs `claude plugin validate --strict` on every plugin and checks each skill against this repo's house rules. CI runs it on every push; run it locally with Node 24 or later:
+CI runs two actions of [Miragon/actions](https://miragon.github.io/actions/) on every pull request: `validate-plugins` runs `claude plugin validate --strict` on the marketplace and every plugin, and `validate-skills` checks the layout, frontmatter and length of each skill in `plugins/`.
 
-```bash
-cd tools/sorting-hat
-npm ci
-npm run validate
-```
+To check a plugin before you push, run `claude plugin validate --strict plugins/<name>`.
