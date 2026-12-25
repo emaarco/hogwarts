@@ -43,15 +43,16 @@ node tools/dobby/bin/dobby.mjs export && tools/accio-brew/bin/accio-brew dump ~/
 
 ## 4. Commit, push, pull request
 
-- One Conventional Commit with type `chore` and scope `dobby`, e.g. `chore(dobby): sync ci-failures flaky-check notes`; several bots → `chore(dobby): sync bots`.
-- `git add tools/dobby tools/accio-brew/brewfiles/hosts && git commit -m "<message>" && git push -u origin HEAD`
-- No open PR yet: `gh pr create -R emaarco/hogwarts --base main --title "<commit subject>" --body "<one line per changed bot: what changed>"`
+- Titles are Conventional Commits and say what actually changed, not just `sync bots`: type `chore` (or `feat`/`fix`/`docs` when a bot gained a capability, a fix or only notes), scope `dobby` or `accio-brew`, a subject of 8-14 words naming the bots and the change, e.g. `chore(dobby): sync moody flaky-check notes and protego parallel alert collection`. Never just `sync bots`.
+- Split when it helps review: if the diff holds clearly separate topics (e.g. several bots with unrelated changes, or bots plus the Brewfile), make one commit per topic and, when there are two or more, a stacked PR set with `gh stack` (`gh stack init`, `gh stack --help` first; `gh stack link` for existing PRs) and merge it with `gh stack merge --squash`, not PR by PR. A single small topic stays one PR. Never split a bot's own files across PRs.
+- `git add <paths of the topic> && git commit -m "<title>" && git push -u origin HEAD`
+- No open PR yet: `gh pr create -R emaarco/hogwarts --base main --title "<commit subject>"` with a body written by the `miragon-github:write-pr-description` skill (English), at least one line per changed bot.
 
-## 5. Squash-merge
+## 5. Squash-merge (owner allows merging myself, also with auto-merge)
 
-Wait for the checks (`gh pr checks <number> -R emaarco/hogwarts --watch`), then `gh pr merge <number> -R emaarco/hogwarts --squash --delete-branch`.
+Wait for the checks (`gh pr checks <number> -R emaarco/hogwarts --watch`), then `gh pr merge <number> -R emaarco/hogwarts --squash --delete-branch`. If it says the base branch policy blocks it because checks have not appeared yet, retry the same command with `--auto` (merges once checks pass). Never use `--admin`.
 
-If the merge is blocked (rules, checks, review), leave the PR open and report it with the reason; the next run continues on its branch.
+If it is still blocked (rules, review), leave the PR open and report the reason; the next run continues on its branch.
 
 ## 6. Back to main
 
