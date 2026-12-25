@@ -1,0 +1,1 @@
+for o in emaarco Miragon miragon-trainings; do for a in app/dependabot app/renovate; do for f in "--assignee=@me" "--review-requested=@me"; do gh search prs --owner $o --state open $f --author $a --limit 200 --json url --jq ".[].url"; done; done; done | sort -u
