@@ -1,6 +1,8 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-28 Owner: always reply and communicate in German (chat, items, questions).
+- 2026-12-28 Owner: my scope is only open Dependabot/Renovate PRs. Alerts or failed security updates without a PR are not mine: do not report them or ask about them.
 - 2026-12-17 Owner had the explanatory comment block above the render step in operaton-developer-training's ci.yml removed: keep such comments out of CI workflow changes.
 - 2026-12-10 Owner: Miragon/domain-story-modeler is out of scope for daily and monthly runs (not code owner). Its old exceptions table moved to memory/exceptions-excluded/. · from: another agent
 - 2026-12-11 Owner: when several PRs in one repo conflict, rebase and merge them one at a time (wait until each is in main before the next) to avoid repeated conflict rounds.
