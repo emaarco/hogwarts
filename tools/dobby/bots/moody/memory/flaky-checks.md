@@ -41,3 +41,7 @@
 - 2026-12-23 talks Deck CI 51349134504 (main, public/beyond-the-chat): window-size-independent slide 2, 2.3px y-shift, run before green, CI-only commit -> flaky (render timing); re-run --failed.
 - 2026-12-25 hogwarts Release 51406553812: release-please GraphQL "Something went wrong while executing your query" (GitHub API, infra); re-run --failed.
 - 2026-12-25 blueprints Nightly 51498032545 (24.12): PIT "Tests failing without mutation" CheckstyleRulesFireTest in 5 java-maven examples; next Nightly 25.12 green -> flaky, not re-run. Watch: if it recurs, PIT runs the test in a different working dir/classpath than surefire (fixture lookup).
+- 2026-12-28 talks Deck CI 52224211721: window-size-independent rule, 8 slides of beyond-the-chat (icons 0x0 at 1920x1200), same sha 29db4cd green on 25.12. Second time; re-run --failed. Stabilisation question already with owner.
+- 2026-12-28 blueprints Nightly 52048967090 (27.12): PIT "Tests failing without mutation" in common-architecture-tests, 5 java-maven examples, again green 28.12. Second time (24.12) → stabilisation as CI fix.
+- 2026-12-28 bpmn-cli nightly 51883557099 (26.12) fuzz metricsMismatch/addedMismatch seed no-room-no-branch-s245433343; same sha green 27./28.12. Random-seed fuzz find, no re-run.
+- 2026-12-28 bpmn-to-code Mutation Testing 36515475566 is from 29.09, main green since; stale.
