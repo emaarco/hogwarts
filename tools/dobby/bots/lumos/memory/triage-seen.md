@@ -18,3 +18,23 @@
 2026-12-23 https://github.com/Miragon/github-governance/issues/8 Klein
 2026-12-23 https://github.com/emaarco/slidev-addon-diagram-js/issues/23 Sonst
 2026-12-23 https://github.com/Miragon/miragon-io-website/issues/13 Teilweise
+2026-12-28 https://github.com/Miragon/diagit/issues/353 Erledigt
+2026-12-28 https://github.com/Miragon/github-governance/issues/8 Klein
+2026-12-28 https://github.com/Miragon/miranum-ai/issues/24 Sonst
+2026-12-28 https://github.com/emaarco/emaarco/issues/1 Sonst
+2026-12-28 https://github.com/Miragon/miranum-skills/issues/2 Sonst
+2026-12-28 https://github.com/emaarco/easy-zeebe/issues/37 Sonst (Repo archiviert)
+2026-12-28 https://github.com/emaarco/easy-zeebe/issues/34 Sonst (Repo archiviert)
+2026-12-28 https://github.com/emaarco/easy-zeebe/issues/33 Sonst (Repo archiviert)
+2026-12-28 https://github.com/emaarco/easy-zeebe/issues/27 Sonst (Repo archiviert)
+2026-12-28 https://github.com/emaarco/easy-zeebe/issues/102 Sonst (Repo archiviert)
+2026-12-28 https://github.com/bpm-crafters/.github/issues/9 Erledigt
+2026-12-28 https://github.com/Miragon/bpmn-to-code/issues/187 Sonst
+2026-12-28 https://github.com/Miragon/brand-toolbox/issues/179 Erledigt
+2026-12-28 https://github.com/Miragon/brand-toolbox/issues/4 Sonst
+2026-12-28 https://github.com/emaarco/sonorus/issues/36 Sonst
+2026-12-28 https://github.com/miragon-trainings/cibseven-developer-training-exercises/issues/97 Sonst
+2026-12-28 https://github.com/Miragon/miragon-ai-example/issues/21 Sonst (Repo archiviert)
+2026-12-28 https://github.com/Miragon/miragon-ai-example/issues/19 Sonst (Repo archiviert)
+2026-12-28 https://github.com/Miragon/miragon-ai-example/issues/20 Sonst (Repo archiviert)
+2026-12-28 https://github.com/Miragon/miragon-ai-example/issues/18 Sonst (Repo archiviert)
