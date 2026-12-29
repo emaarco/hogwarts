@@ -24,7 +24,10 @@ updates:
   # Keep the npm dependencies of the tools up to date.
   - package-ecosystem: "npm"
     directories:
-      - "/tools/*"
+      - "/accio-brew"
+      - "/dobby"
+      - "/imperio"
+      - "/protego-totalum"
     schedule:
       interval: "monthly"
     labels:

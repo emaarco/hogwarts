@@ -1,4 +1,3 @@
 {
-  "plugins/felix-felicis": "5.0.0",
-  "plugins/revelio": "2.0.1"
+  "felix-felicis": "5.0.0"
 }

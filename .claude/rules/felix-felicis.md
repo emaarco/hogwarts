@@ -1,11 +1,11 @@
 ---
 paths:
-  - "plugins/felix-felicis/**"
+  - "felix-felicis/**"
 ---
 
 # felix-felicis
 
-Paths in this file are relative to `plugins/felix-felicis/` unless they are links.
+Paths in this file are relative to `felix-felicis/` unless they are links.
 
 Claude Code plugin for everyday automation tasks.
 
@@ -20,7 +20,7 @@ Skills live in `skills/<skill-name>/SKILL.md`. CI checks them with [`validate-ag
 - **make-me-awesome** — Researches a GitHub repo, picks the best-fit category in an awesome list, and submits it as a PR or issue after you confirm.
 - **medium-publish** — Copies a Markdown blog post to the clipboard as rich text and opens Medium's editor so you paste it with ⌘V (macOS). Images become placeholders.
 - **bpmn-export** — Exports a BPMN file to an image (SVG, PNG, or PDF) using `npx bpmn-to-image`.
-- **portless-dev-setup** — Sets up portless for stable, worktree-aware `.localhost` dev URLs on the JS/TS frontend dev server and wires it into Conductor.
+- **revelio** — Lists what failed in this repo from Claude Code's session transcripts, or groups the recurring failures and suggests a fix per pattern. See [revelio](#revelio).
 
 ### Beta Skills
 
@@ -43,7 +43,7 @@ New and not yet battle-tested on real repos — see [Skill Status](#skill-status
 
 Beta skills that are still an idea being tried out — deliberately absent from `README.md`. See [Skill Status](#skill-status).
 
-- **claude-ci-setup** — Guided setup for running Claude unattended in GitHub Actions: checks the Claude GitHub App, a default-branch-restricted environment and the subscription token, then adds a workflow per use case (first: repairing red Dependabot PRs).
+None at the moment.
 
 ## sonorus
 
@@ -60,6 +60,14 @@ Beta skills that are still an idea being tried out — deliberately absent from 
 - `skills/sonorus/assets/example/` — a reference run of phases 1 and 2 with invented content (the repo is public), linked from `prototype.md` and `README.md`. When `steps.js`, `player.html` or `gallery.html` change, copy them into its `prototype/` too (`gallery.html` as `index.html`).
 
 Rules: user-invocable only (`disable-model-invocation: true`); the assets are plain HTML and JavaScript, served with `python3 -m http.server` and screenshotted with Playwright through `npx`; template-agnostic, so phase 3 reads the template's own docs, authoring skill and validator and no template's layouts are copied in; no image generation or other external service for pictures, since talks may be internal.
+
+## revelio
+
+`/revelio [patterns]` → `skills/revelio/scripts/read-failures.mjs` → one normalized JSON record per failure on stdout → the skill renders them as a table or groups them into patterns.
+
+The script streams every transcript of the project (`~/.claude/projects/<encoded project root>/<session>.jsonl`, subagents included), keeps only `user`/`assistant` entries, pairs each failing `tool_result` with its `tool_use`, and classifies it by `toolDenialKind`, falling back to the message text. Tests sit beside it: `node --test skills/revelio/scripts/*.test.mjs` (Node 20+).
+
+Rules: user-invocable only (`disable-model-invocation: true`); no runtime dependencies; read defensively, because the transcript format is not a documented API: skip what you don't understand, never throw on it; read-only, transcripts are never written, moved or deleted; no redaction, `input` and `error` are shown as recorded, truncated; no dashboard and no cross-machine or team view.
 
 ## Skill Status
 

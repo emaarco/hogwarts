@@ -8,14 +8,9 @@
   },
   "plugins": [
     {
-      "name": "revelio",
-      "source": "./plugins/revelio",
-      "description": "Reveals failed tool calls, rejections, and API errors from Claude Code's session transcripts."
-    },
-    {
       "name": "felix-felicis",
-      "source": "./plugins/felix-felicis",
-      "description": "Liquid luck for running a repo — audits, releases, dependency updates, talks and everyday chores."
+      "source": "./felix-felicis",
+      "description": "Liquid luck for running a repo — audits, releases, dependency updates, failed tool calls, talks and everyday chores."
     }
   ]
 }

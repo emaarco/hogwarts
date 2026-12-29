@@ -37,35 +37,15 @@ jobs:
         uses: Miragon/actions/validate-agent-skills@8db3225f943f899fcbb06047122f94fea02f5ad0 # v1.3.0
         if: ${{ !cancelled() }}
         with:
-          paths: plugins
+          paths: felix-felicis
           rules: |
             reference-length: error
-
-  validate-revelio:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: plugins/revelio
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Validate JSON files
-        run: |
-          node -e "JSON.parse(require('fs').readFileSync('.claude-plugin/plugin.json','utf8'))"
-
-      - name: Run tests
-        run: node --test scripts/*.test.mjs
 
   validate-felix-felicis:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: plugins/felix-felicis
+        working-directory: felix-felicis
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -73,11 +53,19 @@ jobs:
         run: |
           python3 -c "import json,sys; json.load(open('.claude-plugin/plugin.json'))" && echo "plugin.json: OK"
 
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Run tests
+        run: node --test skills/revelio/scripts/*.test.mjs
+
   validate-imperio:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/imperio
+        working-directory: imperio
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -93,7 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/protego-totalum
+        working-directory: protego-totalum
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -115,7 +103,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/dobby
+        working-directory: dobby
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -134,7 +122,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: tools/accio-brew
+        working-directory: accio-brew
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
