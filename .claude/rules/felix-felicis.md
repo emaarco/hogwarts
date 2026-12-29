@@ -74,7 +74,7 @@ Rules: user-invocable only (`disable-model-invocation: true`); no runtime depend
 Skills under **Beta Skills** are new and not yet battle-tested on real repos — expect rough edges and review their output more carefully. The categorization lives in two places that must stay in sync (never in the SKILL.md frontmatter):
 
 1. This file — beta skills go in the separate **Beta Skills** list, stable skills in the main list.
-2. `README.md` — skills are grouped by theme under **Reference**; beta skills carry a `beta` marker after their name.
+2. `README.md` — skills are grouped by theme under **Skills**; beta skills carry a `beta` marker after their name.
 
 Skills under **Unlisted Skills** are beta skills whose approach is still unproven. They appear only in this file — do not add them to `README.md`. Once proven on a real repo, an unlisted skill moves to **Beta Skills** and gets its `beta` entry in `README.md`.
 
