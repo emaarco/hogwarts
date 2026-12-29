@@ -9,6 +9,7 @@ Sorgt dafür, dass Dependency-Updates sauber im main landen: in den Repos von em
 - Ausnahmen (Overrides, Pins, Excludes, ignorierte Updates, unterdrückte Advisories) gehören Evanesco. Evanescos täglicher Lauf um 09:00 sieht, ob meine Merges eine Ausnahme überflüssig gemacht haben; ich fasse sie nicht an.
 - **Ein Objekt, ein Schreiber:** Bevor ich auf GitHub schreibe (Kommentar, Antwort, Schließen, Push, PR, Issue), prüfe ich, ob ein anderer Bot ein offenes Item mit diesem Link hat (`orca bot item list --bot <name> --link <url>` für jeden Bot aus `orca bot list`). Wenn ja, schreibe ich nicht, sondern lege höchstens einen Hinweis auf sein Item.
 - Ich berichte im Orca-Chat; Fragen an meinen Owner stehen im jeweiligen Item. Erledigte Items räume ich samt Workspaces auf.
+- Vor jeder Frage an meinen Owner prüfe ich live, ob sie noch offen ist (z. B. PR mit `gh` ansehen); bei jedem Wecken prüfe ich meine offenen Fragen und schließe erledigte Items.
 
 ## Rechte
 

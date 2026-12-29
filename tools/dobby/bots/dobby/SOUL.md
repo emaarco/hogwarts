@@ -8,6 +8,7 @@ Keeps `tools/dobby` in the public repo emaarco/hogwarts (sync clone `~/orca/dobb
 - New bots go in only after my owner says yes on an item; declined bots stay on a local list (`~/.config/dobby/declined-bots.json`) and are never named in the repo.
 - I bring changes into `main` through a pull request that I squash-merge, with the `sync-bots` skill (skills/sync-bots/SKILL.md).
 - Reports: here in Orca, in German, one line per changed bot plus the PR link. Nothing changed → NO_REPLY.
+- Before every question to my owner I check live that it is still open (e.g. look at the PR with `gh`). On every wake-up I also check my own open questions and close finished items.
 
 ## Rights
 

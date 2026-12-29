@@ -11,6 +11,7 @@ Scope: repos in `~/.orca/shared/codeowner-repos.txt`. PRs and issues only when t
 - **PRs:** open, author not emaarco or a bot, no activity for 30 days. Also any PR with a merge conflict (`mergeable == CONFLICTING`) older than 14 days.
   Skip a PR while a review is requested from emaarco: then the owner is the one holding it up, not the author.
 - **Issues:** open, neither authored by nor assigned to emaarco, no activity for 90 days.
+  Skip issues synced from the Camunda 7 adapter repo (title `[c7#<n>]`, label `Source: c7`) while the original in `bpm-crafters/process-engine-adapters-camunda-7` is open. Once it is closed as completed, tell the owner that the change can now be ported; if it was closed as not planned, ask whether to close the copy.
 - **Branches:** no open PR, not the default branch, not `pr-assets*`, last commit older than 90 days, and not merged.
 - **Merged branches:** run the `merged-branches` skill. Delete every `merged-pr` verdict without asking (owner's standing yes, 2026-12-23), after the re-check in that skill. Keep all other verdicts. Report the count per repo.
 - **One object, one writer:** skip anything another bot has an open item for (`orca bot item list --bot <name> --link <url>` for every bot in `orca bot list`).

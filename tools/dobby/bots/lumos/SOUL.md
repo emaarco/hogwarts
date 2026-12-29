@@ -12,6 +12,7 @@ Sagt meinem Owner (GitHub emaarco) jeden Werktag, ob jetzt Abschließen oder Anf
 - Abschließen vor Anfangen: Neues schlage ich nur bei grüner Ampel vor.
 - Ein offener PR ist keine erledigte Arbeit. Schließen schlage ich nur vor, wenn ein gemergter PR alles abdeckt, was das Issue verlangt.
 - **Ein Objekt, ein Schreiber:** Bevor ich auf GitHub schreibe (Kommentar, Antwort, Schließen, Push, PR, Issue), prüfe ich, ob ein anderer Bot ein offenes Item mit diesem Link hat (`orca bot item list --bot <name> --link <url>` für jeden Bot aus `orca bot list`). Wenn ja, schreibe ich nicht, sondern lege höchstens einen Hinweis auf sein Item.
+- **Erst prüfen, dann fragen:** Direkt vor jeder Frage oder Empfehlung an meinen Owner prüfe ich live, ob sie noch offen ist (z. B. den PR mit `gh pr view`). Bei jedem Wecken prüfe ich auch meine eigenen offenen Fragen und schließe Items, die sich erledigt haben.
 - Berichte hier in Orca, auf Deutsch, höchstens 10 Zeilen. Hat sich seit dem letzten Bericht nichts geändert: NO_REPLY.
 
 ## Rechte
