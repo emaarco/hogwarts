@@ -1,6 +1,7 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-29 Owner on refactorings (brand-toolbox): classes are the default, functions only where the browser, a framework or a public export needs them; keep stacks small, cut by outcome so no PR rewrites code of an earlier one; one test file per rule with the same name.
 - 2026-12-29 Owner wants check scripts and similar JavaScript built from small classes, not lists of functions; models: daily-prophet scripts/check-posts, process-engine-blueprints scripts/drift, orca-plugins scripts/lib. Put this into worker specs.
 - 2026-12-29 Owner takes care of process-engine-adapters-camunda-8 issues 346 (jackson-module-kotlin) and 347 (check example settings) personally: start no workers for them and do not bring them up again.
 - 2026-12-29 Owner takes care of removing the CIB seven `-4` starters personally (process-engine-adapters-cib-seven issue 210, process-engine-recipes issue 348): start no workers for them.
