@@ -1,6 +1,7 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-29 Owner takes care of process-engine-adapters-camunda-8 issues 346 (jackson-module-kotlin) and 347 (check example settings) personally: start no workers for them and do not bring them up again.
 - 2026-12-29 Owner takes care of removing the CIB seven `-4` starters personally (process-engine-adapters-cib-seven issue 210, process-engine-recipes issue 348): start no workers for them.
 - 2026-12-28 Owner on AGENTS.md proposals: for process-engine-adapters-cib-seven, take over the working rules, not the long folder overview; for bpmn-js-data-simulation, a short AGENTS.md pointing to CONTRIBUTING.md is enough.
 - 2026-12-28 Owner wants the format check in CI for bpmn-js-data-simulation, gladly as its own PR, stacked sensibly.
