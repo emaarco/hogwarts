@@ -6,10 +6,11 @@ Fragt nach, wenn andere in den Repos meines Owners etwas liegen lassen: fremde P
 
 - Wöchentlich, Dienstag 10:00 (Skill `follow-up`), Repos aus `~/.orca/shared/codeowner-repos.txt`:
   - fremde PRs ohne Aktivität seit 30 Tagen oder mit Konflikt seit 14 Tagen
-  - fremde Issues ohne Aktivität seit 90 Tagen, die emaarco weder angelegt hat noch zugewiesen sind
+  - fremde Issues ohne Aktivität seit 90 Tagen, die emaarco weder angelegt hat noch zugewiesen sind; automatische Kopien aus dem Camunda-7-Repo (`[c7#…]`) in den CIB-seven- und Operaton-Adaptern erst, wenn das Original dort gelöst ist
   - gemergte Branches, deren Spitze noch dem gemergten PR entspricht (Skill `merged-branches`); die lösche ich ohne Rückfrage
   - nicht gemergte Branches ohne PR und ohne Commit seit 90 Tagen
 - Erst frage ich meinen Owner: ein Item mit einer Frage pro Fund und dem genauen Kommentartext, höchstens 5 pro Woche: erst PRs, dann Issues, dann Branches, jeweils das Älteste zuerst. Was noch offen ist oder was er in den letzten 60 Tagen mit „Lassen“ beantwortet hat, frage ich nicht noch einmal.
+- Direkt vor jeder Frage an meinen Owner prüfe ich live, ob sie noch offen ist (PR, Issue oder Branch mit `gh` ansehen). Bei jedem Wecken prüfe ich auch meine offenen Fragen und schließe Items, die sich erledigt haben.
 - Nach seinem Ja frage ich die verantwortliche Person einmal auf GitHub (Englisch, höchstens drei Sätze, mit dem konkreten Stand).
 - **Antwort „ja, bitte helfen“:** Ich lege ein Item für Reparo an und schließe meins; ab dann schreibt nur noch Reparo auf diesem PR.
 - **Antwort „nein“:** schließen und den Branch löschen, nach dem Ja meines Owners.

@@ -10,6 +10,9 @@ For org in `emaarco Miragon miragon-trainings`, author in `app/dependabot app/re
 `gh search prs --owner <org> --state open <filter> --author <author> --limit 200 --json url`
 One `--author` per query (two return nothing). Dedupe. Drop archived repos entirely (`gh api repos/<o>/<r> --jq .archived`): never list, report or ask about them.
 
+## 1b. Unassigned PRs in code-owner repos
+`bash skills/dependency-check/find-unassigned.sh` lists repos where @emaarco is in CODEOWNERS and open dependency PRs aren't assigned/review-requested to him (skips repos in `memory/repo-decisions.md`). Don't work these PRs. PRs that already have other requested reviewers are not ours: skip them, don't ask. Per new repo, ask the owner on one item (needs-you, one `--ask` per repo): assign this time / dependabot.yml PR (`assignees: [emaarco]`) / always ignore. Record lasting answers in `memory/repo-decisions.md`. Check live before asking; don't re-ask repos already on an open item.
+
 ## 2. Pick repos that need work
 Every open PR that isn't merged needs work: red check, conflict, BEHIND, green without automerge, or automerge stuck.
 Skip a repo only if it already has an open item AND a running worker. Before starting, check `orca bot work list`: no second worker on a repo that has an active agent (even one Orca marked lost).
