@@ -7,7 +7,7 @@ flowchart LR
   classDef requested fill:#d4edda,stroke:#28a745
   n_1password["1password"]:::requested
   n_actionlint["actionlint"]:::requested
-  n_anomalyco_tap_opencode["anomalyco/tap/opencode"]:::requested
+  n_anomalyco_tap_opencode_v2["anomalyco/tap/opencode-v2"]:::requested
   n_azure_cli["azure-cli"]:::requested
   n_brotli["brotli"]
   n_bruno["bruno"]:::requested
@@ -139,7 +139,7 @@ flowchart LR
   n_yq["yq"]:::requested
   n_zstd["zstd"]
   n_actionlint --> n_shellcheck
-  n_anomalyco_tap_opencode --> n_ripgrep
+  n_anomalyco_tap_opencode_v2 --> n_ripgrep
   n_azure_cli --> n_python_3_14
   n_cairo --> n_fontconfig
   n_cairo --> n_freetype

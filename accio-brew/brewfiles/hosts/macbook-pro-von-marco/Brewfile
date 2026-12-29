@@ -26,7 +26,7 @@ brew "uv"
 brew "volta"
 brew "worktrunk"
 brew "yq"
-brew "anomalyco/tap/opencode", trusted: true
+brew "anomalyco/tap/opencode-v2", trusted: true
 brew "hashicorp/tap/vault", trusted: true
 brew "miragon/tap/pulse-cli"
 brew "oven-sh/bun/bun", trusted: true
