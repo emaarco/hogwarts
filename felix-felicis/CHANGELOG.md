@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.0.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v5.0.0...felix-felicis-v6.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **felix-felicis:** add revelio and move everything to the repo root ([#234](https://github.com/emaarco/hogwarts/issues/234))
+
+### Features
+
+* **felix-felicis:** add revelio and move everything to the repo root ([#234](https://github.com/emaarco/hogwarts/issues/234)) ([1e6145e](https://github.com/emaarco/hogwarts/commit/1e6145e8427a9bb0a96ae937a0ccb161b79dfee4)), refs [#204](https://github.com/emaarco/hogwarts/issues/204)
+
 ## [5.0.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v4.1.0...felix-felicis-v5.0.0) (2026-12-19)
 
 
