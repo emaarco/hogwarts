@@ -45,3 +45,4 @@
 - 2026-12-28 blueprints Nightly 52048967090 (27.12): PIT "Tests failing without mutation" in common-architecture-tests, 5 java-maven examples, again green 28.12. Second time (24.12) → stabilisation as CI fix.
 - 2026-12-28 bpmn-cli nightly 51883557099 (26.12) fuzz metricsMismatch/addedMismatch seed no-room-no-branch-s245433343; same sha green 27./28.12. Random-seed fuzz find, no re-run.
 - 2026-12-28 bpmn-to-code Mutation Testing 36515475566 is from 29.09, main green since; stale.
+- 2026-12-29 blueprints Nightly 52439412923: Playwright zeebe-native, 01-happy-path click timeout 30s (also 27.12 05-bike-unavailable, PR-326 branch run) → recurring, stabilisation as CI fix. talks 52224211721 failed again after re-run → reported.
