@@ -20,7 +20,7 @@ jobs:
           jq --version
 
       - name: Validate the marketplace and every plugin
-        uses: Miragon/actions/validate-plugins@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
+        uses: Miragon/actions/validate-claude-code-plugins@8db3225f943f899fcbb06047122f94fea02f5ad0 # v1.3.0
 
       - name: Check marketplace plugin sources resolve
         run: |
@@ -31,7 +31,7 @@ jobs:
           done
 
       - name: Validate every skill of the plugins
-        uses: Miragon/actions/validate-skills@7ed43556ba43415ebdcd8c63947b43147b4ab2ec # v1.2.0
+        uses: Miragon/actions/validate-agent-skills@8db3225f943f899fcbb06047122f94fea02f5ad0 # v1.3.0
         if: ${{ !cancelled() }}
         with:
           paths: plugins

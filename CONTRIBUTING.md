@@ -32,6 +32,6 @@ The architecture and conventions of a plugin are in `.claude/rules/<name>.md`, t
 
 ## 🎩 Validation
 
-CI runs two actions of [Miragon/actions](https://miragon.github.io/actions/) on every pull request: `validate-plugins` runs `claude plugin validate --strict` on the marketplace and every plugin, and `validate-skills` checks the layout, frontmatter and length of each skill in `plugins/`.
+CI runs two actions of [Miragon/actions](https://miragon.github.io/actions/) on every pull request: `validate-claude-code-plugins` runs `claude plugin validate --strict` on the marketplace and every plugin, and `validate-agent-skills` checks the layout, frontmatter and length of each skill in `plugins/`.
 
 To check a plugin before you push, run `claude plugin validate --strict plugins/<name>`.

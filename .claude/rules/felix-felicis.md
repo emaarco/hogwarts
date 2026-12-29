@@ -12,7 +12,7 @@ Claude Code plugin for everyday automation tasks.
 ## Architecture
 
 Pure skill-based plugin — no hooks, no build step, no runtime dependencies.
-Skills live in `skills/<skill-name>/SKILL.md`. CI checks them with [`validate-skills`](https://miragon.github.io/actions/validate-skills/getting-started).
+Skills live in `skills/<skill-name>/SKILL.md`. CI checks them with [`validate-agent-skills`](https://miragon.github.io/actions/validate-agent-skills/getting-started).
 
 ## Skills
 
@@ -84,7 +84,7 @@ allowed-tools: AskUserQuestion
 ---
 ```
 
-Everything else in the skill folder goes into one of the standard folders: `scripts/` for code, `references/` for Markdown docs loaded on demand, `assets/` for templates and data, `evals/` for evals. Neither `SKILL.md` nor a file in `references/` may exceed 500 lines. `validate-skills` enforces this in CI.
+Everything else in the skill folder goes into one of the standard folders: `scripts/` for code, `references/` for Markdown docs loaded on demand, `assets/` for templates and data, `evals/` for evals. Neither `SKILL.md` nor a file in `references/` may exceed 500 lines. `validate-agent-skills` enforces this in CI.
 
 ## Scope Boundaries
 
