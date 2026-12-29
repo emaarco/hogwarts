@@ -92,6 +92,6 @@ Shipped patterns live in [`hooks/patronum.json`](./hooks/patronum.json) and are 
 
 The old plugin is gone and needs a manual clean-up: see [Migrating from agento-patronum](docs/migrating-from-agento-patronum.md).
 
-## 🦉 Feedback
+## 🦉 Send an owl
 
 Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).

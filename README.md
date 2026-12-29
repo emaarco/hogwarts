@@ -30,7 +30,7 @@ Install the plugin inside Claude Code, then try `/maturity-analysis` to see what
 
 Protego Totalum and Imperio run from a clone; their READMEs show how.
 
-## 🦉 Feedback
+## 🦉 Send an owl
 
 Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 

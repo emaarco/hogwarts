@@ -54,6 +54,6 @@ More skills for pinning dependencies, Dependabot, auto-merge and PR descriptions
 
 Revelio is now part of this plugin. Remove the old one with `/plugin uninstall revelio@emaarco`.
 
-## 🦉 Feedback
+## 🦉 Send an owl
 
 Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).

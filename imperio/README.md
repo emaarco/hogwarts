@@ -48,6 +48,6 @@ Needs Node 20+.
 - **No enforcement.** A rule in context is guidance, not a check. Use a linter for that.
 - **No project rules.** Imperio only writes to the user-level folder. Rules that belong to one repo go into that repo's `.claude/rules/`.
 
-## 🦉 Feedback
+## 🦉 Send an owl
 
 Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).

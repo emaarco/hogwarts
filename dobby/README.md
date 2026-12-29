@@ -49,6 +49,6 @@ Review the diff of `bots/` before committing it. `precheck` is meant for an Orca
 - **No install.** Bringing the bots onto another computer is not built yet.
 - **No secret scanning.** Read the diff before committing.
 
-## 🦉 Feedback
+## 🦉 Send an owl
 
 Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).

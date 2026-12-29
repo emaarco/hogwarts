@@ -40,6 +40,6 @@ git clone https://github.com/emaarco/hogwarts.git ~/hogwarts
 
 → [Troubleshooting](./docs/troubleshooting.md)
 
-## 🦉 Feedback
+## 🦉 Send an owl
 
 Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).
