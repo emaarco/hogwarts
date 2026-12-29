@@ -1,16 +1,17 @@
 name: Refactor proposal
 description: Suggest a structural or code-quality improvement
-title: "<plugin>: <short description of the refactor>"
+title: "<plugin or tool>: <short description of the refactor>"
 labels:
   - refactor
 body:
   - type: dropdown
     id: plugin
     attributes:
-      label: Plugin
+      label: Plugin or tool
       options:
+        - felix-felicis
         - protego-totalum
-        - revelio
+        - imperio
         - monorepo-wide (CI, structure, etc.)
     validations:
       required: true

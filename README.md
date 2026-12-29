@@ -3,61 +3,58 @@
 [![CI](https://github.com/emaarco/hogwarts/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/emaarco/hogwarts/actions/workflows/validate-plugins.yml)
 [![License: MIT](https://img.shields.io/github/license/emaarco/hogwarts)](LICENSE)
 
-**See what your agent failed at, keep it away from your secrets, give it a code style, hand off repo chores and build your next talk.**
+> *I solemnly swear that I am up to no good.*
 
-hogwarts is a spellbook for Claude Code: a plugin marketplace plus two scripts that set up your `~/.claude`, each one spell that does one job, so you learn only the ones you need. 🪄
+**This is my school of agentcraft: the spells I cast, the staff that works while I sleep, and the Macs it all runs on.**
 
-## 📖 The spellbook
+Everything here is something I use or try out myself, with Claude Code and a few other enchanted objects. Wander around, peek into the classrooms, and take home whatever you like.
 
-- **🔍 Revelio, the revealing charm (plugin).** [Revelio](plugins/revelio/) lists your agent's failed tool calls, rejections and API errors in a repo and suggests a fix per recurring pattern.
-- **🍀 Felix Felicis, liquid luck (plugin).** [Felix Felicis](plugins/felix-felicis/) audits a repo with `/maturity-analysis`, sets up releases and CI on GitHub, gets failing dependency update PRs green on GitHub and GitLab, and builds a talk with [`/sonorus`](plugins/felix-felicis/skills/sonorus/SKILL.md): storyboard, clickable prototype, then the Slidev deck.
-- **🛡️ Protego Totalum, the camp shield (script).** [Protego Totalum](tools/protego-totalum/) turns on Claude Code's [sandbox](https://code.claude.com/docs/en/sandboxing) in strict mode and blocks Claude's file tools from `.env` files, keys and credentials.
-- **🌀 Imperio, the Imperius Curse (script).** [Imperio](tools/imperio/) installs style rules for Kotlin, TypeScript and `package.json` that Claude loads only when it touches matching files.
-- **🧦 Dobby, the free house-elf (script).** [Dobby](tools/dobby/) keeps the author's Orca bots as code: it mirrors only the approved bots from `~/.orca/bots` into the repo.
-- **🍺 Accio, the summoning charm (script).** [Accio Brew](tools/accio-brew/) records which Homebrew packages each of the author's Macs has and installs one target Brewfile on any of them; packages on a local exclude list never reach the repo.
+## 🗺️ The Marauder's Map
 
-Together: **Protego guards, Revelio reveals, Imperio commands, Felix brings the luck.**
+| Where | What happens there | For you? |
+|---|---|---|
+| 🍀 **[Felix Felicis](felix-felicis/)** | A sip of luck for your repo: Claude Code skills for audits, releases, dependency updates and talks | Yes, as a plugin |
+| 🛡️ **[Protego Totalum](protego-totalum/)** | A shield around the camp: sandboxes Claude Code and keeps it away from `.env` files, keys and credentials | Yes, as a script |
+| 🌀 **[Imperio](imperio/)** | Unforgivable, but tidy: makes Claude follow my code style in Kotlin, TypeScript and `package.json` | Yes, as a script |
+| 🧦 **[Dobby](dobby/)** | The staff room: my Orca bots as code, with their souls, memories and schedules | To look around |
+| 🍺 **[Accio Brew](accio-brew/)** | *Accio, laptop!* What Homebrew has installed on my Macs, and one list to set up the next one | To look around |
 
-## ⚡ Install
+## 🧙 Meet the staff
 
-**Plugins:** inside Claude Code, add the marketplace once (it registers as `emaarco`), then install the plugins you want.
+A dozen bots look after my repos and my Mac. They have opinions, office hours and strict orders about what they may never touch.
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="dobby/avatars/lumos.png" width="90" alt=""><br>**[Lumos](dobby/bots/lumos/)**<br>Names my one next step | <img src="dobby/avatars/mcgonagall.png" width="90" alt=""><br>**[McGonagall](dobby/bots/mcgonagall/)**<br>Tries out PRs before I review them | <img src="dobby/avatars/moody.png" width="90" alt=""><br>**[Moody](dobby/bots/moody/)**<br>Constant vigilance over `main` | <img src="dobby/avatars/hermine.png" width="90" alt=""><br>**[Hermine](dobby/bots/hermine/)**<br>Knows which tests and rules are missing |
+| <img src="dobby/avatars/reparo.png" width="90" alt=""><br>**[Reparo](dobby/bots/reparo/)**<br>Mends my PRs until they can merge | <img src="dobby/avatars/sprout.png" width="90" alt=""><br>**[Sprout](dobby/bots/sprout/)**<br>Tends the dependency updates | <img src="dobby/avatars/evanesco.png" width="90" alt=""><br>**[Evanesco](dobby/bots/evanesco/)**<br>Vanishes old dependency overrides | <img src="dobby/avatars/protego.png" width="90" alt=""><br>**[Protego](dobby/bots/protego/)**<br>Spots security alerts nobody sees |
+| <img src="dobby/avatars/hedwig.png" width="90" alt=""><br>**[Hedwig](dobby/bots/hedwig/)**<br>Sends an owl about forgotten PRs | <img src="dobby/avatars/gred-and-forge.png" width="90" alt=""><br>**[Gred & Forge](dobby/bots/gred-and-forge/)**<br>Keep the forks in sync | <img src="dobby/avatars/filch.png" width="90" alt=""><br>**[Filch](dobby/bots/filch/)**<br>Patrols my Mac for leftover mess | <img src="dobby/avatars/dobby.png" width="90" alt=""><br>**[Dobby](dobby/bots/dobby/)**<br>Brings them all into this repo |
+
+## 🪄 Cast one yourself
+
+**The potion.** Inside Claude Code:
 
 ```text
 /plugin marketplace add emaarco/hogwarts
-/plugin install revelio@emaarco
 /plugin install felix-felicis@emaarco
 ```
 
-**Scripts:** they change user settings, which a plugin cannot, so they run from a clone. They need Node 20 or later; Protego Totalum also needs [jq](https://jqlang.github.io/jq/), plus `bubblewrap` and `socat` on Linux, and does not support native Windows (use WSL2).
+Then try `/maturity-analysis` to see what your repo is missing, or `/revelio` to reveal what your agent quietly failed at.
+
+**The shield and the curse.** Both change your `~/.claude` settings, so they run from a clone, with Node 20 or later. Read [Protego's README](protego-totalum/) first: it needs `jq`, and its strict sandbox blocks every host you haven't allowed.
 
 ```bash
 git clone https://github.com/emaarco/hogwarts.git
 cd hogwarts
-npx ./tools/protego-totalum
-npx ./tools/imperio
+npx ./protego-totalum
+npx ./imperio
 ```
 
-Settings and rules you already have win over the shipped ones; rerun after `git pull` to update. Prefix a command with `CLAUDE_CONFIG_DIR=/tmp/claude-try` to practise on a scratch folder first. In strict mode, each host a repo needs must be allowlisted, as [Protego Totalum's README](tools/protego-totalum/) explains.
+To practise safely, put `CLAUDE_CONFIG_DIR=/tmp/claude-try` in front of a command.
 
-## 🪄 Your first spells
+## 🦉 Send an owl
 
-1. Cast `/revelio` in a repo to see what your agent failed at recently.
-2. Cast `/maturity-analysis` there for a prioritized list of what the repo is missing.
-3. Run Protego Totalum and Imperio, restart Claude Code, and ask it to read a `.env` file: the shield holds.
-
-## 🦉 Help and feedback
-
-- **Details:** each plugin and script has its own README, linked above.
-- **Bugs and ideas:** send an owl, or [open an issue](https://github.com/emaarco/hogwarts/issues/new/choose).
-
-## 🧹 Contributing
-
-Repository layout, adding a plugin or script, and validation are in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## 📜 License
-
-[MIT](LICENSE) © Marco Schäck
+Found a boggart or have an idea? [Open an issue](https://github.com/emaarco/hogwarts/issues/new/choose). To brew along, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-_Mischief managed. Created with ♥ by [Marco Schaeck](https://www.linkedin.com/in/schaeckm)._
+_Mischief managed. [MIT](LICENSE), made with ♥ by [Marco Schaeck](https://www.linkedin.com/in/schaeckm)._

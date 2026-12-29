@@ -1,22 +1,23 @@
 name: Feature request
 description: Propose a new capability or enhancement
-title: "<plugin>: <short description of the feature>"
+title: "<plugin or tool>: <short description of the feature>"
 labels:
   - feature
 body:
   - type: markdown
     attributes:
       value: |
-        Both plugins stay intentionally small. Features that expand scope (new config surface, runtime deps, dashboards) need strong justification.
+        Every plugin and tool stays intentionally small. Features that expand scope (new config surface, runtime deps, dashboards) need strong justification.
 
   - type: dropdown
     id: plugin
     attributes:
-      label: Plugin
+      label: Plugin or tool
       options:
+        - felix-felicis
         - protego-totalum
-        - revelio
-        - new plugin / monorepo-wide
+        - imperio
+        - new plugin or tool / monorepo-wide
     validations:
       required: true
 
@@ -24,7 +25,7 @@ body:
     id: problem
     attributes:
       label: Problem
-      description: What are you trying to do that the plugin doesn't yet support?
+      description: What are you trying to do that the plugin or tool doesn't yet support?
     validations:
       required: true
 

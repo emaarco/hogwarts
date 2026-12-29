@@ -8,20 +8,9 @@
   "draft": false,
   "prerelease": false,
   "packages": {
-    "plugins/felix-felicis": {
+    "felix-felicis": {
       "package-name": "felix-felicis",
       "component": "felix-felicis",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": ".claude-plugin/plugin.json",
-          "jsonpath": "$.version"
-        }
-      ]
-    },
-    "plugins/revelio": {
-      "package-name": "revelio",
-      "component": "revelio",
       "extra-files": [
         {
           "type": "json",
