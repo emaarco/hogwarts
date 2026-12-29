@@ -9,7 +9,6 @@ Bug reports, feature ideas and refactor proposals go to [issues](https://github.
 ```
 hogwarts/
 ├── .claude-plugin/marketplace.json   # registers the plugin
-├── .claude/rules/<name>.md           # contributor notes of a plugin
 ├── .github/workflows/                # shared CI
 ├── felix-felicis/                    # the Claude Code plugin
 ├── protego-totalum/                  # tool: sandbox and secret protection
@@ -18,14 +17,14 @@ hogwarts/
 └── accio-brew/                       # tool: Homebrew packages per Mac
 ```
 
-Each tool is a self-contained npm package and not in the marketplace. The architecture and conventions of a plugin are in `.claude/rules/<name>.md`, those of a tool in its own `AGENTS.md`.
+Each tool is a self-contained npm package and not in the marketplace. The architecture and conventions of the plugin are in [AGENTS.md](AGENTS.md), those of a tool in its own `AGENTS.md`.
 
 ## 🪄 Adding a plugin
 
 1. Create `<name>/` with its own `.claude-plugin/plugin.json`.
 2. Add an entry to `.claude-plugin/marketplace.json`.
 3. Add a job for it to `.github/workflows/validate-plugins.yml` and its folder to the `paths` of the skill validation there.
-4. Put contributor notes in `.claude/rules/<name>.md`, not in the plugin folder, which ships to users.
+4. Put contributor notes in a section of `AGENTS.md`, not in the plugin folder, which ships to users.
 
 ## 🛠 Adding a tool
 
