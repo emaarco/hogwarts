@@ -5,7 +5,7 @@
 
 > *I solemnly swear that I am up to no good.*
 
-**A bit of everything I do with AI agents: the skills I use, the bots that look after my repos, and the setup of my Macs.** Look around and take what you like.
+**The tooling that makes my work faster and more fun: skills, scripts, bots that look after my repos, and the setup of my Macs.** AI agents play the biggest part right now, but not the only one. Look around and take what you like.
 
 ## 🗺️ What's inside
 
