@@ -9,7 +9,7 @@ A script, not a plugin (plugins can't change user settings), that raises two shi
 - **The sandbox, set to strict.** Every shell command runs inside Claude Code's built-in OS sandbox. Writes stay in the working directory, and unknown hosts are refused.
 - **The patronum hook.** A PreToolUse hook blocks `Read`, `Write`, `Edit` and `MultiEdit` calls that touch secrets (`.env`, private keys, SSH, AWS, Docker, kube, npm and PyPI credentials, GitHub and GitLab CLI tokens, git and netrc logins, Claude Code's own login), and `Bash` commands starting with `printenv`, sandbox or not. `**/.env.*` also covers `.env.example`. Blocks are logged to `~/.claude/patronum.log` (or `$CLAUDE_CONFIG_DIR/patronum.log`).
 
-## 🪄 Cast it
+## ⚡ Run
 
 ```bash
 git clone https://github.com/emaarco/hogwarts.git
@@ -44,7 +44,7 @@ Lists such as `hooks.PreToolUse` are merged item by item. Shipped items are appe
 
 If `settings.json` is not valid JSON, the script stops before writing anything.
 
-## 🏯 The strict shield
+## 🏯 The strict sandbox
 
 ```json
 {
@@ -76,7 +76,7 @@ The sandbox only wraps shell commands; the patronum hook covers the `Read`, `Wri
 - **Linux / WSL2** — needs `bubblewrap` and `socat`: `sudo apt-get install bubblewrap socat`.
 - **Native Windows** — not supported. Use WSL2 instead.
 
-Full spellbook: [Claude Code → Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Hooks](https://code.claude.com/docs/en/hooks).
+More: [Claude Code → Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Hooks](https://code.claude.com/docs/en/hooks).
 
 ## 🧷 Your own protections
 
@@ -92,15 +92,6 @@ Shipped patterns live in [`hooks/patronum.json`](./hooks/patronum.json) and are 
 
 The old plugin is gone and needs a manual clean-up: see [Migrating from agento-patronum](docs/migrating-from-agento-patronum.md).
 
-## 🤝 Related spells
+## 🦉 Feedback
 
-- [Revelio](../felix-felicis/skills/revelio/SKILL.md) — shows what got blocked.
-- [Imperio](../imperio/) — the same sync pattern, for code style rules.
-
-## 🦉 Help and feedback
-
-A crack in the shield? [Open an issue](https://github.com/emaarco/hogwarts/issues/new/choose). Contributing: [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## 📜 License
-
-[MIT](../LICENSE)
+Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).

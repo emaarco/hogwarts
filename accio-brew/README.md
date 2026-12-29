@@ -6,7 +6,7 @@
 
 Every Mac drifts: a formula here, a cask there, and nobody remembers what the new laptop is missing. Not a plugin: a bash script that runs from a clone of this repo. It writes this Mac's packages into the clone, and the [Dobby](../dobby/) bot brings them into `main` through a pull request.
 
-## 🪄 The spell
+## 🪄 How it works
 
 | File on `main` | Holds | Changed by |
 |---|---|---|
@@ -40,15 +40,6 @@ git clone https://github.com/emaarco/hogwarts.git ~/hogwarts
 
 → [Troubleshooting](./docs/troubleshooting.md)
 
-## 🧪 Tests
+## 🦉 Feedback
 
-```sh
-npm test               # or tests/run.sh
-tests/run.sh exclude   # only tests whose name contains "exclude"
-```
-
-The tests use fake binaries, local bare repositories and a temporary `HOME`. They never touch your real Homebrew, and need nothing beyond macOS. `shellcheck` is used when installed.
-
-## 📜 License
-
-[MIT](../LICENSE)
+Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).

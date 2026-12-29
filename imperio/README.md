@@ -6,7 +6,7 @@
 
 Not a plugin: a small script that keeps the code style rules below, written by the author of this repo, up to date in your user-level `~/.claude/rules/`.
 
-## 🪄 The spell
+## 🪄 How it works
 
 Plugins cannot ship `.claude/rules/`, and a skill with `paths:` only helps when Claude decides to load it. Rules in `~/.claude/rules/` need no such decision: Claude Code loads a rule with `paths:` as soon as it reads or edits a matching file, in every project on your machine.
 
@@ -45,13 +45,9 @@ Needs Node 20+.
 
 ## 🚫 Non-goals
 
-- **No enforcement.** The curse can be resisted. A rule in context is guidance, not a check. Use a linter for that.
+- **No enforcement.** A rule in context is guidance, not a check. Use a linter for that.
 - **No project rules.** Imperio only writes to the user-level folder. Rules that belong to one repo go into that repo's `.claude/rules/`.
 
-## 🦉 Help and feedback
+## 🦉 Feedback
 
-A rule that misfires? [Open an issue](https://github.com/emaarco/hogwarts/issues/new/choose). Contributing: [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## 📜 License
-
-[MIT](../LICENSE)
+Bugs and ideas are welcome as [issues](https://github.com/emaarco/hogwarts/issues/new/choose). To contribute, see [CONTRIBUTING.md](../CONTRIBUTING.md). Licensed under [MIT](../LICENSE).
