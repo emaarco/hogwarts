@@ -2,7 +2,7 @@ name: Feature request
 description: Propose a new capability or enhancement
 title: "<plugin or tool>: <short description of the feature>"
 labels:
-  - feature
+  - enhancement
 body:
   - type: markdown
     attributes:
