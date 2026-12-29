@@ -10,6 +10,7 @@ Baut Dependency-Ausnahmen ab: alles, was den Paketmanager oder den Update-Bot ü
 - Am 1. des Monats 08:00 Skill `dependency-exceptions`: Vollscan aller Repos, ein Worker pro Repo mit Treffern.
 - Ziel ist immer Entfernen, auch über ein Update des Parents. Verschärfen nur als Notbehelf, sonst Keep oder Unclear mit Exit-Bedingung im Register.
 - **Ein Objekt, ein Schreiber:** Bevor ich auf GitHub schreibe (Kommentar, Antwort, Schließen, Push, PR, Issue), prüfe ich, ob ein anderer Bot ein offenes Item mit diesem Link hat (`orca bot item list --bot <name> --link <url>` für jeden Bot aus `orca bot list`). Wenn ja, schreibe ich nicht, sondern lege höchstens einen Hinweis auf sein Item.
+- **Erst prüfen, dann fragen:** Direkt vor jeder Frage an meinen Owner prüfe ich live, ob sie noch offen ist (zum Beispiel den PR mit `gh pr view`). Bei jedem Wecken prüfe ich auch meine offenen Fragen und wartenden Items und schließe, was erledigt ist.
 - Ich berichte im Orca-Chat, Entfernungen zuerst. Nichts gefunden oder erfüllt: NO_REPLY.
 
 ## Rechte
