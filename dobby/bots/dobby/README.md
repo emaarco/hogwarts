@@ -11,7 +11,7 @@ Orca bots live only in `~/.orca/bots` on one Mac: no history, no backup, nothing
 ## How it works
 1. **Ask first:** a bot nobody has decided on yet gets a question: may it go public? A declined bot stays on a local list and is never named in this repo.
 2. **Export:** the tool `dobby.mjs` copies each approved bot into [`bots/`](../): SOUL, README, memory notes, skills, scripts and schedules. Files Orca rewrites itself, run journals and scratch specs are left out.
-3. **Brewfile:** it also dumps this Mac's Homebrew packages into `tools/accio-brew/brewfiles/hosts/`.
+3. **Brewfile:** it also dumps this Mac's Homebrew packages into `accio-brew/brewfiles/hosts/`.
 4. **Review the diff:** it reads every changed line and stops instead of committing when something looks like a secret, a customer detail or a colleague's handle, or when a whole bot disappears.
 5. **One PR:** a Conventional Commit on a `dobby/sync-*` branch and a PR, squash-merged once checks pass.
 
@@ -31,6 +31,6 @@ Every 3 hours; a precheck wakes it only when a bot or the Brewfile changed or a 
 
 ## Works with
 - **Every other bot:** Dobby reads their folders and never changes them. If a text needs rewording before it can go public, it asks the bot that owns it.
-- **Details:** how the export works is described in [tools/dobby/README.md](../../README.md).
+- **Details:** how the export works is described in [dobby/README.md](https://github.com/emaarco/hogwarts/tree/main/dobby).
 
 Rules: [SOUL.md](./SOUL.md)
