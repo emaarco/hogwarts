@@ -24,6 +24,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test lib/*.test.mjs bin/*.test.mjs"
+    "test": "node --test lib/*.test.mjs bin/*.test.mjs bots/*/skills/*/*.test.mjs"
   }
 }

@@ -22,7 +22,7 @@ Not a Claude Code plugin, not registered in the marketplace and not published (`
 - `synced-bots.json` — the approved slugs
 - `bots/<name>/` — exported bots; generated, never edit by hand
 - `avatars/<name>.svg`, `.png` — one picture per bot, see `avatars/README.md`; `export` never touches this folder
-- `**/*.test.mjs` — co-located tests
+- `**/*.test.mjs` — co-located tests; `npm test` also runs those of the exported bot skills
 
 ## Overrides
 
