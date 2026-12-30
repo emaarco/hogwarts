@@ -12,8 +12,9 @@ Orca bots live only in `~/.orca/bots` on one Mac: no history, no backup, nothing
 1. **Ask first:** a bot nobody has decided on yet gets a question: may it go public? A declined bot stays on a local list and is never named in this repo.
 2. **Export:** the tool `dobby.mjs` copies each approved bot into [`bots/`](../): SOUL, README, memory notes, skills, scripts and schedules. Files Orca rewrites itself, run journals and scratch specs are left out.
 3. **Brewfile:** it also dumps this Mac's Homebrew packages into `accio-brew/brewfiles/hosts/`.
-4. **Review the diff:** it reads every changed line and stops instead of committing when something looks like a secret, a customer detail or a colleague's handle, or when a whole bot disappears.
-5. **One PR:** a Conventional Commit on a `dobby/sync-*` branch and a PR, squash-merged once checks pass.
+4. **Plugin list:** it refreshes the shared Claude Code plugins in `geminio/skills.json`, and once a day links their skills for OpenCode.
+5. **Review the diff:** it reads every changed line and stops instead of committing when something looks like a secret, a customer detail or a colleague's handle, or when a whole bot disappears.
+6. **One PR:** a Conventional Commit on a `dobby/sync-*` branch and a PR, squash-merged once checks pass.
 
 ## What you get
 ```
@@ -23,10 +24,10 @@ Wartet auf dich: Darf Lumos öffentlich nach emaarco/hogwarts?
 Nothing changed: no message.
 
 ## When it runs
-Every 3 hours; a precheck wakes it only when a bot or the Brewfile changed or a new bot is waiting.
+Every 3 hours; a precheck wakes it only when a bot, the Brewfile or the plugin list changed or a new bot is waiting. The skill links are refreshed daily and wake it only when something went wrong.
 
 ## What it may do and never does
-- It may push `dobby/sync-*` branches that change only the bot export and the Brewfile, and squash-merge its own sync PRs.
+- It may push `dobby/sync-*` branches that change only the bot export, the Brewfile and the plugin list, and squash-merge its own sync PRs.
 - It never pushes to `main`, never touches other repos or paths, never edits another bot's folder, and never works in the owner's own checkout.
 
 ## Works with

@@ -18,7 +18,7 @@
 Im Bericht immer den Trend zeigen: A heute gegenüber vor 7 Tagen (aus memory/fokus-history.md).
 
 ## Reihenfolge der Empfehlung
-1. Approved und grün, aber nicht gemergt: mergen, das ist ein Klick.
+1. Eigener PR, approved und grün, aber nicht gemergt: mergen, das ist ein Klick. Fremde PRs nie: Mit dem Review ist die Aufgabe des Owners erledigt, mergen muss, wer das Review angefragt hat (Owner, 2026-12-30).
 2. W, das älteste zuerst; was andere blockiert, kommt vor dem Eigenen.
 3. Fast fertig: PR mit nur einer kleinen offenen Sache (ein Review-Kommentar, ein Konflikt, ein roter Check).
 4. Nachfassen: eigener PR, der auf andere wartet (Review, Maintainer im Upstream), seit 21 Tagen ohne Aktivität. Vorschlag: Reparo frischt ihn auf und fragt einmal freundlich nach, ob wir beim Auflösen helfen können. Pro PR höchstens alle 30 Tage.
