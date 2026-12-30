@@ -13,6 +13,8 @@ Reads and writes the user's Clockify time entries using only the official Clocki
 CLOCKIFY="${CLAUDE_PLUGIN_ROOT}/skills/clockify/scripts/clockify.sh"
 ```
 
+Outside Claude Code, use `scripts/clockify.sh` in this skill's folder instead of that path.
+
 Endpoints the script uses are listed in [`references/api.md`](references/api.md). For anything else, query the official OpenAPI spec (https://docs.clockify.me/openapi.json) with `jq` as shown there, and never load the full spec into context. The script itself is split into `scripts/lib/` modules (http, time, format, resolve, commands). Run it; don't read it into context.
 
 ## Environment

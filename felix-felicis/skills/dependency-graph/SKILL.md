@@ -24,6 +24,8 @@ bash "${CLAUDE_PLUGIN_ROOT}/skills/dependency-graph/scripts/dependency-graph.sh"
   --depth 2 --layers adapter,application,domain
 ```
 
+Outside Claude Code, use `scripts/dependency-graph.sh` in this skill's folder instead of that path.
+
 The language is detected from the files (`--lang js|jvm` overrides). The first run installs pinned dependency-cruiser, TypeScript and a WASM Graphviz into `$TMPDIR/dependency-graph-tools`. TS/JS tests (`*.test.*`, `*.spec.*`, `__tests__/`) are excluded unless `--include-tests` is passed.
 
 Output in `$TMPDIR/dependency-graph/<repo>/` (or `--out <dir>`):
@@ -50,6 +52,8 @@ Turn the findings into candidates (cut a cycle, fix a leak, merge or split folde
 node "${CLAUDE_PLUGIN_ROOT}/skills/dependency-graph/scripts/render-report.mjs" <out-dir>
 open <out-dir>/report.html   # xdg-open on Linux
 ```
+
+Outside Claude Code, use `scripts/render-report.mjs` in this skill's folder instead of that path.
 
 The run is complete when `report.html` is open and every cycle group and every upward leak is covered by a candidate or named as deliberately left alone. Give the user the absolute path, the whole picture in one sentence, then the top recommendation, and ask which candidate to tackle.
 

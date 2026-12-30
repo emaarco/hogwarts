@@ -44,4 +44,4 @@ Written to the run's output directory, next to `graph.json`:
 - `top.candidate` must equal one candidate's `title`; it links to that card.
 - Plain prose, no paragraphs: if a card needs a paragraph, the diagram is missing something.
 
-Render with `node "${CLAUDE_PLUGIN_ROOT}/skills/dependency-graph/scripts/render-report.mjs" <out-dir>`.
+Render with the `render-report.mjs` command from [SKILL.md](../SKILL.md).

@@ -23,6 +23,8 @@ Resolve the project root with `git rev-parse --show-toplevel`, otherwise the cur
 node "${CLAUDE_PLUGIN_ROOT}/skills/revelio/scripts/read-failures.mjs" --project "<root>" [--limit <n>] [--session <id>] [--since <iso>] [--until <iso>]
 ```
 
+Outside Claude Code, use `scripts/read-failures.mjs` in this skill's folder instead of that path.
+
 Take the limit, session id or time range from the user's prompt. Turn relative ranges ("since yesterday", "last hour") into ISO 8601 timestamps. Without a limit in the prompt, pass `--limit 20` in recent mode and no limit in patterns mode.
 
 The script prints one JSON object per line, newest first: `timestamp`, `sessionId`, `kind`, `tool`, `input`, `error`.
