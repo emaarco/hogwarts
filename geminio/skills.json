@@ -1,5 +1,18 @@
 {
   "marketplaces": {
+    "bpm-crafters": {
+      "source": "bpm-crafters/.github",
+      "plugins": [
+        "maintainer-tools"
+      ]
+    },
+    "claude-plugins-official": {
+      "source": "anthropics/claude-plugins-official",
+      "plugins": [
+        "mattpocock-skills",
+        "playwright"
+      ]
+    },
     "emaarco": {
       "source": "emaarco/hogwarts",
       "plugins": [
