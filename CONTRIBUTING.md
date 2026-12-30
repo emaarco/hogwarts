@@ -14,7 +14,8 @@ hogwarts/
 ├── protego-totalum/                  # tool: sandbox and secret protection
 ├── imperio/                          # tool: code style rules
 ├── dobby/                            # tool: Orca bots as code
-└── accio-brew/                       # tool: Homebrew packages per Mac
+├── accio-brew/                       # tool: Homebrew packages per Mac
+└── geminio/                          # tool: plugin skills for other harnesses
 ```
 
 Each tool is a self-contained npm package and not in the marketplace. The architecture and conventions of the plugin are in [AGENTS.md](AGENTS.md), those of a tool in its own `AGENTS.md`.

@@ -1,0 +1,10 @@
+{
+  "marketplaces": {
+    "emaarco": {
+      "source": "emaarco/hogwarts",
+      "plugins": [
+        "felix-felicis"
+      ]
+    }
+  }
+}

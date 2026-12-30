@@ -16,8 +16,9 @@
 | **[Imperio](imperio/)** | Script that installs my code style rules for Claude Code |
 | **[Dobby](dobby/)** | My Orca bots as code: a dozen house-elves for PRs, dependencies, security alerts and tidying up |
 | **[Accio Brew](accio-brew/)** | The Homebrew packages of my Macs, and one list to set up the next one |
+| **[Geminio](geminio/)** | Script that gives OpenCode the skills of your Claude Code plugins |
 
-Dobby and Accio Brew are my personal setup, so they are here to look at. The other three are for you to use.
+Dobby and Accio Brew are my personal setup, so they are here to look at. The other four are for you to use.
 
 ## 🪄 Get started
 
@@ -28,7 +29,7 @@ Install the plugin inside Claude Code, then try `/maturity-analysis` to see what
 /plugin install felix-felicis@emaarco
 ```
 
-Protego Totalum and Imperio run from a clone; their READMEs show how.
+Protego Totalum, Imperio and Geminio run from a clone; their READMEs show how.
 
 ## 🦉 Send an owl
 
