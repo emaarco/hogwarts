@@ -25,6 +25,8 @@ Run the bundled guard against the target repo to catch every package missing the
 node "${CLAUDE_PLUGIN_ROOT}/skills/secure-publish-setup/scripts/check-publish-metadata.mjs"
 ```
 
+Outside Claude Code, use `scripts/check-publish-metadata.mjs` in this skill's folder instead of that path.
+
 The script stays in the skill and is run **once**, here — it is deliberately **not** copied into the target repo, so there is one home to maintain instead of drifting copies scattered across every repo. The accepted tradeoff: a later manual edit to `package.json` won't be re-checked. (A `publish --dry-run` wouldn't catch it either — the `repository ↔ provenance` mismatch is a server-side registry validation that only fires on the real publish.)
 
 If any of these fail, report it and agree on a fallback with the user (e.g. granular automation token in a protected environment) instead of silently downgrading. For a **missing `repository` field**, the fix is to **add it, not to disable provenance** — offer to write the block into each flagged `package.json`:
