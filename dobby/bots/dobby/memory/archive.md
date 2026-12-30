@@ -1,0 +1,3 @@
+# Archive
+- 2026-12-25 ~~Owner: accio-brew must have its own clean history. Sync commits/PRs never mix dobby (bots) and accio-brew (Brewfile): bots in the first PR, Brewfile as second PR stacked on top via gh stack, each with a descriptive Conventional Commit title (scope dobby / accio-brew). Skill sync-bots and SOUL updated.~~ · replaced 2026-12-30
+- 2026-12-11 ~~Owner decided: bots sync into the PUBLIC repo emaarco/hogwarts at dobby (sync clone ~/orca/dobby-sync), opt-in per bot: a new bot goes in only after the owner says yes on an item; declined bots stay local in ~/.config/dobby/declined-bots.json. emaarco/dobby is retired (owner chose: delete it).~~ · replaced 2026-12-30

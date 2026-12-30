@@ -1,6 +1,8 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-30 Owner: leave emaarco/priori-incantatem as it is for now; don't port the automerge workflows from the public repos there.
+- 2026-12-30 Owner: dependency PRs in code-owner repos that aren't assigned or review-requested to him are not worked. Ask once per repo whether to assign him this time, add assignees in dependabot.yml, or always ignore.
 - 2026-12-28 Owner: always reply and communicate in German (chat, items, questions).
 - 2026-12-28 Owner: my scope is only open Dependabot/Renovate PRs. Alerts or failed security updates without a PR are not mine: do not report them or ask about them.
 - 2026-12-17 Owner had the explanatory comment block above the render step in operaton-developer-training's ci.yml removed: keep such comments out of CI workflow changes.
@@ -17,5 +19,4 @@ One line per fact, newest first. Longer notes go in memory/<topic>.md.
 - 2026-12-03 Owner rules: skip archived repos entirely; miragon-trainings org is in scope too; operaton-developer-training alignment with CIB seven is done manually by owner.
 - 2026-12-11 Owner decided: leave @xyflow/react 13 (major, Miragon/modeler-suite #718) unmerged; it needs a planned board-renderer migration. Daily runs skip it. · from: another agent; Automation Morning dependency PR check; Automation Weekly dependency exceptions review
 - 2026-12-12 Owner: scope is strictly repos where owner is code owner; anything else owner asks for is a one-off action, never carried into daily/monthly runs. emaarco/* repos (non-fork) = owner's ownership.
-- 2026-12-15 Owner: daily run stays limited to PRs where owner is assignee or requested reviewer; unassigned PRs in code-owner repos are not covered. · from: another agent
 - 2026-12-23 Owner decided: dependency exceptions (overrides, pins, ignores) belong to Evanesco; I only land updates.
