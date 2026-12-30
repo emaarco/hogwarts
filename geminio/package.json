@@ -1,0 +1,29 @@
+{
+  "name": "@emaarco/geminio",
+  "version": "0.0.0",
+  "description": "Gives OpenCode and other harnesses the skills of the Claude Code plugins on this Mac, and keeps the plugin list in emaarco/hogwarts.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emaarco/hogwarts.git",
+    "directory": "geminio"
+  },
+  "bin": {
+    "geminio": "bin/geminio.mjs"
+  },
+  "files": [
+    "bin/geminio.mjs",
+    "lib/claude-plugins.mjs",
+    "lib/shared-plugins.mjs",
+    "lib/skill-links.mjs",
+    "skills.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test bin/*.test.mjs"
+  }
+}

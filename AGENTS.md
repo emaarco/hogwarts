@@ -6,7 +6,7 @@ This repository is a Claude Code **marketplace** that hosts one plugin, `felix-f
 
 - `.claude-plugin/marketplace.json` — registers every plugin
 - `felix-felicis/` — the plugin: skills only; everything in it ships to users
-- `protego-totalum/`, `imperio/`, `dobby/`, `accio-brew/` — the tools: one self-contained npm package each with a CLI, syncing config into `~/.claude` (`protego-totalum`, `imperio`), syncing the Orca bots into this repo (`dobby`) or recording each Mac's Homebrew packages (`accio-brew`); not registered in the marketplace
+- `protego-totalum/`, `imperio/`, `dobby/`, `accio-brew/`, `geminio/` — the tools: one self-contained npm package each with a CLI, syncing config into `~/.claude` (`protego-totalum`, `imperio`), syncing the Orca bots into this repo (`dobby`), recording each Mac's Homebrew packages (`accio-brew`) or linking plugin skills for other harnesses (`geminio`); not registered in the marketplace
 - `.github/workflows/validate-plugins.yml` — single CI pipeline that validates the marketplace, each plugin and each tool
 
 When working on a tool, read its `AGENTS.md` for context (architecture, conventions, scope boundaries). The notes for the plugin are below, because strict validation rejects a `CLAUDE.md` in a plugin folder.
