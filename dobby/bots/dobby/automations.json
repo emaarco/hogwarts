@@ -1,15 +1,31 @@
 [
   {
     "name": "Bots-Repo syncen",
-    "prompt": "Sync the approved Orca bots into dobby and this Mac's Brewfile into accio-brew/brewfiles/hosts of emaarco/hogwarts with the sync-bots skill (skills/sync-bots/SKILL.md): first ask about new bots, then one squash-merged PR. Report in German; nothing to report → NO_REPLY.",
+    "prompt": "Sync the approved Orca bots into dobby, this Mac's Brewfile into accio-brew/brewfiles/hosts and the shared Claude Code plugins into geminio/skills.json of emaarco/hogwarts with the sync-bots skill (skills/sync-bots/SKILL.md): first ask about new bots, then squash-merged PRs. Report in German; nothing to report → NO_REPLY.",
     "precheck": {
-      "command": "S=/Users/marco/orca/dobby-sync; node $S/dobby/bin/dobby.mjs precheck; r=$?; $S/accio-brew/bin/accio-brew dump $S >/dev/null 2>&1 && [ -n \"$(git -C $S status --porcelain -- accio-brew/brewfiles/hosts)\" ] && exit 0; exit $r",
+      "command": "S=/Users/marco/orca/dobby-sync; node $S/dobby/bin/dobby.mjs precheck; r=$?; $S/accio-brew/bin/accio-brew dump $S >/dev/null 2>&1 && [ -n \"$(git -C $S status --porcelain -- accio-brew/brewfiles/hosts)\" ] && exit 0; node $S/geminio/bin/geminio.mjs dump >/dev/null 2>&1 && [ -n \"$(git -C $S status --porcelain -- geminio/skills.json)\" ] && exit 0; exit $r",
       "timeoutSeconds": 120
     },
     "agent": "claude",
     "runsIn": "new",
     "resultsTo": "chat",
     "rrule": "0 */3 * * *",
+    "timezone": "Europe/Berlin",
+    "enabled": true,
+    "missedRunPolicy": "run_once_within_grace",
+    "missedRunGraceMinutes": 720
+  },
+  {
+    "name": "OpenCode-Skills aktuell halten",
+    "prompt": "geminio apply failed or skipped a skill. Run `node ~/orca/dobby-sync/geminio/bin/geminio.mjs status` and report in German which skill or error it is and what my owner can do. Change nothing in ~/.claude. If you already reported exactly this and nothing changed → NO_REPLY.",
+    "precheck": {
+      "command": "node /Users/marco/orca/dobby-sync/geminio/bin/geminio.mjs apply >/dev/null 2>&1 && exit 1; exit 0",
+      "timeoutSeconds": 60
+    },
+    "agent": "claude",
+    "runsIn": "new",
+    "resultsTo": "chat",
+    "rrule": "FREQ=DAILY;BYHOUR=8;BYMINUTE=30",
     "timezone": "Europe/Berlin",
     "enabled": true,
     "missedRunPolicy": "run_once_within_grace",

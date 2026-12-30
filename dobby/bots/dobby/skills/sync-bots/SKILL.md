@@ -34,17 +34,18 @@ gh pr list -R emaarco/hogwarts --state open --search "head:dobby/sync-" --json n
 ## 3. Export and review
 
 ```bash
-node dobby/bin/dobby.mjs export && accio-brew/bin/accio-brew dump ~/orca/dobby-sync && git status --porcelain
+node dobby/bin/dobby.mjs export && accio-brew/bin/accio-brew dump ~/orca/dobby-sync && node geminio/bin/geminio.mjs dump && git status --porcelain
 ```
 
 - Empty → `git switch main`, delete the new branch, stop (NO_REPLY unless step 1 asked something).
 - Read the whole `git diff` and every new file. Stop without committing and report when a line looks like a secret (token, key, password, auth header, URL with credentials), names a customer (name, host, ticket key), names a colleague's handle, or a whole bot folder disappears. Ask the bot that owns the text to reword it rather than editing the export.
-- Only `dobby/bots/`, `dobby/synced-bots.json` and `accio-brew/brewfiles/hosts/` may change. A Brewfile package that names a customer or employer-internal tool goes on the local exclude list `~/.config/accio-brew/exclude` (one name per line), then dump again. Anything else in the diff → stop and report.
+- `geminio dump` names marketplaces that are not shared. Never run `geminio share` and never write those names into the repo, a commit, a PR or MEMORY.md; the owner decides that.
+- Only `dobby/bots/`, `dobby/synced-bots.json`, `accio-brew/brewfiles/hosts/` and `geminio/skills.json` may change. A Brewfile package that names a customer or employer-internal tool goes on the local exclude list `~/.config/accio-brew/exclude` (one name per line), then dump again. Anything else in the diff → stop and report.
 
 ## 4. Commit, push, pull request
 
-- Titles are Conventional Commits and say what actually changed, not just `sync bots`: type `chore` (or `feat`/`fix`/`docs` when a bot gained a capability, a fix or only notes), scope `dobby` or `accio-brew`, a subject of 8-14 words naming the bots and the change, e.g. `chore(dobby): sync moody flaky-check notes and protego parallel alert collection`. Never just `sync bots`.
-- **Fixed split:** `accio-brew/` and `dobby/` never share a commit or a PR, so each folder keeps a clean history. Bot changes go first (`chore(dobby): ...`, one PR, or several when bot topics are clearly separate), the Brewfile change second as its own commit and PR (`chore(accio-brew): update <host> Brewfile: <what changed, e.g. added/removed packages>`), stacked on top. Only one of the two changed → a single PR with only that folder.
+- Titles are Conventional Commits and say what actually changed, not just `sync bots`: type `chore` (or `feat`/`fix`/`docs` when a bot gained a capability, a fix or only notes), scope `dobby`, `accio-brew` or `geminio`, a subject of 8-14 words naming the bots and the change, e.g. `chore(dobby): sync moody flaky-check notes and protego parallel alert collection`. Never just `sync bots`.
+- **Fixed split:** `accio-brew/`, `dobby/` and `geminio/` never share a commit or a PR, so each folder keeps a clean history. Bot changes go first (`chore(dobby): ...`, one PR, or several when bot topics are clearly separate), the Brewfile change second as its own commit and PR (`chore(accio-brew): update <host> Brewfile: <what changed, e.g. added/removed packages>`), stacked on top, the plugin list last (`chore(geminio): update the shared plugins: <what changed>`). Only one of them changed → a single PR with only that folder.
 - Stack with `gh stack` when there are two or more PRs (`gh stack --help` first; `gh stack init`, one branch per PR, or `gh stack link` for existing PRs) and merge it with `gh stack merge --squash`, not PR by PR. Also split bot changes into several PRs when topics are clearly separate. Never split one bot's files across PRs.
 - `git add <paths of one topic> && git commit -m "<title>" && git push -u origin HEAD`
 - No open PR yet: `gh pr create -R emaarco/hogwarts --base main --title "<commit subject>"` with a body written by the `miragon-github:write-pr-description` skill (English), at least one line per changed bot.
