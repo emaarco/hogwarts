@@ -1,6 +1,7 @@
 # Memory
 
 One line per fact, newest first. Longer notes go in memory/<topic>.md.
+- 2026-12-31 Owner decided that camunda-diagram-notion-embed stays with me, including the security gap that it embeds any https address (not handed to Protego); the hardening also covers Oxlint and similar gates, tests, rules and required checks, with the logic in classes, delivered as (stacked) PRs from an autonomous worktree.
 - 2026-12-30 Owner approved a CI check for slidev-addon-diagram-js that opens the demo slides in a real browser and fails when a diagram is empty or the console shows errors.
 - 2026-12-29 Owner on refactorings (brand-toolbox): classes are the default, functions only where the browser, a framework or a public export needs them; keep stacks small, cut by outcome so no PR rewrites code of an earlier one; one test file per rule with the same name.
 - 2026-12-29 Owner wants check scripts and similar JavaScript built from small classes, not lists of functions; models: daily-prophet scripts/check-posts, process-engine-blueprints scripts/drift, orca-plugins scripts/lib. Put this into worker specs.
