@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.1](https://github.com/emaarco/hogwarts/compare/felix-felicis-v6.0.0...felix-felicis-v6.0.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **felix-felicis:** make skill scripts findable outside Claude Code ([#250](https://github.com/emaarco/hogwarts/issues/250)) ([bf1a951](https://github.com/emaarco/hogwarts/commit/bf1a9517db8c7e59981a3308742e629a5bfeae5a))
+
 ## [6.0.0](https://github.com/emaarco/hogwarts/compare/felix-felicis-v5.0.0...felix-felicis-v6.0.0) (2026-12-29)
 
 
