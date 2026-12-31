@@ -48,3 +48,4 @@
 - 2026-12-29 blueprints Nightly 52439412923: Playwright zeebe-native, 01-happy-path click timeout 30s (also 27.12 05-bike-unavailable, PR-326 branch run) → recurring, stabilisation as CI fix. talks 52224211721 failed again after re-run → reported.
 - 2026-12-30 diagit Canary 52691913168: live github.com commit+PR diff, diagit-diff not injected after 45s (possible GitHub DOM drift or slow page); re-run --failed.
 - 2026-12-30 blueprints Nightly 52668891867: zeebe-process-engine-api Bruno e2e "expected true to equal false" (async Zeebe race suspected); first time; re-run --failed. PERSISTENT line (main + old fix/nightly-pit-fixture-reports) covered by this.
+- 2026-12-31 bpmn-cli nightly 52886152127 fuzz seed 60: color on 01-annotations-basic gives detachedEdge result 7 vs metrics 6 (problem list 14 vs 13). Deterministic seed, second fuzz find -> issue proposal.
